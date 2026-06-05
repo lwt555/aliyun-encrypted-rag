@@ -1,0 +1,4 @@
+Attack Method,AUC,Accuracy,Precision,Recall,F1
+Logistic Regression,1.0,1.0,1.0,1.0,1.0
+Random Forest,1.0,1.0,1.0,1.0,1.0
+Score Threshold,0.9923042100497963,0.9680851063829787,0.94,1.0,0.9690721649484536

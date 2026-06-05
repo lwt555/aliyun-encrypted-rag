@@ -1,0 +1,129 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - text: VP-RAG
+      - generic [ref=e5]: SENTINEL
+    - generic [ref=e6]:
+      - button "🛡 Agent 接入" [ref=e7] [cursor=pointer]
+      - button "📊 治理总览" [ref=e8] [cursor=pointer]
+      - button "🗄 资产治理" [ref=e9] [cursor=pointer]
+      - button "🎯 越权拦截台" [ref=e10] [cursor=pointer]
+      - button "🔑 策略授权" [active] [ref=e11] [cursor=pointer]
+      - button "⛓ 链上审计" [ref=e12] [cursor=pointer]
+      - button "🔬 越权防护评估" [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - generic "实时治理中" [ref=e15]
+      - generic [ref=e16]: 🤖 接入主体 · AI Agent
+      - generic [ref=e17]: FinOps 财务分析体
+      - generic [ref=e18]: "FID: 0x3f4a...b92c"
+      - button "注销" [ref=e19] [cursor=pointer]
+  - generic [ref=e20]:
+    - generic [ref=e21]: Agent 接入
+    - generic [ref=e22] [cursor=pointer]: Agent 属性凭证
+    - generic [ref=e24] [cursor=pointer]: FID 匿名指纹
+    - generic [ref=e26]: 治理总览
+    - generic [ref=e27] [cursor=pointer]: 零信任态势
+    - generic [ref=e29] [cursor=pointer]: 四象限防护架构
+    - generic [ref=e31] [cursor=pointer]: 系统数据流图
+    - generic [ref=e33] [cursor=pointer]: 运行性能监控
+    - generic [ref=e35] [cursor=pointer]: 14步访问全流程
+    - generic [ref=e37]: 资产治理 · DO
+    - generic [ref=e38] [cursor=pointer]: 敏感资产入库分块
+    - generic [ref=e40] [cursor=pointer]: 密态向量聚类
+    - generic [ref=e42] [cursor=pointer]: 三层加密封装
+    - generic [ref=e44] [cursor=pointer]: 区块链存证锚定
+    - generic [ref=e46] [cursor=pointer]: 双层索引动态更新
+    - generic [ref=e48] [cursor=pointer]: 访问策略编排
+    - generic [ref=e50]: 越权拦截台 · Agent
+    - generic [ref=e51] [cursor=pointer]:
+      - text: 越权拦截控制台
+      - generic [ref=e53]: HOT
+    - generic [ref=e54] [cursor=pointer]: 查询陷门生成
+    - generic [ref=e56] [cursor=pointer]: 合约策略求值
+    - generic [ref=e58] [cursor=pointer]: 密态粗筛与端侧精排
+    - generic [ref=e60] [cursor=pointer]: RAG 受控答案
+    - generic [ref=e62]: 策略授权 · AA
+    - generic [ref=e63] [cursor=pointer]: 系统公共参数
+    - generic [ref=e65] [cursor=pointer]: Agent 注册审批
+    - generic [ref=e67] [cursor=pointer]: 属性密钥分发
+    - generic [ref=e69] [cursor=pointer]: 属性体系管理
+    - generic [ref=e71]: 链上审计
+    - generic [ref=e72] [cursor=pointer]: 交易浏览器
+    - generic [ref=e74] [cursor=pointer]: Merkle 树验证
+    - generic [ref=e76] [cursor=pointer]: 合约事件日志
+    - generic [ref=e78]: 越权防护评估
+    - generic [ref=e79] [cursor=pointer]: 越权拦截看板
+    - generic [ref=e81] [cursor=pointer]: MIA 四维防御
+    - generic [ref=e83] [cursor=pointer]: 侧信道分布
+    - generic [ref=e85] [cursor=pointer]: 帕累托权衡
+    - generic [ref=e87] [cursor=pointer]: 混淆机制控制
+  - generic [ref=e89]:
+    - text: ✓ 已选 ✓ 已选 ✓ 目标
+    - generic [ref=e580]:
+      - generic [ref=e582]:
+        - generic [ref=e583]:
+          - generic [ref=e584]: 策略授权中心 / POLICY AUTHORITY
+          - generic [ref=e585]: 属性凭证签发 · 主密钥托管 · Agent 注册审批 · 企业属性体系治理（对应 Algorithm 1）
+        - generic [ref=e586]: 🔑 治理主体 · AA 策略授权中心
+      - generic [ref=e587]:
+        - button "5.0 系统公共参数" [ref=e588] [cursor=pointer]:
+          - generic [ref=e589]: "5.0"
+          - text: 系统公共参数
+        - button "5.1 Agent 注册审批" [ref=e590] [cursor=pointer]:
+          - generic [ref=e591]: "5.1"
+          - text: Agent 注册审批
+        - button "5.2 属性密钥分发" [ref=e592] [cursor=pointer]:
+          - generic [ref=e593]: "5.2"
+          - text: 属性密钥分发
+        - button "5.3 属性体系管理" [ref=e594] [cursor=pointer]:
+          - generic [ref=e595]: "5.3"
+          - text: 属性体系管理
+      - generic [ref=e596]:
+        - generic [ref=e597]:
+          - generic [ref=e598]:
+            - generic [ref=e599]: 𝔾
+            - generic [ref=e600]: 256-bit
+            - generic [ref=e601]: 双线性群阶 p（素数）
+          - generic [ref=e602]:
+            - generic [ref=e603]: ⚷
+            - generic [ref=e604]: HSM
+            - generic [ref=e605]: 主密钥 MSK 托管状态
+          - generic [ref=e606]:
+            - generic [ref=e607]: H
+            - generic [ref=e608]: H₁ · H₂ · H₃
+            - generic [ref=e609]: 系统哈希函数族
+        - generic [ref=e610]:
+          - generic [ref=e611]:
+            - generic [ref=e612]: 系统初始化输出 · params
+            - paragraph [ref=e613]: AA 执行 Algorithm 1 · Setup，生成全局公共参数与主密钥。公共参数公开上链，主密钥永不出 HSM。
+            - generic [ref=e614]:
+              - generic [ref=e615]: 双线性映射
+              - generic [ref=e616]: "e : 𝔾₁ × 𝔾₁ → 𝔾_T, g ∈ 𝔾₁ 为生成元"
+            - generic [ref=e617]:
+              - generic [ref=e618]: 群阶 p
+              - generic [ref=e619]: 0x8f3a...d21b（256-bit 素数）
+            - generic [ref=e620]:
+              - generic [ref=e621]: 哈希函数族
+              - generic [ref=e622]: "H₁:{0,1}*→𝔾₁ H₂:𝔾_T→{0,1}^n H₃:{0,1}*→ℤ_p"
+            - generic [ref=e623]:
+              - generic [ref=e624]: params 已上链 0x77c1...e3
+              - generic [ref=e625]: 全网可验证
+          - generic [ref=e626]:
+            - generic [ref=e627]: 主密钥 MSK 保管
+            - paragraph [ref=e628]: 主密钥 MSK = (α, β, γ) 由硬件安全模块加密存储，签发属性密钥时在 HSM 内部完成运算，明文永不导出。
+            - generic [ref=e629]:
+              - text: 🔐 HSM 硬件安全模块
+              - generic [ref=e630]: ✓ 加密存储
+            - generic [ref=e631]:
+              - generic [ref=e633] [cursor=pointer]:
+                - generic [ref=e634]: 密钥分量 α
+                - generic [ref=e635]: 绑定 Agent 属性指纹 · 防合谋
+              - generic [ref=e637] [cursor=pointer]:
+                - generic [ref=e638]: 密钥分量 β
+                - generic [ref=e639]: FID 匿名化映射根密钥
+              - generic [ref=e641] [cursor=pointer]:
+                - generic [ref=e642]: 密钥分量 γ
+                - generic [ref=e643]: 策略密文聚合主控
+            - generic [ref=e644]: ⚠ MSK 泄露将危及整个零信任体系 · 审计每次调用
+  - generic:
+    - generic: CP-ABE 凭证验证通过 · FinOps 已接入零信任治理平面

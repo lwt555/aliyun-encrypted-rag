@@ -1,0 +1,11 @@
+query,relevance,accuracy,completeness,fluency,helpfulness,overall,evaluation_time,api_provider
+where does the big sur begin and end,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.21,qwen
+who plays dorian tyrell when he puts on the mask,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.39,qwen
+where is cellulose used in a plant cell,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.15,qwen
+what type of data is provided in a knowledge base,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.24,qwen
+where is creatine phosphate found in the body,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.31,qwen
+how many grams of alcohol in one beer,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,0.89,qwen
+information about the song imagine by john lennon,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.28,qwen
+who discovered the great red spot on jupiter,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.55,qwen
+what is the role of reverse transcriptase in retroviral infection,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.07,qwen
+where did german immigrants settled in the 1800s,0.5000,0.5000,0.5000,0.5000,0.5000,0.5000,1.22,qwen

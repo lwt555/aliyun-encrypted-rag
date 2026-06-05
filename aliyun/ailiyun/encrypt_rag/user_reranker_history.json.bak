@@ -1,0 +1,15 @@
+[
+  {
+    "timestamp": "2025-12-29T20:41:29.524519",
+    "query": "什么是人工智能和机器学习？",
+    "selected_results": [
+      {
+        "chunk_id": "chunk_1",
+        "cluster_id": "cluster_1",
+        "score_combined": 0.75,
+        "score_vector": 0.7,
+        "metadata": {
+          "source": "doc_1.txt",
+          "page": 2
+        },
+        "vector": 

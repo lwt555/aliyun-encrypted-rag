@@ -1,0 +1,30 @@
+# 基础依赖
+numpy>=1.20
+scipy>=1.7.0
+scikit-learn>=1.0.0
+
+# 加密相关
+cryptography>=40.0.0
+
+# 向量数据库
+pymilvus>=2.3.0
+
+# 大语言模型和嵌入
+sentence-transformers>=2.2.0
+transformers>=4.28.0
+torch>=1.13.0
+openai>=1.0.0
+
+# NLP处理
+jieba>=0.42.1
+spacy>=3.0.0
+
+# 文档处理
+PyPDF2>=3.0.0
+pdfplumber>=0.9.0
+
+# 机器学习框架
+chainer>=7.0.0
+
+# 其他工具
+gensim>=4.0.0

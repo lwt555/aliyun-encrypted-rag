@@ -1,0 +1,163 @@
+{
+  "metadata": {
+    "generated_at": "2025-12-31T10:01:31.729867",
+    "config": {
+      "sample_size": 100,
+      "test_data_dir": "test_data",
+      "report_dir": "test_reports",
+      "log_dir": "test_reports/test_logs",
+      "nq_data_dir": "../datasets/nq",
+      "enable_keyword_matching": true,
+      "semantic_weight": 0.7,
+      "keyword_weight": 0.3
+    }
+  },
+  "summary": {
+    "total_tests": 19,
+    "passed": 16,
+    "failed": 3,
+    "success_rate": 0.8421052631578947
+  },
+  "results": [
+    {
+      "test_name": "文档处理和分块测试",
+      "status": "PASSED",
+      "duration": 0.02057623863220215,
+      "details": {},
+      "timestamp": "2025-12-31 10:00:54"
+    },
+    {
+      "test_name": "向量生成和加密测试",
+      "status": "PASSED",
+      "duration": 1.0988388061523438,
+      "details": {},
+      "timestamp": "2025-12-31 10:00:55"
+    },
+    {
+      "test_name": "分层聚类树构建测试",
+      "status": "PASSED",
+      "duration": 2.3599720001220703,
+      "details": {},
+      "timestamp": "2025-12-31 10:00:57"
+    },
+    {
+      "test_name": "完整检索流程测试",
+      "status": "PASSED",
+      "duration": 1.6220991611480713,
+      "details": {},
+      "timestamp": "2025-12-31 10:00:59"
+    },
+    {
+      "test_name": "关键词提取和匹配测试",
+      "status": "FAILED",
+      "duration": 0.6345210075378418,
+      "details": {
+        "error": "max_df corresponds to < documents than min_df"
+      },
+      "timestamp": "2025-12-31 10:01:00"
+    },
+    {
+      "test_name": "缓存机制测试",
+      "status": "PASSED",
+      "duration": 0.4991469383239746,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:00"
+    },
+    {
+      "test_name": "AES加密强度测试",
+      "status": "PASSED",
+      "duration": 0.03551793098449707,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:00"
+    },
+    {
+      "test_name": "加密数据不可读性测试",
+      "status": "PASSED",
+      "duration": 0.027215003967285156,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:00"
+    },
+    {
+      "test_name": "解密正确性测试",
+      "status": "PASSED",
+      "duration": 0.020982980728149414,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:00"
+    },
+    {
+      "test_name": "弱加密中心点信息泄露风险评估",
+      "status": "PASSED",
+      "duration": 0.23070073127746582,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:01"
+    },
+    {
+      "test_name": "密钥管理安全性测试",
+      "status": "PASSED",
+      "duration": 0.0007672309875488281,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:01"
+    },
+    {
+      "test_name": "小规模性能测试 (100个文档)",
+      "status": "PASSED",
+      "duration": 4.284197092056274,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:05"
+    },
+    {
+      "test_name": "中规模性能测试 (1000个文档)",
+      "status": "PASSED",
+      "duration": 15.790298461914062,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:21"
+    },
+    {
+      "test_name": "缓存性能测试",
+      "status": "PASSED",
+      "duration": 6.227712154388428,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:27"
+    },
+    {
+      "test_name": "异步处理性能测试",
+      "status": "PASSED",
+      "duration": 1.310347080230713,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:28"
+    },
+    {
+      "test_name": "NQ数据集检索准确性测试",
+      "status": "FAILED",
+      "duration": 0.0812234878540039,
+      "details": {
+        "error": "Unterminated string starting at: line 1 column 58 (char 57)"
+      },
+      "timestamp": "2025-12-31 10:01:28"
+    },
+    {
+      "test_name": "客户端重排序效果测试",
+      "status": "PASSED",
+      "duration": 1.566601276397705,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:30"
+    },
+    {
+      "test_name": "关键词匹配准确性测试",
+      "status": "FAILED",
+      "duration": 0.006010770797729492,
+      "details": {
+        "error": "max_df corresponds to < documents than min_df"
+      },
+      "timestamp": "2025-12-31 10:01:30"
+    },
+    {
+      "test_name": "混合检索准确性测试",
+      "status": "PASSED",
+      "duration": 1.4397554397583008,
+      "details": {},
+      "timestamp": "2025-12-31 10:01:31"
+    }
+  ],
+  "optimization_suggestions": "- 当前系统表现良好，暂无优化建议"
+}

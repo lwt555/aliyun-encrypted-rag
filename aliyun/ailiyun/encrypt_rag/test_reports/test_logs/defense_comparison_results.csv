@@ -1,0 +1,5 @@
+Defense Strategy,Attack Model,AUC,Accuracy,Precision,Recall,F1
+baseline,logistic_regression,0.8810,0.8621,1.0000,0.7143,0.8333
+baseline,random_forest,0.8810,0.8966,1.0000,0.7857,0.8800
+增强副本轮换(推荐),logistic_regression,0.6333,0.6207,0.5882,0.7143,0.6452
+增强副本轮换(推荐),random_forest,0.2833,0.3448,0.3333,0.3571,0.3448

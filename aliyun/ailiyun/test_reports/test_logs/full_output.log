@@ -1,0 +1,55 @@
+2026-01-02 19:07:41 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2026-01-02 19:07:41 - end_to_end - INFO - ======================================================================
+2026-01-02 19:07:41 - end_to_end - INFO - 端到端流程测试
+2026-01-02 19:07:41 - end_to_end - INFO - ======================================================================
+2026-01-02 19:07:41 - end_to_end - INFO - 开始测试: 文档处理和分块测试
+2026-01-02 19:07:41 - end_to_end - INFO - 测试文档处理流程...
+2026-01-02 19:07:41 - end_to_end - INFO - 成功处理 10 个文档块
+2026-01-02 19:07:41 - end_to_end - INFO - 测试通过: 文档处理和分块测试 (0.017s)
+2026-01-02 19:07:41 - end_to_end - INFO - 开始测试: 向量生成和加密测试
+2026-01-02 19:07:41 - end_to_end - INFO - 测试向量生成和加密流程...
+2026-01-02 19:07:42 - end_to_end - WARNING - 加密管理器初始化失败，跳过加密测试: decrypt_vector() missing 1 required positional argument: 'tag'
+2026-01-02 19:07:42 - end_to_end - INFO - 测试通过: 向量生成和加密测试 (1.038s)
+2026-01-02 19:07:42 - end_to_end - INFO - 开始测试: 分层聚类树构建测试
+2026-01-02 19:07:42 - end_to_end - INFO - 测试分层聚类树构建...
+2026-01-02 19:07:42 - end_to_end - ERROR - 测试失败: 分层聚类树构建测试 - 'module' object is not iterable
+2026-01-02 19:07:42 - end_to_end - INFO - 开始测试: 本地索引构建小样本验证
+2026-01-02 19:07:42 - integration_tests - INFO - 开始本地索引构建小样本验证: subset_size=50
+2026-01-02 19:07:42 - integration_tests - INFO - 未找到查询文件: ../datasets/nq/queries.json 或 ../datasets/nq/queries.jsonl
+2026-01-02 19:07:42 - integration_tests - INFO - 加载了 0 个查询
+2026-01-02 19:07:42 - integration_tests - WARNING - 未找到语料文件: ../datasets/nq/corpus_fixed.json / ../datasets/nq/corpus.json / ../datasets/nq/corpus.jsonl
+2026-01-02 19:07:42 - integration_tests - INFO - 对语料进行抽样: 使用前 50 个文档 (sample_size=50)
+2026-01-02 19:07:42 - integration_tests - INFO - 加载了 0 个文档
+2026-01-02 19:07:42 - end_to_end - ERROR - 测试失败: 本地索引构建小样本验证 - 未能加载到用于索引的小样本文档
+2026-01-02 19:07:42 - end_to_end - INFO - 开始测试: 完整检索流程测试
+2026-01-02 19:07:42 - end_to_end - INFO - 测试完整检索流程...
+2026-01-02 19:07:43 - accuracy - INFO - 为准确性测试创建不带关键词匹配的 ClientSideReranker
+2026-01-02 19:07:43 - end_to_end - INFO - 成功执行完整检索，返回 5 个结果
+2026-01-02 19:07:43 - end_to_end - INFO - 测试通过: 完整检索流程测试 (0.601s)
+2026-01-02 19:07:43 - end_to_end - INFO - 开始测试: 缓存机制测试
+2026-01-02 19:07:43 - end_to_end - INFO - 测试缓存机制...
+2026-01-02 19:07:43 - end_to_end - INFO - 缓存测试完成，缓存命中数: 1
+2026-01-02 19:07:43 - end_to_end - INFO - 测试通过: 缓存机制测试 (0.024s)
+2026-01-02 19:07:43 - end_to_end - INFO - ======================================================================
+2026-01-02 19:12:08 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2026-01-02 19:12:08 - accuracy - INFO - ======================================================================
+2026-01-02 19:12:08 - accuracy - INFO - 准确性测试
+2026-01-02 19:12:08 - accuracy - INFO - ======================================================================
+2026-01-02 19:12:08 - accuracy - INFO - 开始测试: NQ数据集检索准确性测试
+2026-01-02 19:12:08 - accuracy - INFO - 使用NQ数据集测试检索准确性...
+2026-01-02 19:12:08 - integration_tests - INFO - 未找到查询文件: ../datasets/nq/queries.json 或 ../datasets/nq/queries.jsonl
+2026-01-02 19:12:08 - integration_tests - INFO - 加载了 0 个查询
+2026-01-02 19:12:08 - integration_tests - WARNING - 未找到语料文件: ../datasets/nq/corpus_fixed.json / ../datasets/nq/corpus.json / ../datasets/nq/corpus.jsonl
+2026-01-02 19:12:08 - integration_tests - INFO - 加载了 0 个文档
+2026-01-02 19:12:08 - accuracy - WARNING - NQ数据集加载失败，跳过准确性测试
+2026-01-02 19:12:08 - accuracy - INFO - 测试通过: NQ数据集检索准确性测试 (0.000s)
+2026-01-02 19:12:08 - accuracy - INFO - 开始测试: 客户端重排序效果测试
+2026-01-02 19:12:08 - accuracy - INFO - 测试客户端重排序效果...
+2026-01-02 19:12:08 - accuracy - WARNING - 客户端重排序器初始化失败，跳过测试: 'TestConfig' object has no attribute 'enable_keyword_matching'
+2026-01-02 19:12:08 - accuracy - INFO - 测试通过: 客户端重排序效果测试 (0.110s)
+2026-01-02 19:12:08 - accuracy - INFO - 开始测试: 混合检索准确性测试
+2026-01-02 19:12:08 - accuracy - INFO - 测试混合检索准确性...
+2026-01-02 19:12:08 - accuracy - INFO - 混合检索准确性（默认配置）:
+2026-01-02 19:12:08 - accuracy - INFO -   - 返回结果数: 10
+2026-01-02 19:12:08 - accuracy - INFO - 测试通过: 混合检索准确性测试 (0.511s)
+2026-01-02 19:12:08 - accuracy - INFO - ======================================================================

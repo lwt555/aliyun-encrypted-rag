@@ -1,0 +1,182 @@
+[
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc0",
+    "text_info": {
+      "content": "In accounting, minority interest (or non-controlling interest) is the portion of a subsidiary corporation's stock that is not owned by the parent corporation. The magnitude of the minority interest in the subsidiary company is generally less than 50% of outstanding shares, or the corporation would generally cease to be a subsidiary of the parent.[1]",
+      "_id": "doc0"
+    },
+    "vector_index": 0
+  },
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc1",
+    "text_info": {
+      "content": "It is, however, possible (such as through special voting rights) for a controlling interest requiring consolidation to be achieved without exceeding 50% ownership, depending on the accounting standards being employed. Minority interest belongs to other investors and is reported on the consolidated balance sheet of the owning company to reflect the claim on assets belonging to other, non-controlling shareholders. Also, minority interest is reported on the consolidated income statement as a share of profit belonging to minority shareholders.",
+      "_id": "doc1"
+    },
+    "vector_index": 1
+  },
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc2",
+    "text_info": {
+      "content": "The reporting of 'minority interest' is a consequence of the requirement by accounting standards to 'fully' consolidate partly owned subsidiaries. Full consolidation, as opposed to partial consolidation, results in financial statements that are constructed as if the parent corporation fully owns these partly owned subsidiaries; except for two line items that reflect partial ownership of subsidiaries: net income to common shareholders and common equity. The two minority interest line items are the net difference between what would have been the common equity and net income to common, if all subsidiaries were fully owned, and the actual ownership of the group. All the other line items in the financial statements assume a fictitious 100% ownership.",
+      "_id": "doc2"
+    },
+    "vector_index": 2
+  },
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc3",
+    "text_info": {
+      "content": "Some investors have expressed concern that the minority interest line items cause significant uncertainty for the assessment of value, leverage and liquidity.[2] A key concern of investors is that they cannot be sure what part of the reported cash position is owned by a 100% subsidiary and what part is owned by a 51% subsidiary.",
+      "_id": "doc3"
+    },
+    "vector_index": 3
+  },
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc4",
+    "text_info": {
+      "content": "Minority interest is an integral part of the enterprise value of a company. The converse concept is an associate company.",
+      "_id": "doc4"
+    },
+    "vector_index": 4
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc5",
+    "text_info": {
+      "content": "Under the International Financial Reporting Standards, the non-controlling interest is reported in accordance with IFRS 5 and is shown at the very bottom of the Equity section on the consolidated balance sheet and subsequently on the statement of changes in equity. Under US GAAP minority interest can be reported either in the liabilities section, the equity section, or the mezzanine section of the balance sheet. The Mezzanine section is located between liabilities and equity. FASB FAS 160 and FAS 141r significantly alter the way a parent company accounts for non-controlling interest (NCI) in a subsidiary. It is no longer acceptable to report minority interest in the mezzanine section of the balance sheet.",
+      "_id": "doc5"
+    },
+    "vector_index": 5
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc6",
+    "text_info": {
+      "content": "The fourth season of Chicago Fire, an American drama television series with executive producer Dick Wolf, and producers Derek Haas, Michael Brandt, and Matt Olmstead, was ordered on February 5, 2015, by NBC,[1] and premiered on October 13, 2015 and concluded on May 17, 2016.[2] The season contained 23 episodes.[3]",
+      "_id": "doc6"
+    },
+    "vector_index": 6
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc7",
+    "text_info": {
+      "content": "The show follows the lives of the firefighters and paramedics working at the Chicago Fire Department at the firehouse of Engine 51, Truck 81, Squad 3, Ambulance 61 and Battalion 25.",
+      "_id": "doc7"
+    },
+    "vector_index": 7
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc8",
+    "text_info": {
+      "content": "Tensions only get worse between Patterson and Severide when Severide makes a call at a job without his consent causing Patterson to question Severide's being at 51. Meanwhile, Borelli and Chili take their romance to the next level, Cruz receives a visit from one of his brother Leon's old gang members. Also, Mouch receives tickets from one of the members of the rock band Rush and Boden and his wife Donna welcome a new neighbor who turns out to be overly friendly.",
+      "_id": "doc8"
+    },
+    "vector_index": 8
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc9",
+    "text_info": {
+      "content": "Hermann is rushed to Chicago Med after being stabbed at Molly's. After losing a lot a blood, it is determined he needs emergency surgery. Feeling guilty about Hermann's present state, Cruz searches for Freddy to turn him in. Severide is reinstated as Lieutenant while Borelli grows more concerned about Chili's erratic behavior. Mouch considers finally proposing to Platt.",
+      "_id": "doc9"
+    },
+    "vector_index": 9
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc10",
+    "text_info": {
+      "content": "\"Love Will Keep Us Alive\" is a song written by Jim Capaldi, Paul Carrack, and Peter Vale, and produced by the Eagles, Elliot Scheiner, and Rob Jacobs. It was first performed by the Eagles in 1994, during their \"Hell Freezes Over\" reunion tour, with lead vocals by bassist Timothy B. Schmit.",
+      "_id": "doc10"
+    },
+    "vector_index": 10
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc11",
+    "text_info": {
+      "content": "Although the song was never formally released as a single in the US, and thus was not eligible to appear on the US Billboard Hot 100 under the rules then in place, it spent three weeks at number 1 on the Billboard adult contemporary chart in early 1995[1] and reached number 22 on Billboard's Hot 100 Airplay chart. In the United Kingdom, \"Love Will Keep Us Alive\" was issued as a single and peaked at number 52 on the UK Singles Chart.[2]",
+      "_id": "doc11"
+    },
+    "vector_index": 11
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc12",
+    "text_info": {
+      "content": "Aside from being on the album Hell Freezes Over, the song appears on the Eagles' box set, Selected Works 1972-1999 and the 2003 compilation album, The Very Best Of.",
+      "_id": "doc12"
+    },
+    "vector_index": 12
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc13",
+    "text_info": {
+      "content": "Paul Carrack recorded the song for his 1996 album, Blue Views; it also featured on his 2006 compilation album, Greatest Hits - The Story So Far.",
+      "_id": "doc13"
+    },
+    "vector_index": 13
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc14",
+    "text_info": {
+      "content": "In 2011, Paul Carrack and Timothy B. Schmit recorded the song in London with the Royal Philharmonic Orchestra, and released it in the UK on the Carrack label.",
+      "_id": "doc14"
+    },
+    "vector_index": 14
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc15",
+    "text_info": {
+      "content": "According to the liner notes that accompanied their 2003 greatest hits CD, this song was written when Carrack, Capaldi, and Schmit were planning to form a band with Don Felder and Max Carl during the late eighties or early nineties.[3] The band had the working name of Malibu Men's Choir.[4] This never materialized, so Schmit proposed the song for the Eagles' reunion album. According to Felder, they sent demo tapes to the Eagles manager, Irving Azoff, who rejected it as not good enough.[5] Felder thought it ironic that the Eagles would later record one of those rejected songs.[6]",
+      "_id": "doc15"
+    },
+    "vector_index": 15
+  },
+  {
+    "cluster_id": 2,
+    "encrypted_content_id": "doc16",
+    "text_info": {
+      "content": "\"Love Will Keep Us Alive\" was also recorded by Capaldi and Dave Mason on their 40,000 Headman tour and live album, and by Carrack (duet with Lindsay Dracass) on his 2007 album Old, New, Borrowed and Blue. It was also covered by Canadian-Australian singer Wendy Matthews in 1995 as \"Love Will Keep Me Alive\" as a track from the album The Witness Tree (1994).",
+      "_id": "doc16"
+    },
+    "vector_index": 16
+  },
+  {
+    "cluster_id": 0,
+    "encrypted_content_id": "doc17",
+    "text_info": {
+      "content": "Patrick Walter Brown MPP (born May 26, 1978) is a Canadian politician who is the leader of the Progressive Conservative Party of Ontario and Ontario's Leader of the Official Opposition. Brown was a federal Conservative member of the House of Commons of Canada from 2006-15 representing the riding of Barrie.",
+      "_id": "doc17"
+    },
+    "vector_index": 17
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc18",
+    "text_info": {
+      "content": "In May 2015, Brown was elected leader of the Ontario PC Party, and stepped down as MP. He was elected Member of Provincial Parliament (MPP) for Simcoe North in a provincial by-election on September 3, 2015. Before being elected to federal office, Brown worked as a lawyer in Barrie.[1]",
+      "_id": "doc18"
+    },
+    "vector_index": 18
+  },
+  {
+    "cluster_id": 1,
+    "encrypted_content_id": "doc19",
+    "text_info": {
+      "content": "Brown was born in Toronto of Irish and Italian descent, and raised in the Roman Catholic faith. His father, Edmond Brown, a lawyer and former New Democratic Party candidate, was raised in England and Ireland before moving to Canada, and his mother, Judy (nÃ©e Tascona) Brown, is of partial Italian descent.[2]",
+      "_id": "doc19"
+    },
+    "vector_index": 19
+  }
+]

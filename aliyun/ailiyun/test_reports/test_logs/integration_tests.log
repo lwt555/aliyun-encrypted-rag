@@ -1,0 +1,18 @@
+2025-12-31 12:26:36 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2025-12-31 12:26:36 - integration_tests - INFO - 加载查询文件: ../datasets/nq/queries.jsonl
+2025-12-31 14:19:54 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2025-12-31 14:19:54 - integration_tests - INFO - 开始本地索引构建小样本验证: subset_size=30
+2025-12-31 14:19:55 - integration_tests - INFO - 本地索引构建完成: 索引条目=30, 簇数量=9
+2025-12-31 14:19:55 - integration_tests - INFO - 已写入本地索引预览: test_reports/test_logs/local_index_preview.json
+2026-01-02 19:07:41 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2026-01-02 19:07:42 - integration_tests - INFO - 开始本地索引构建小样本验证: subset_size=50
+2026-01-02 19:07:42 - integration_tests - INFO - 未找到查询文件: ../datasets/nq/queries.json 或 ../datasets/nq/queries.jsonl
+2026-01-02 19:07:42 - integration_tests - INFO - 加载了 0 个查询
+2026-01-02 19:07:42 - integration_tests - WARNING - 未找到语料文件: ../datasets/nq/corpus_fixed.json / ../datasets/nq/corpus.json / ../datasets/nq/corpus.jsonl
+2026-01-02 19:07:42 - integration_tests - INFO - 对语料进行抽样: 使用前 50 个文档 (sample_size=50)
+2026-01-02 19:07:42 - integration_tests - INFO - 加载了 0 个文档
+2026-01-02 19:12:08 - integration_tests - INFO - 默认 ClientSideReranker 已初始化
+2026-01-02 19:12:08 - integration_tests - INFO - 未找到查询文件: ../datasets/nq/queries.json 或 ../datasets/nq/queries.jsonl
+2026-01-02 19:12:08 - integration_tests - INFO - 加载了 0 个查询
+2026-01-02 19:12:08 - integration_tests - WARNING - 未找到语料文件: ../datasets/nq/corpus_fixed.json / ../datasets/nq/corpus.json / ../datasets/nq/corpus.jsonl
+2026-01-02 19:12:08 - integration_tests - INFO - 加载了 0 个文档

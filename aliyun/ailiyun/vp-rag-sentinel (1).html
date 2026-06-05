@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VP-RAG Sentinel — 企业级 AI Agent 零信任检索与越权访问防护平台</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+:root{--bg:#030d1a;--bg2:#061424;--bg3:#0a1e30;--bgh:#0f2640;--c1:#00d4aa;--c2:#0088ff;--c3:#ffd700;--c4:#ff4757;--c5:#8b5cf6;--t1:#e8f4f8;--t2:#7aa3b8;--t3:#3d6070;--b1:#0e2d42;--b2:#1a4060;--deny:#ff4757;--denybg:#1a0c12;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;font-size:15px;line-height:1.7;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,136,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,136,255,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 75% 0%,rgba(0,212,170,.06),transparent 60%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(255,71,87,.05),transparent 55%);pointer-events:none;z-index:0;}
+
+/* ============ TOP BAR ============ */
+.bar{position:fixed;top:0;left:0;right:0;height:72px;background:rgba(3,13,26,.96);border-bottom:1px solid var(--b2);display:flex;align-items:center;padding:0 28px;z-index:1000;backdrop-filter:blur(14px);}
+.logo{font-family:'Rajdhani',sans-serif;font-size:25px;font-weight:700;letter-spacing:2.5px;color:var(--c1);text-shadow:0 0 24px rgba(0,212,170,.4);margin-right:30px;display:flex;align-items:center;gap:13px;white-space:nowrap;}
+.logo small{font-size:11px;letter-spacing:1px;color:var(--t3);font-family:'Share Tech Mono',monospace;font-weight:400;}
+.logo-hex{width:36px;height:36px;background:linear-gradient(135deg,var(--c1),var(--c2));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);animation:hpulse 3s ease-in-out infinite;position:relative;flex-shrink:0;}
+@keyframes hpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.72;transform:scale(1.08);}}
+.nav-tabs{display:flex;gap:3px;flex:1;min-width:0;overflow-x:auto;}
+.ntab{padding:10px 15px;font-size:14px;color:var(--t2);background:none;border:none;cursor:pointer;border-radius:6px;transition:all .2s;white-space:nowrap;font-family:'Noto Sans SC',sans-serif;font-weight:500;flex-shrink:0;}
+.ntab:hover{color:var(--t1);background:var(--bgh);}
+.ntab.on{color:var(--c1);background:rgba(0,212,170,.1);box-shadow:inset 0 -2px 0 var(--c1);}
+.bar-r{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0;}
+.rbadge{padding:7px 14px;border-radius:14px;font-size:12.5px;font-family:'Share Tech Mono',monospace;background:rgba(139,92,246,.18);color:#a78bfa;border:1px solid rgba(139,92,246,.4);display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.fid{font-family:'Share Tech Mono',monospace;font-size:12.5px;color:var(--c3);background:rgba(255,215,0,.08);padding:5px 11px;border-radius:4px;border:1px solid rgba(255,215,0,.2);white-space:nowrap;}
+.unm{font-size:14px;color:var(--t2);font-weight:500;white-space:nowrap;}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 8px var(--c1);animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ============ SIDEBAR ============ */
+.side{position:fixed;left:0;top:72px;bottom:0;width:266px;background:var(--bg2);border-right:1px solid var(--b1);overflow-y:auto;z-index:900;padding:18px 0 60px;}
+.slbl{padding:16px 24px 9px;font-size:11px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;font-weight:600;display:flex;align-items:center;gap:8px;}
+.slbl::after{content:'';flex:1;height:1px;background:var(--b1);}
+.sit{display:flex;align-items:center;gap:12px;padding:11px 24px;font-size:14px;color:var(--t2);cursor:pointer;transition:all .15s;border-left:3px solid transparent;}
+.sit:hover{color:var(--t1);background:var(--bgh);}
+.sit.on{color:var(--c1);background:rgba(0,212,170,.07);border-left-color:var(--c1);}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--t3);flex-shrink:0;}
+.sit.on .sdot{background:var(--c1);box-shadow:0 0 8px var(--c1);}
+.sit .stab-pill{margin-left:auto;font-size:10px;font-family:'Share Tech Mono',monospace;padding:1px 7px;border-radius:8px;background:rgba(255,71,87,.16);color:var(--c4);border:1px solid rgba(255,71,87,.3);}
+
+/* ============ MAIN / PAGES ============ */
+.main{margin-left:266px;padding-top:72px;min-height:100vh;position:relative;z-index:1;}
+.pg{display:none;padding:34px 38px;}
+.pg.on{display:block;animation:fin .35s ease;}
+@keyframes fin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.ph{margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--b1);}
+.pt{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;letter-spacing:2px;margin-bottom:7px;}
+.pt .tcn{color:var(--c1);}
+.pd{font-size:14.5px;color:var(--t2);line-height:1.6;}
+.subbar{display:flex;gap:6px;padding:7px;background:var(--bg2);border:1px solid var(--b1);border-radius:12px;margin-bottom:26px;overflow-x:auto;}
+.stab{padding:11px 20px;border-radius:8px;border:none;background:transparent;color:var(--t2);font-size:14px;font-weight:500;font-family:'Noto Sans SC',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.stab .stab-num{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--t3);background:var(--bg);padding:3px 8px;border-radius:7px;}
+.stab:hover{color:var(--t1);background:var(--bgh);}
+.stab.on{color:var(--c1);background:rgba(0,212,170,.12);box-shadow:inset 0 0 0 1px rgba(0,212,170,.3);}
+.stab.on .stab-num{color:var(--c1);background:rgba(0,212,170,.15);}
+.sp{display:none;animation:fin .25s ease;}
+.sp.on{display:block;}
+
+/* ============ CARDS / GRID ============ */
+.card{background:var(--bg3);border:1px solid var(--b1);border-radius:12px;padding:26px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c1),transparent);opacity:.4;}
+.card.dng::before{background:linear-gradient(90deg,transparent,var(--c4),transparent);opacity:.5;}
+.card.gold::before{background:linear-gradient(90deg,transparent,var(--c3),transparent);}
+.ct{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:600;color:var(--t1);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.ct::before{content:'';width:4px;height:20px;background:var(--c1);border-radius:2px;box-shadow:0 0 12px var(--c1);}
+.ct.dng::before{background:var(--c4);box-shadow:0 0 12px var(--c4);}
+.ct.gold::before{background:var(--c3);box-shadow:0 0 12px var(--c3);}
+.ct .ct-r{margin-left:auto;font-size:12px;color:var(--t3);font-family:'Share Tech Mono',monospace;letter-spacing:.5px;font-weight:400;text-transform:none;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+@media(max-width:1200px){.g4{grid-template-columns:1fr 1fr;}.g3{grid-template-columns:1fr;}}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 21px;border-radius:8px;font-size:14px;font-family:'Noto Sans SC',sans-serif;cursor:pointer;transition:all .2s;border:none;font-weight:500;}
+.bp{background:linear-gradient(135deg,var(--c1),var(--c2));color:#021018;box-shadow:0 0 18px rgba(0,212,170,.3);font-weight:600;}
+.bp:hover{box-shadow:0 0 28px rgba(0,212,170,.5);transform:translateY(-1px);}
+.bo{background:transparent;border:1px solid var(--b2);color:var(--t2);}
+.bo:hover{border-color:var(--c1);color:var(--c1);background:rgba(0,212,170,.05);}
+.bd{background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4);color:var(--c4);}
+.bd:hover{background:rgba(255,71,87,.2);}
+.bg{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);color:var(--c3);}
+.bg:hover{background:rgba(255,215,0,.16);}
+.sm{padding:8px 15px;font-size:13px;}
+
+/* ============ STAT / KPI ============ */
+.sc{background:var(--bg3);border:1px solid var(--b1);border-radius:12px;padding:24px;text-align:center;transition:all .25s;cursor:default;position:relative;overflow:hidden;}
+.sc:hover{border-color:var(--c1);transform:translateY(-3px);box-shadow:0 0 24px rgba(0,212,170,.18);}
+.sc.dng:hover{border-color:var(--c4);box-shadow:0 0 24px rgba(255,71,87,.22);}
+.sv{font-family:'Rajdhani',sans-serif;font-size:44px;font-weight:700;line-height:1;margin-bottom:10px;}
+.sl{font-size:13.5px;color:var(--t2);letter-spacing:1px;font-weight:500;}
+.sd{font-size:11.5px;margin-top:10px;font-family:'Share Tech Mono',monospace;color:var(--t3);}
+.kpi-ic{position:absolute;top:14px;right:16px;font-size:22px;opacity:.18;}
+
+/* ============ BADGES / TAGS ============ */
+.ab{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:6px;font-size:12.5px;font-family:'Share Tech Mono',monospace;margin:3px;font-weight:500;}
+.ad{background:rgba(0,136,255,.15);border:1px solid rgba(0,136,255,.4);color:#60b4ff;}
+.ar{background:rgba(0,212,170,.15);border:1px solid rgba(0,212,170,.4);color:var(--c1);}
+.ao{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);color:#a78bfa;}
+.ap{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--c3);}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:5px;font-size:11.5px;font-family:'Share Tech Mono',monospace;font-weight:500;}
+.ts{background:rgba(0,212,170,.15);color:var(--c1);border:1px solid rgba(0,212,170,.3);}
+.tw{background:rgba(255,149,0,.15);color:#ff9500;border:1px solid rgba(255,149,0,.3);}
+.te{background:rgba(255,71,87,.15);color:var(--c4);border:1px solid rgba(255,71,87,.3);}
+.ti{background:rgba(0,136,255,.15);color:#60b4ff;border:1px solid rgba(0,136,255,.3);}
+.tg{background:rgba(255,215,0,.1);color:var(--c3);border:1px solid rgba(255,215,0,.3);}
+.tp{background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.3);}
+
+/* ============ PROGRESS ============ */
+.pb{height:7px;background:var(--b1);border-radius:3px;overflow:hidden;margin-top:11px;}
+.pf{height:100%;border-radius:3px;transition:width .8s ease;}
+.pc{background:linear-gradient(90deg,var(--c2),var(--c1));}
+.pg2{background:linear-gradient(90deg,#ff9500,var(--c3));}
+.pr{background:linear-gradient(90deg,#ff4757,#ff6b81);}
+.pp{background:linear-gradient(90deg,#6d28d9,#8b5cf6);}
+
+/* ============ TABLE ============ */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;}
+.tbl th{padding:13px 16px;text-align:left;font-size:11.5px;font-family:'Share Tech Mono',monospace;color:var(--t3);letter-spacing:1.2px;border-bottom:1px solid var(--b1);text-transform:uppercase;font-weight:600;}
+.tbl td{padding:13px 16px;border-bottom:1px solid rgba(14,45,66,.5);color:var(--t2);}
+.tbl tr:hover td{background:var(--bgh);color:var(--t1);}
+
+/* ============ STEP FLOW (circles) ============ */
+.sf{display:flex;align-items:center;margin:18px 0;}
+.sn-step{flex:1;text-align:center;}
+.sc2{width:50px;height:50px;border-radius:50%;border:2.5px solid var(--b2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;transition:all .3s;}
+.sc2.done{border-color:var(--c1);background:rgba(0,212,170,.12);color:var(--c1);box-shadow:0 0 16px rgba(0,212,170,.3);}
+.sc2.act{border-color:var(--c3);background:rgba(255,215,0,.08);color:var(--c3);animation:sp 1.5s infinite;}
+.sc2.deny{border-color:var(--c4);background:rgba(255,71,87,.12);color:var(--c4);box-shadow:0 0 16px rgba(255,71,87,.35);}
+.sc2.idle{border-color:var(--t3);color:var(--t3);}
+@keyframes sp{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.4);}50%{box-shadow:0 0 0 10px rgba(255,215,0,0);}}
+.slb{font-size:12.5px;color:var(--t2);font-weight:500;}
+.sc3{flex:.3;height:2px;background:var(--b1);margin-bottom:24px;border-radius:1px;transition:all .3s;}
+.sc3.dl{background:var(--c1);box-shadow:0 0 6px var(--c1);}
+.sc3.dr{background:var(--c4);box-shadow:0 0 6px var(--c4);}
+
+/* ============ HASH / CODE VALUES ============ */
+.hv{font-family:'Share Tech Mono',monospace;font-size:12.5px;color:var(--c1);background:rgba(0,212,170,.05);padding:10px 14px;border-radius:6px;border:1px solid rgba(0,212,170,.15);word-break:break-all;line-height:1.7;}
+.cv{font-family:'Share Tech Mono',monospace;font-size:12.5px;color:var(--c3);background:rgba(255,215,0,.05);padding:10px 14px;border-radius:5px;word-break:break-all;line-height:1.7;}
+.cipher{font-family:'Share Tech Mono',monospace;font-size:12.5px;color:#ff8fa0;background:rgba(255,71,87,.05);padding:10px 14px;border-radius:6px;border:1px solid rgba(255,71,87,.15);word-break:break-all;line-height:1.7;}
+
+/* ============ MODAL ============ */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.modal.on{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--b2);border-radius:14px;padding:32px;width:640px;max-width:92vw;max-height:84vh;overflow-y:auto;position:relative;box-shadow:0 8px 48px rgba(0,0,0,.5);}
+.mttl{font-family:'Rajdhani',sans-serif;font-size:23px;font-weight:700;color:var(--c1);margin-bottom:22px;letter-spacing:1.2px;}
+.mclose{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--t3);cursor:pointer;font-size:24px;}
+.mclose:hover{color:var(--t1);}
+
+/* ============ INPUT ============ */
+.inp{width:100%;background:var(--bg);border:1px solid var(--b2);border-radius:8px;padding:13px 16px;color:var(--t1);font-size:15px;font-family:'Noto Sans SC',sans-serif;outline:none;transition:all .2s;}
+.inp:focus{border-color:var(--c1);box-shadow:0 0 14px rgba(0,212,170,.18);}
+textarea.inp{resize:none;line-height:1.7;}
+
+/* ============ DIVIDER / HELPERS ============ */
+.div{height:1px;background:var(--b1);margin:22px 0;}
+.fb{display:flex;}.fc{display:flex;align-items:center;justify-content:center;}.fbb{display:flex;align-items:center;justify-content:space-between;}
+.fw{flex-wrap:wrap;}
+.g8{gap:12px;}.g12{gap:18px;}.g16{gap:24px;}
+.mt8{margin-top:14px;}.mt12{margin-top:18px;}.mt16{margin-top:24px;}
+.mb8{margin-bottom:14px;}.mb12{margin-bottom:18px;}.mb16{margin-bottom:24px;}
+.tcn{color:var(--c1);}.tgd{color:var(--c3);}.tr{color:var(--c4);}.tm{color:var(--t3);}.tpu{color:#a78bfa;}.tbl-c{color:#60b4ff;}
+.tsm{font-size:13px;}.txs{font-size:11.5px;}.tmn{font-family:'Share Tech Mono',monospace;}.wf{width:100%;}
+.tc-ctr{text-align:center;}
+.lb{height:3px;background:linear-gradient(90deg,transparent,var(--c1),transparent);animation:la 1.5s linear infinite;background-size:200%;border-radius:2px;}
+@keyframes la{0%{background-position:-200% center;}100%{background-position:200% center;}}
+
+::-webkit-scrollbar{width:7px;height:7px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--c1);}
+
+/* ============ 14-STEP FLOW ============ */
+.fstep{display:flex;align-items:center;gap:16px;background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:14px 18px;margin-bottom:9px;transition:all .4s;cursor:default;}
+.fnum{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--c1);min-width:42px;text-align:center;opacity:.7;}
+.ftx{flex:1;font-size:13.5px;color:var(--t1);line-height:1.55;}
+.ftx strong{color:var(--t1);font-size:14.5px;}
+.falgo{font-family:'Share Tech Mono',monospace;font-size:11px;padding:2px 9px;border-radius:5px;background:rgba(0,136,255,.12);color:#60b4ff;border:1px solid rgba(0,136,255,.25);white-space:nowrap;}
+
+/* ============ ENCRYPT PIPELINE ============ */
+.ef-step{background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--t2);font-family:'Share Tech Mono',monospace;transition:all .4s;text-align:center;min-width:86px;}
+.ef-arrow{color:var(--c1);font-size:19px;font-weight:700;display:flex;align-items:center;}
+
+/* ============ QUADRANT CARDS ============ */
+.qcard{border-radius:12px;padding:24px;position:relative;overflow:hidden;cursor:default;transition:all .3s;background:var(--bg3);border:1px solid var(--b1);}
+.qcard:hover{transform:translateY(-4px);}
+.domain-badge{font-family:'Share Tech Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:3px;font-weight:600;display:inline-block;margin-top:4px;}
+.db-chain{background:rgba(255,215,0,.15);color:var(--c3);border:1px solid rgba(255,215,0,.3);}
+.db-server{background:rgba(0,136,255,.15);color:#60b4ff;border:1px solid rgba(0,136,255,.3);}
+.db-client{background:rgba(0,212,170,.15);color:var(--c1);border:1px solid rgba(0,212,170,.3);}
+.db-dynamic{background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.3);}
+
+/* ============ THREAT TICKER (NEW) ============ */
+.ticker-wrap{background:linear-gradient(90deg,rgba(255,71,87,.06),rgba(10,30,48,.4));border:1px solid var(--b1);border-radius:10px;overflow:hidden;display:flex;align-items:center;height:46px;margin-bottom:22px;}
+.ticker-tag{background:var(--c4);color:#fff;font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:700;padding:0 16px;height:100%;display:flex;align-items:center;gap:7px;letter-spacing:1px;white-space:nowrap;}
+.ticker-tag .livedot{background:#fff;box-shadow:0 0 8px #fff;}
+.ticker-view{flex:1;overflow:hidden;position:relative;height:100%;}
+.ticker-track{position:absolute;display:flex;align-items:center;height:100%;white-space:nowrap;animation:tickscroll 38s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tickscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ti-item{font-family:'Share Tech Mono',monospace;font-size:12.5px;padding:0 26px;display:inline-flex;align-items:center;gap:8px;color:var(--t2);}
+.ti-item b{font-weight:600;}
+.ti-allow{color:var(--c1);}.ti-deny{color:#ff8fa0;}.ti-chain{color:var(--c3);}
+
+/* ============ AGENT CARD (NEW - selectable) ============ */
+.agent-card{background:var(--bg3);border:1px solid var(--b1);border-radius:11px;padding:18px;cursor:pointer;transition:all .2s;position:relative;}
+.agent-card:hover{border-color:var(--b2);transform:translateY(-2px);}
+.agent-card.sel{border-color:var(--c5);background:rgba(139,92,246,.07);box-shadow:0 0 18px rgba(139,92,246,.2);}
+.agent-card.sel::after{content:'✓ 已选';position:absolute;top:12px;right:12px;font-family:'Share Tech Mono',monospace;font-size:10.5px;color:#a78bfa;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.4);padding:2px 8px;border-radius:8px;}
+.agent-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.agent-ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);}
+.agent-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--t1);line-height:1.2;}
+.agent-sub{font-size:11.5px;color:var(--t3);font-family:'Share Tech Mono',monospace;}
+.mini-ab{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;font-size:11px;font-family:'Share Tech Mono',monospace;margin:2px 3px 2px 0;}
+
+/* ============ ASSET CARD (NEW - selectable) ============ */
+.asset-card{background:var(--bg3);border:1px solid var(--b1);border-radius:11px;padding:18px;cursor:pointer;transition:all .2s;position:relative;}
+.asset-card:hover{border-color:var(--b2);transform:translateY(-2px);}
+.asset-card.sel{border-color:var(--c3);background:rgba(255,215,0,.05);box-shadow:0 0 18px rgba(255,215,0,.18);}
+.asset-card.sel::after{content:'✓ 目标';position:absolute;top:12px;right:12px;font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--c3);background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);padding:2px 8px;border-radius:8px;}
+.asset-head{display:flex;align-items:center;gap:11px;margin-bottom:10px;}
+.asset-ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.28);}
+.asset-name{font-size:14.5px;font-weight:600;color:var(--t1);line-height:1.25;}
+.policy-chip{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--c3);background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.2);border-radius:6px;padding:7px 10px;margin-top:8px;line-height:1.6;}
+.sens-bar{height:5px;border-radius:3px;margin-top:10px;background:var(--b1);overflow:hidden;}
+.sens-fill{height:100%;border-radius:3px;}
+
+/* ============ VERDICT / CLAUSE (NEW) ============ */
+.verdict{border-radius:12px;padding:22px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden;}
+.verdict.allow{background:linear-gradient(135deg,rgba(0,212,170,.1),rgba(0,136,255,.05));border:1px solid rgba(0,212,170,.4);}
+.verdict.deny{background:linear-gradient(135deg,rgba(255,71,87,.12),rgba(26,12,18,.4));border:1px solid rgba(255,71,87,.45);}
+.verdict-big{font-family:'Rajdhani',sans-serif;font-size:40px;font-weight:700;letter-spacing:2px;line-height:1;}
+.verdict.allow .verdict-big{color:var(--c1);text-shadow:0 0 26px rgba(0,212,170,.4);}
+.verdict.deny .verdict-big{color:var(--c4);text-shadow:0 0 26px rgba(255,71,87,.45);}
+.clause-row{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--b1);border-radius:9px;padding:13px 16px;margin-bottom:9px;font-family:'Share Tech Mono',monospace;font-size:13.5px;transition:all .35s;opacity:.35;transform:translateX(-8px);}
+.clause-row.shown{opacity:1;transform:translateX(0);}
+.clause-row.pass{border-color:rgba(0,212,170,.35);}
+.clause-row.fail{border-color:rgba(255,71,87,.4);background:rgba(255,71,87,.04);}
+.clause-mark{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:14px;}
+.clause-row.pass .clause-mark{background:rgba(0,212,170,.16);color:var(--c1);border:1px solid rgba(0,212,170,.4);}
+.clause-row.fail .clause-mark{background:rgba(255,71,87,.16);color:var(--c4);border:1px solid rgba(255,71,87,.4);}
+.clause-expr{flex:1;color:var(--t1);}
+.clause-actual{color:var(--t3);font-size:12px;}
+
+/* ============ DONUT GAUGE (NEW) ============ */
+.donut{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;}
+.donut::before{content:'';position:absolute;inset:11px;border-radius:50%;background:var(--bg3);}
+.donut-val{position:relative;font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;line-height:1;}
+.donut-sub{position:relative;font-size:10px;color:var(--t3);font-family:'Share Tech Mono',monospace;margin-top:2px;}
+
+/* ============ GAUGE NUMBER (MIA) ============ */
+.gauge-number{font-family:'Rajdhani',sans-serif;font-size:50px;font-weight:700;color:var(--c1);line-height:1;letter-spacing:1px;margin:8px 0;text-shadow:0 0 26px rgba(0,212,170,.4);}
+.gauge-target{font-size:12.5px;color:var(--t3);font-family:'Share Tech Mono',monospace;}
+
+/* ============ TIMELINE ============ */
+.tl{position:relative;padding-left:30px;}
+.tl::before{content:'';position:absolute;left:9px;top:4px;bottom:4px;width:2px;background:var(--b2);}
+.tli{position:relative;margin-bottom:16px;cursor:pointer;}
+.tld:empty{position:absolute;left:-29px;top:5px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--b2);background:var(--bg);}
+.tli.tu .tld:empty{border-color:var(--c2);background:rgba(0,136,255,.3);}
+.tli.tq .tld:empty{border-color:var(--c1);background:rgba(0,212,170,.3);}
+.tli.tup .tld:empty{border-color:var(--c3);background:rgba(255,215,0,.3);}
+.tli.tdn .tld:empty{border-color:var(--c4);background:rgba(255,71,87,.4);box-shadow:0 0 8px rgba(255,71,87,.5);}
+.tld{font-size:12.5px;color:var(--t3);line-height:1.55;}
+.tlc{background:var(--bg3);border:1px solid var(--b1);border-radius:8px;padding:13px 18px;transition:all .2s;}
+.tlc:empty{display:none;}
+.tli:hover .tlc{border-color:var(--b2);}
+
+/* ============ RESULT / ANSWER ============ */
+.rs{background:var(--bg);border:1px solid var(--b1);border-radius:10px;padding:16px;margin-bottom:12px;transition:all .3s;}
+.rs.ra{border-color:var(--c1);box-shadow:0 0 16px rgba(0,212,170,.13);}
+.uz{border:2px dashed var(--b2);border-radius:12px;padding:48px 34px;text-align:center;cursor:pointer;transition:all .2s;}
+.uz:hover{border-color:var(--c1);background:rgba(0,212,170,.03);}
+.ac{background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(0,136,255,.04));border:1px solid rgba(0,212,170,.22);border-radius:12px;padding:24px;}
+.at{font-size:15.5px;line-height:1.95;color:var(--t1);margin-bottom:18px;}
+.cite{display:inline-flex;align-items:center;background:rgba(0,136,255,.12);border:1px solid rgba(0,136,255,.3);color:#60b4ff;padding:2px 7px;border-radius:4px;font-size:11px;font-family:'Share Tech Mono',monospace;cursor:pointer;vertical-align:middle;}
+.pv{display:flex;align-items:center;gap:20px;padding:13px 18px;background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15);border-radius:10px;font-size:13.5px;color:var(--c1);font-family:'Share Tech Mono',monospace;flex-wrap:wrap;}
+
+/* ============ TREE NODE (policy editor) ============ */
+.ptn{display:flex;align-items:center;padding:9px 13px;border-radius:6px;gap:10px;margin:5px 0;transition:all .15s;font-family:'Share Tech Mono',monospace;font-size:13px;}
+.tn{font-weight:600;color:var(--t1);font-size:14px;line-height:1.4;}
+.top-node{background:rgba(0,136,255,.12);border:1px solid rgba(0,136,255,.3);color:#60b4ff;padding:4px 10px;border-radius:5px;font-size:12px;}
+.tat{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.3);color:var(--c1);padding:5px 12px;border-radius:5px;}
+.tchild{padding-left:28px;border-left:1px dashed var(--b2);margin-left:14px;}
+.tch{color:var(--c1);}
+
+/* ============ SWITCH ============ */
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:var(--b2);cursor:pointer;transition:all .25s;flex-shrink:0;}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--t2);transition:all .25s;}
+.sw.on{background:rgba(0,212,170,.4);}
+.sw.on::after{left:25px;background:var(--c1);box-shadow:0 0 8px var(--c1);}
+
+/* ============ RADAR / CANVAS WRAP ============ */
+.cv-wrap{background:rgba(3,13,26,.5);border:1px solid var(--b1);border-radius:10px;padding:10px;}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t2);font-family:'Share Tech Mono',monospace;}
+.legend-dot{width:12px;height:12px;border-radius:3px;}
+/* ============ DONUT RING (var-driven) ============ */
+.donut{background:conic-gradient(var(--col,var(--c1)) calc(var(--p,50)*1%), rgba(255,255,255,.05) 0);}
+.donut::after{content:'';position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 24px -4px var(--col,var(--c1));opacity:.5;z-index:-1;}
+
+/* ============ ATTRIBUTE TREE (admin) ============ */
+.tree{padding:4px 2px;}
+.tnode{display:inline-block;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.5px;padding:7px 15px;border-radius:9px;font-size:14px;}
+.tn-root{background:linear-gradient(135deg,rgba(0,212,170,.16),rgba(0,136,255,.1));border:1px solid var(--c1);color:var(--c1);margin-bottom:6px;}
+.tbranch{margin:10px 0 4px 18px;padding-left:18px;border-left:2px solid var(--b2);}
+.tn-cat{background:var(--bgh);border:1px solid var(--b2);color:var(--t1);margin-bottom:8px;}
+.tleaf{display:flex;flex-wrap:wrap;gap:6px;padding-left:6px;}
+
+/* ============ MERKLE TREE SVG (bc) ============ */
+.mk-edge{stroke:var(--b2);stroke-width:1.5;}
+.mk-root{fill:rgba(255,215,0,.12);stroke:var(--c3);stroke-width:1.5;}
+.mk-node{fill:rgba(0,212,170,.1);stroke:var(--c1);stroke-width:1.4;}
+.mk-leaf{fill:var(--bgh);stroke:var(--b2);stroke-width:1.2;}
+.mk-tx{fill:var(--t1);font-size:13px;text-anchor:middle;font-family:'Share Tech Mono',monospace;}
+.mk-tx-root{fill:var(--c3);font-weight:bold;}
+.mk-tx-sm{font-size:11px;fill:var(--t2);}
+
+/* ============ HISTOGRAM BARS (sec charts) ============ */
+.vbars{display:flex;align-items:flex-end;gap:5px;height:90px;padding:8px 4px 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.15));border-radius:8px;}
+.vbars-wide{height:110px;}
+.vbar{flex:1;display:flex;align-items:flex-end;}
+.vbar-fill{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--c1),rgba(0,212,170,.25));transition:height .6s cubic-bezier(.2,.8,.2,1);min-height:3px;}
+.vbar-fill.vb-warn{background:linear-gradient(180deg,#ff9500,rgba(255,71,87,.3));}
+
+/* ============ HEATMAP (sec charts) ============ */
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;}
+.heat-cell{aspect-ratio:1;border-radius:4px;background:var(--bg3);transition:background .4s;}
+
+/* ============ CONTROL ROWS (sec control) ============ */
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--b1);}
+.ctrl-row:last-child{border-bottom:none;}
+.te-t{color:var(--c4);font-family:'Share Tech Mono',monospace;font-size:13px;}
+
+/* ============ MODAL polish ============ */
+.modal{position:fixed;inset:0;background:rgba(2,8,16,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;}
+.modal.on{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--b2);border-radius:16px;max-width:560px;width:100%;padding:30px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);max-height:86vh;overflow:auto;}
+.mclose{cursor:pointer;color:var(--t2);font-size:22px;line-height:1;background:none;border:none;}
+.mclose:hover{color:var(--c4);}
+.mttl{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;}
+
+/* ============ TOAST ============ */
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--bg3);border:1px solid var(--c1);color:var(--t1);padding:14px 26px;border-radius:11px;font-size:14px;font-weight:500;box-shadow:0 14px 40px -8px rgba(0,0,0,.7);opacity:0;transition:all .4s cubic-bezier(.2,.8,.2,1);z-index:200;display:flex;align-items:center;gap:10px;max-width:90vw;pointer-events:none;}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1;}
+#toast.deny{border-color:var(--c4);box-shadow:0 14px 40px -8px rgba(255,71,87,.4);}
+#toast.deny::before{content:'⛔';}
+#toast.allow{border-color:var(--c1);}
+#toast.allow::before{content:'✓';}
+
+/* ============ FLOW STEP ACTIVE ============ */
+.fstep.act{background:linear-gradient(135deg,rgba(0,212,170,.14),rgba(0,136,255,.06));border-color:var(--c1);box-shadow:0 0 22px -6px rgba(0,212,170,.5);transform:translateX(5px);}
+.fstep.act .fnum{opacity:1;text-shadow:0 0 14px rgba(0,212,170,.6);}
+
+/* ============ CONSOLE PIPELINE STEPS ============ */
+.csteps{display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.cstep{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:9px;min-width:74px;border:1px solid var(--b1);background:var(--bg2);}
+.cstep-c{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;}
+.cstep-t{font-size:11.5px;color:var(--t1);font-weight:600;white-space:nowrap;}
+.cstep-s{font-size:9.5px;color:var(--t3);font-family:'Share Tech Mono',monospace;white-space:nowrap;}
+.cs-ok{border-color:rgba(0,212,170,.4);}
+.cs-ok .cstep-c{background:rgba(0,212,170,.16);color:var(--c1);border:1px solid var(--c1);}
+.cs-fail{border-color:rgba(255,215,0,.4);}
+.cs-fail .cstep-c{background:rgba(255,215,0,.16);color:var(--c3);border:1px solid var(--c3);}
+.cs-deny{border-color:rgba(255,71,87,.45);}
+.cs-deny .cstep-c{background:rgba(255,71,87,.18);color:var(--c4);border:1px solid var(--c4);}
+.cstep-arr{color:var(--t3);font-size:14px;}
+.clauses{display:flex;flex-direction:column;gap:8px;}
+</style>
+</head>
+<body>
+
+<!-- ============================= TOP NAV ============================= -->
+<div class="bar">
+  <div class="logo"><div class="logo-hex"></div>VP-RAG<small>SENTINEL</small></div>
+  <div class="nav-tabs">
+    <button class="ntab on" onclick="go('login')">🛡 Agent 接入</button>
+    <button class="ntab" onclick="go('dash')">📊 治理总览</button>
+    <button class="ntab" onclick="go('kb')">🗄 资产治理</button>
+    <button class="ntab" onclick="go('qa')">🎯 越权拦截台</button>
+    <button class="ntab" onclick="go('admin')">🔑 策略授权</button>
+    <button class="ntab" onclick="go('bc')">⛓ 链上审计</button>
+    <button class="ntab" onclick="go('sec')">🔬 越权防护评估</button>
+  </div>
+  <div class="bar-r">
+    <span class="livedot" title="实时治理中"></span>
+    <span class="rbadge">🤖 接入主体 · AI Agent</span>
+    <span class="unm" id="topAgentName">FinOps 财务分析体</span>
+    <span class="fid" id="topFid">FID: 0x3f4a…b92c</span>
+    <button class="btn bo sm" onclick="go('login')">注销</button>
+  </div>
+</div>
+
+<!-- ============================= SIDEBAR ============================= -->
+<div class="side">
+  <div class="slbl">Agent 接入</div>
+  <div class="sit on" onclick="go('login')"><div class="sdot"></div>Agent 属性凭证</div>
+  <div class="sit" onclick="go('login')"><div class="sdot"></div>FID 匿名指纹</div>
+  <div class="slbl">治理总览</div>
+  <div class="sit" onclick="go('dash');sub('dash','overview')"><div class="sdot"></div>零信任态势</div>
+  <div class="sit" onclick="go('dash');sub('dash','quad')"><div class="sdot"></div>四象限防护架构</div>
+  <div class="sit" onclick="go('dash');sub('dash','arch')"><div class="sdot"></div>系统数据流图</div>
+  <div class="sit" onclick="go('dash');sub('dash','perf')"><div class="sdot"></div>运行性能监控</div>
+  <div class="sit" onclick="go('dash');sub('dash','flow')"><div class="sdot"></div>14步访问全流程</div>
+  <div class="slbl">资产治理 · DO</div>
+  <div class="sit" onclick="go('kb');sub('kb','upload')"><div class="sdot"></div>敏感资产入库分块</div>
+  <div class="sit" onclick="go('kb');sub('kb','cluster')"><div class="sdot"></div>密态向量聚类</div>
+  <div class="sit" onclick="go('kb');sub('kb','encrypt')"><div class="sdot"></div>三层加密封装</div>
+  <div class="sit" onclick="go('kb');sub('kb','chain')"><div class="sdot"></div>区块链存证锚定</div>
+  <div class="sit" onclick="go('kb');sub('kb','index')"><div class="sdot"></div>双层索引动态更新</div>
+  <div class="sit" onclick="go('kb');sub('kb','policy')"><div class="sdot"></div>访问策略编排</div>
+  <div class="slbl">越权拦截台 · Agent</div>
+  <div class="sit" onclick="go('qa');sub('qa','console')"><div class="sdot"></div>越权拦截控制台<span class="stab-pill">HOT</span></div>
+  <div class="sit" onclick="go('qa');sub('qa','trapdoor')"><div class="sdot"></div>查询陷门生成</div>
+  <div class="sit" onclick="go('qa');sub('qa','contract')"><div class="sdot"></div>合约策略求值</div>
+  <div class="sit" onclick="go('qa');sub('qa','rerank')"><div class="sdot"></div>密态粗筛与端侧精排</div>
+  <div class="sit" onclick="go('qa');sub('qa','answer')"><div class="sdot"></div>RAG 受控答案</div>
+  <div class="slbl">策略授权 · AA</div>
+  <div class="sit" onclick="go('admin');sub('admin','params')"><div class="sdot"></div>系统公共参数</div>
+  <div class="sit" onclick="go('admin');sub('admin','approval')"><div class="sdot"></div>Agent 注册审批</div>
+  <div class="sit" onclick="go('admin');sub('admin','keys')"><div class="sdot"></div>属性密钥分发</div>
+  <div class="sit" onclick="go('admin');sub('admin','attrs')"><div class="sdot"></div>属性体系管理</div>
+  <div class="slbl">链上审计</div>
+  <div class="sit" onclick="go('bc');sub('bc','explorer')"><div class="sdot"></div>交易浏览器</div>
+  <div class="sit" onclick="go('bc');sub('bc','merkle')"><div class="sdot"></div>Merkle 树验证</div>
+  <div class="sit" onclick="go('bc');sub('bc','events')"><div class="sdot"></div>合约事件日志</div>
+  <div class="slbl">越权防护评估</div>
+  <div class="sit" onclick="go('sec');sub('sec','breach')"><div class="sdot"></div>越权拦截看板</div>
+  <div class="sit" onclick="go('sec');sub('sec','gauges')"><div class="sdot"></div>MIA 四维防御</div>
+  <div class="sit" onclick="go('sec');sub('sec','charts')"><div class="sdot"></div>侧信道分布</div>
+  <div class="sit" onclick="go('sec');sub('sec','pareto')"><div class="sdot"></div>帕累托权衡</div>
+  <div class="sit" onclick="go('sec');sub('sec','control')"><div class="sdot"></div>混淆机制控制</div>
+</div>
+
+<div class="main">
+
+<!-- ============================= LOGIN / AGENT IDENTITY ============================= -->
+<div id="pg-login" class="pg on">
+  <div style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 130px);padding:24px;">
+  <div style="width:100%;max-width:740px;">
+    <div style="text-align:center;margin-bottom:34px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:44px;font-weight:700;color:var(--c1);letter-spacing:3px;text-shadow:0 0 26px rgba(0,212,170,.45);margin-bottom:8px;">VP-RAG SENTINEL</div>
+      <div style="font-size:15.5px;color:var(--t2);letter-spacing:1px;">企业级 AI Agent 零信任检索与<span class="tr">越权访问</span>防护平台</div>
+      <div style="font-size:12.5px;color:var(--t3);margin-top:7px;letter-spacing:.5px;font-family:'Share Tech Mono',monospace;">CP-ABE 密码级隔离 · HE 密态检索 · 链上越权存证 · 端侧零外泄</div>
+    </div>
+
+    <div class="card mb16">
+      <div class="ct">Agent 属性凭证 <span class="tag tp">CP-ABE 密钥载体</span></div>
+      <p class="tsm tm mb12">本 Agent 持有的属性集合即 <code class="tmn tcn">AttributeBasedEncryptionManager.keygen()</code> 派发的密钥分量。企业资产以访问策略加密，<b class="tr">属性不满足策略的 Agent 在密码学上无法解密</b>——越权请求并非"被规则拦下"，而是"算不出明文"。</p>
+      <div style="margin-bottom:16px;">
+        <span class="ab ad">部门:财务</span><span class="ab ar">角色:分析体</span>
+        <span class="ab ao">密级:L3</span><span class="ab ap">项目:集团并表</span><span class="ab ap">接入:MCP-Gateway</span>
+      </div>
+      <div class="div"></div>
+      <div class="g2 g12">
+        <div><div class="tsm tm mb8">Agent 真实标识 TID</div><div class="hv">agent_finops_0042@corp.internal</div></div>
+        <div><div class="tsm tm mb8">匿名指纹 FID <span class="tag ts">SHA-256 脱敏</span></div><div class="hv" style="color:var(--c3);">0x3f4a8bc2e1d09…b92c</div></div>
+      </div>
+      <p class="txs tm mt8">FID 使审计方可追责到"某 Agent"，却无法反推其真实身份与归属任务，兼顾<b class="tcn">可问责</b>与<b class="tcn">查询隐私</b>。</p>
+    </div>
+
+    <div class="card mb16">
+      <div class="ct gold">四元素认证包 <span class="tag te">防重放 · 防伪造</span></div>
+      <div class="g4 g12">
+        <div style="background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:18px;">
+          <div class="txs tm mb8">请求计数器 (防重放)</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;color:var(--c1);" id="reqc">Req #1024</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:18px;">
+          <div class="txs tm mb8">时间戳 (时效校验)</div>
+          <div class="tmn" style="color:var(--c1);font-size:17px;font-weight:600;" id="tsdsp">1716192000</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:18px;">
+          <div class="txs tm mb8">匿名 FID</div>
+          <div class="tmn" style="color:var(--c3);font-size:14px;">0x3f4a…b92c</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:18px;">
+          <div class="txs tm mb8">随机数 Nonce</div>
+          <div class="tmn" style="color:#a78bfa;font-size:14px;" id="nc">0x7f3c…a2e1</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:13px;margin-bottom:14px;">
+      <button class="btn bp wf" onclick="doLogin()" style="justify-content:center;padding:17px;font-size:16px;font-weight:600;">▶ &nbsp;CP-ABE 凭证验证 · 接入治理平面</button>
+      <button class="btn bo" onclick="refreshNonce()" title="刷新随机数" style="padding:17px 22px;font-size:18px;">↻</button>
+    </div>
+    <div style="text-align:center;display:flex;gap:11px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn bo sm" onclick="go('admin');toast('已切换至策略授权中心 (AA)')">🔑 策略授权中心入口</button>
+      <button class="btn bo sm" onclick="go('kb');toast('已切换至数据治理方 (DO)')">🗄 数据治理方入口</button>
+      <button class="btn bo sm" onclick="showM('m-params')">🔍 查看系统公共参数</button>
+    </div>
+
+    <div style="margin-top:22px;font-size:11.5px;color:var(--t3);text-align:center;font-family:'Share Tech Mono',monospace;">在「越权拦截台」可任选 Agent × 资产组合，实时演示授权放行与越权拦截的密码学全过程</div>
+  </div>
+  </div>
+</div>
+
+<!-- ============================= GOVERNANCE DASHBOARD ============================= -->
+<div id="pg-dash" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">治理总览 <span class="tcn">/ ZERO-TRUST OPS</span></div>
+        <div class="pd">企业 AI Agent 访问态势 · 越权拦截实时监测 · VP-RAG Sentinel 运行状态</div>
+      </div>
+      <div class="fb g8 fw">
+        <button class="btn bo sm" onclick="toast('实时刷新已开启 · 5s 轮询')">🔄 实时刷新</button>
+        <button class="btn bg sm" onclick="toast('治理周报已导出 (PDF)')">📊 导出周报</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- live threat ticker (persists across dash subtabs) -->
+  <div class="ticker-wrap">
+    <div class="ticker-tag"><span class="livedot"></span>LIVE 访问流</div>
+    <div class="ticker-view"><div class="ticker-track" id="tickTrack"></div></div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('dash','overview',this)"><span class="stab-num">01</span>零信任态势</button>
+    <button class="stab" onclick="sub('dash','quad',this)"><span class="stab-num">02</span>四象限防护架构</button>
+    <button class="stab" onclick="sub('dash','arch',this)"><span class="stab-num">03</span>系统数据流</button>
+    <button class="stab" onclick="sub('dash','perf',this)"><span class="stab-num">04</span>性能监控</button>
+    <button class="stab" onclick="sub('dash','flow',this)"><span class="stab-num">05</span>14步访问全流程</button>
+  </div>
+
+  <!-- 01 态势 -->
+  <div class="sp on" data-parent="dash" data-sub="overview">
+    <div class="g4 g16 mb16">
+      <div class="sc"><span class="kpi-ic">🤖</span><div class="sv tpu cnt" data-to="186">0</div><div class="sl">受治理 AI Agent</div><div class="sd">MCP + API 双通道接入</div></div>
+      <div class="sc"><span class="kpi-ic">🔐</span><div class="sv tcn cnt" data-to="3842">0</div><div class="sl">加密企业资产</div><div class="sd">CHUNK_SIZE=512 · 15,368 向量</div></div>
+      <div class="sc"><span class="kpi-ic">📡</span><div class="sv tbl-c cnt" data-to="4271">0</div><div class="sl">今日 Agent 访问请求</div><div class="sd">峰值 312 req/min</div></div>
+      <div class="sc dng"><span class="kpi-ic">🚫</span><div class="sv tr cnt" data-to="138">0</div><div class="sl">今日越权拦截</div><div class="sd">100% 链上存证 · 不可抵赖</div></div>
+    </div>
+
+    <div class="g2 g16 mb16">
+      <div class="card" style="display:flex;align-items:center;gap:28px;">
+        <div class="donut" id="ovDonut" style="background:conic-gradient(var(--c1) 0% 96.8%, var(--c4) 96.8% 100%);">
+          <div style="position:relative;text-align:center;"><div class="donut-val tcn">96.8%</div><div class="donut-sub">合规放行率</div></div>
+        </div>
+        <div style="flex:1;">
+          <div class="ct" style="margin-bottom:14px;">访问裁决实时分布</div>
+          <div class="fbb mb8"><span class="tsm"><span class="tcn">●</span> 合规放行（属性满足策略）</span><span class="tmn tcn">4,133</span></div>
+          <div class="pb"><div class="pf pc" style="width:96.8%"></div></div>
+          <div class="fbb mb8 mt12"><span class="tsm"><span class="tr">●</span> 越权拦截（密码级阻断）</span><span class="tmn tr">138</span></div>
+          <div class="pb"><div class="pf pr" style="width:3.2%"></div></div>
+          <div class="fbb mt12"><span class="txs tm">其中：跨部门 61 · 密级跃升 44 · 项目越界 22 · 注入诱导 11</span></div>
+        </div>
+      </div>
+      <div class="card gold">
+        <div class="ct gold">链上存证概况</div>
+        <div class="fb g12" style="flex-direction:column;">
+          <div class="fbb"><span class="tsm tm">联盟链高度</span><span class="tmn tgd">#8,402,191</span></div>
+          <div class="fbb"><span class="tsm tm">今日上链交易</span><span class="tmn tgd">8,291</span></div>
+          <div class="fbb"><span class="tsm tm">资产 Merkle 根锚定</span><span class="tmn tgd">3,842 / 同步</span></div>
+          <div class="fbb"><span class="tsm tm">越权事件存证</span><span class="tmn tr">138 (immutable)</span></div>
+          <div class="fbb"><span class="tsm tm">出块共识</span><span class="tmn tgd">PBFT · 7 验证节点</span></div>
+          <div class="fbb"><span class="tsm tm">平均确认时延</span><span class="tmn tgd">1.8s</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2 g16">
+      <div class="card">
+        <div class="ct">系统运行概况</div>
+        <div class="fb g12" style="flex-direction:column;">
+          <div class="fbb"><span class="tsm tm">平台运行时间</span><span class="tmn tcn">472h 31m</span></div>
+          <div class="fbb"><span class="tsm tm">注册 / 在线 Agent</span><span class="tmn tcn">186 / 42</span></div>
+          <div class="fbb"><span class="tsm tm">向量库容量</span><span class="tmn tcn">15,368 / 100,000</span></div>
+          <div class="fbb"><span class="tsm tm">平均检索时延</span><span class="tmn tcn">142ms（HE 粗筛 + 端侧精排）</span></div>
+          <div class="fbb"><span class="tsm tm">嵌入模型</span><span class="tmn tcn">BGE-M3（dim=1024）</span></div>
+          <div class="fbb"><span class="tsm tm">混合检索权重</span><span class="tmn tcn">语义 0.7 + 关键词 0.3</span></div>
+        </div>
+      </div>
+      <div class="card dng">
+        <div class="ct dng">零信任安全状态</div>
+        <div class="fb g12" style="flex-direction:column;">
+          <div class="fbb"><span class="tsm tm">CP-ABE 活跃策略</span><span class="tmn tcn">23 / 30</span></div>
+          <div class="fbb"><span class="tsm tm">越权拦截率</span><span class="tmn tcn">100.0%</span></div>
+          <div class="fbb"><span class="tsm tm">MIA 成员推理准确率</span><span class="tmn tcn">50.2%（≈随机）</span></div>
+          <div class="fbb"><span class="tsm tm">密钥轮换周期</span><span class="tmn tcn">24h · PBKDF2-100K</span></div>
+          <div class="fbb"><span class="tsm tm">HE 方案</span><span class="tmn tcn">CKKS / TenSEAL · poly=8192</span></div>
+          <div class="fbb"><span class="tsm tm">AES-GCM 资产加密</span><span class="tmn tcn">256-bit 认证加密</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 四象限 -->
+  <div class="sp" data-parent="dash" data-sub="quad">
+    <div class="g2 g16 mb16">
+      <div class="qcard" style="border-left:4px solid var(--c3);">
+        <div style="font-size:25px;margin-bottom:6px;">⬡</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:var(--c3);margin-bottom:8px;">链上验证 · 越权存证</div>
+        <div class="tsm tm mb12">每次 Agent 访问裁决（放行 / 拒绝）写入联盟链，越权企图不可篡改、可追责，资产以 Merkle 根锚定防替换。</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="domain-badge db-chain">Merkle Root</span><span class="domain-badge db-chain">Smart Contract</span>
+          <span class="domain-badge db-chain">越权事件存证</span><span class="domain-badge db-chain">不可抵赖审计</span>
+        </div>
+      </div>
+      <div class="qcard" style="border-left:4px solid var(--c2);">
+        <div style="font-size:25px;margin-bottom:6px;">⊟</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:var(--c2);margin-bottom:8px;">链下检索 · 密态零知</div>
+        <div class="tsm tm mb12">服务端在 HE 密文域完成层次聚类粗筛，既看不到 Agent 查询明文，也看不到资产内容——检索方本身不会成为泄露点。</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="domain-badge db-server">HEEncryptionManager</span><span class="domain-badge db-server">HierarchicalClusterTree</span>
+          <span class="domain-badge db-server">EnhancedSecureRetriever</span>
+        </div>
+      </div>
+      <div class="qcard" style="border-left:4px solid var(--c1);">
+        <div style="font-size:25px;margin-bottom:6px;">⊡</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:var(--c1);margin-bottom:8px;">端侧重排 · 数据不出域</div>
+        <div class="tsm tm mb12">仅持有合法属性密钥的 Agent 端可解密候选块并由 Cross-Encoder 精排，明文绝不回传服务端，越权 Agent 拿到的永远是乱码密文。</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="domain-badge db-client">ClientSideReranker</span><span class="domain-badge db-client">ms-marco-MiniLM-L-6-v2</span>
+          <span class="domain-badge db-client">本地 SK 解密</span>
+        </div>
+      </div>
+      <div class="qcard" style="border-left:4px solid #a78bfa;">
+        <div style="font-size:25px;margin-bottom:6px;">↻</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:#a78bfa;margin-bottom:8px;">动态更新 · 策略热生效</div>
+        <div class="tsm tm mb12">资产增量入库与访问策略调整无需停机，密钥轮换与策略撤销即时上链生效，Agent 权限变更可秒级收敛。</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="domain-badge db-dynamic">VectorClusterManager</span><span class="domain-badge db-dynamic">增量索引</span>
+          <span class="domain-badge db-dynamic">策略撤销 / 轮换</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">四象限协同数据流</div>
+      <svg viewBox="0 0 820 150" style="width:100%;height:auto;">
+        <defs><marker id="ah1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#00d4aa"/></marker></defs>
+        <rect x="10" y="28" width="178" height="94" rx="10" fill="rgba(255,215,0,.08)" stroke="rgba(255,215,0,.4)" stroke-width="1.5"/>
+        <text x="99" y="58" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="bold">⬡ 链上验证</text>
+        <text x="99" y="80" text-anchor="middle" fill="#9fb3c4" font-size="11">越权存证</text>
+        <text x="99" y="98" text-anchor="middle" fill="#9fb3c4" font-size="11">Smart Contract</text>
+        <rect x="222" y="28" width="178" height="94" rx="10" fill="rgba(0,136,255,.08)" stroke="rgba(0,136,255,.4)" stroke-width="1.5"/>
+        <text x="311" y="58" text-anchor="middle" fill="#0088ff" font-size="14" font-weight="bold">⊟ 链下检索</text>
+        <text x="311" y="80" text-anchor="middle" fill="#9fb3c4" font-size="11">HE 密态粗筛</text>
+        <text x="311" y="98" text-anchor="middle" fill="#9fb3c4" font-size="11">层次聚类</text>
+        <rect x="434" y="28" width="178" height="94" rx="10" fill="rgba(0,212,170,.08)" stroke="rgba(0,212,170,.4)" stroke-width="1.5"/>
+        <text x="523" y="58" text-anchor="middle" fill="#00d4aa" font-size="14" font-weight="bold">⊡ 端侧重排</text>
+        <text x="523" y="80" text-anchor="middle" fill="#9fb3c4" font-size="11">本地解密</text>
+        <text x="523" y="98" text-anchor="middle" fill="#9fb3c4" font-size="11">明文精排</text>
+        <rect x="646" y="28" width="164" height="94" rx="10" fill="rgba(139,92,246,.08)" stroke="rgba(139,92,246,.4)" stroke-width="1.5"/>
+        <text x="728" y="58" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">↻ 动态更新</text>
+        <text x="728" y="80" text-anchor="middle" fill="#9fb3c4" font-size="11">策略热生效</text>
+        <text x="728" y="98" text-anchor="middle" fill="#9fb3c4" font-size="11">密钥轮换</text>
+        <line x1="188" y1="75" x2="222" y2="75" stroke="#00d4aa" stroke-width="2" marker-end="url(#ah1)"/>
+        <line x1="400" y1="75" x2="434" y2="75" stroke="#00d4aa" stroke-width="2" marker-end="url(#ah1)"/>
+        <line x1="612" y1="75" x2="646" y2="75" stroke="#00d4aa" stroke-width="2" marker-end="url(#ah1)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 03 架构 -->
+  <div class="sp" data-parent="dash" data-sub="arch">
+    <div class="card">
+      <div class="ct">系统实体与数据流（鼠标悬停查看实体职责）</div>
+      <svg viewBox="0 0 880 460" style="width:100%;height:auto;font-family:'Noto Sans SC',sans-serif;">
+        <defs>
+          <marker id="ah2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#00d4aa"/></marker>
+          <marker id="ahr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#ff4757"/></marker>
+        </defs>
+        <!-- nodes -->
+        <g class="arch-node"><rect x="30" y="40" width="180" height="80" rx="12" fill="rgba(139,92,246,.1)" stroke="#8b5cf6" stroke-width="1.6"/><text x="120" y="72" text-anchor="middle" fill="#a78bfa" font-size="15" font-weight="bold">🤖 AI Agent 群</text><text x="120" y="95" text-anchor="middle" fill="#9fb3c4" font-size="11">属性密钥 · 发起查询</text></g>
+        <g class="arch-node"><rect x="30" y="200" width="180" height="80" rx="12" fill="rgba(255,215,0,.08)" stroke="#ffd700" stroke-width="1.6"/><text x="120" y="232" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="bold">🔑 AA 策略授权</text><text x="120" y="255" text-anchor="middle" fill="#9fb3c4" font-size="11">keygen · 公共参数</text></g>
+        <g class="arch-node"><rect x="30" y="360" width="180" height="80" rx="12" fill="rgba(0,136,255,.08)" stroke="#0088ff" stroke-width="1.6"/><text x="120" y="392" text-anchor="middle" fill="#0088ff" font-size="15" font-weight="bold">🗄 DO 数据治理方</text><text x="120" y="415" text-anchor="middle" fill="#9fb3c4" font-size="11">资产三层加密 · 上链</text></g>
+        <g class="arch-node"><rect x="350" y="120" width="190" height="100" rx="12" fill="rgba(0,136,255,.1)" stroke="#0088ff" stroke-width="1.8"/><text x="445" y="155" text-anchor="middle" fill="#60b4ff" font-size="15" font-weight="bold">⊟ VDB 检索服务</text><text x="445" y="178" text-anchor="middle" fill="#9fb3c4" font-size="11">HE 密态内积粗筛</text><text x="445" y="197" text-anchor="middle" fill="#9fb3c4" font-size="11">层次聚类索引（零知）</text></g>
+        <g class="arch-node"><rect x="350" y="290" width="190" height="100" rx="12" fill="rgba(255,215,0,.1)" stroke="#ffd700" stroke-width="1.8"/><text x="445" y="325" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="bold">⛓ 联盟区块链</text><text x="445" y="348" text-anchor="middle" fill="#9fb3c4" font-size="11">合约策略求值 · 越权存证</text><text x="445" y="367" text-anchor="middle" fill="#9fb3c4" font-size="11">Merkle 锚定</text></g>
+        <g class="arch-node"><rect x="680" y="120" width="180" height="100" rx="12" fill="rgba(0,212,170,.1)" stroke="#00d4aa" stroke-width="1.8"/><text x="770" y="155" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="bold">⊡ Agent 端侧</text><text x="770" y="178" text-anchor="middle" fill="#9fb3c4" font-size="11">SK 解密 · Cross-Encoder</text><text x="770" y="197" text-anchor="middle" fill="#9fb3c4" font-size="11">明文不出域</text></g>
+        <g class="arch-node"><rect x="680" y="290" width="180" height="100" rx="12" fill="rgba(0,212,170,.06)" stroke="#00d4aa" stroke-width="1.4"/><text x="770" y="325" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="bold">🧠 受控 LLM</text><text x="770" y="348" text-anchor="middle" fill="#9fb3c4" font-size="11">RAG 受控生成</text><text x="770" y="367" text-anchor="middle" fill="#9fb3c4" font-size="11">引用溯源</text></g>
+        <!-- edges -->
+        <line x1="210" y1="240" x2="350" y2="170" stroke="#ffd700" stroke-width="1.6" marker-end="url(#ah2)" opacity=".7"/>
+        <text x="270" y="195" fill="#ffd700" font-size="10">②派发属性密钥</text>
+        <line x1="210" y1="400" x2="350" y2="350" stroke="#0088ff" stroke-width="1.6" marker-end="url(#ah2)" opacity=".7"/>
+        <text x="248" y="392" fill="#60b4ff" font-size="10">①加密资产上链</text>
+        <line x1="210" y1="80" x2="350" y2="150" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <text x="246" y="98" fill="#a78bfa" font-size="10">③密态查询陷门</text>
+        <line x1="445" y1="220" x2="445" y2="290" stroke="#00d4aa" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <text x="455" y="262" fill="#00d4aa" font-size="10">④令牌Ty/合约裁决</text>
+        <line x1="540" y1="170" x2="680" y2="170" stroke="#00d4aa" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <text x="556" y="160" fill="#00d4aa" font-size="10">⑤放行→密文候选</text>
+        <line x1="770" y1="220" x2="770" y2="290" stroke="#00d4aa" stroke-width="1.8" marker-end="url(#ah2)"/>
+        <text x="780" y="262" fill="#00d4aa" font-size="10">⑥解密精排→context</text>
+        <line x1="540" y1="340" x2="445" y2="395" stroke="#ff4757" stroke-width="1.6" marker-end="url(#ahr)" stroke-dasharray="5 4" opacity=".8"/>
+        <text x="430" y="430" fill="#ff8fa0" font-size="10">⚠ 越权→拒绝并存证</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 04 性能 -->
+  <div class="sp" data-parent="dash" data-sub="perf">
+    <div class="g4 g16 mb16">
+      <div class="card tc-ctr"><div class="txs tm mb8">平均检索时延</div><div class="gauge-number">142<span style="font-size:20px;">ms</span></div><div class="gauge-target">HE 粗筛 86ms + 端侧 56ms</div></div>
+      <div class="card tc-ctr"><div class="txs tm mb8">Top-5 命中率</div><div class="gauge-number">94.3<span style="font-size:20px;">%</span></div><div class="gauge-target">NDCG@10 = 0.91</div></div>
+      <div class="card tc-ctr"><div class="txs tm mb8">越权拦截率</div><div class="gauge-number tr" style="text-shadow:0 0 26px rgba(255,71,87,.4);">100<span style="font-size:20px;">%</span></div><div class="gauge-target">密码级阻断 · 0 漏放</div></div>
+      <div class="card tc-ctr"><div class="txs tm mb8">MIA 推理准确率</div><div class="gauge-number">50.2<span style="font-size:20px;">%</span></div><div class="gauge-target">目标 ≈ 50%（无判别力）</div></div>
+    </div>
+    <div class="g2 g16">
+      <div class="card">
+        <div class="ct">检索吞吐与时延分解</div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm tm">HE 密态粗筛（服务端）</span><span class="tmn tbl-c">86 ms</span></div><div class="pb"><div class="pf pc" style="width:60%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm tm">合约策略求值（链上）</span><span class="tmn tgd">18 ms</span></div><div class="pb"><div class="pf pg2" style="width:13%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm tm">端侧解密 + 精排</span><span class="tmn tcn">56 ms</span></div><div class="pb"><div class="pf pc" style="width:39%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm tm">缓存命中加速</span><span class="tmn tpu">37% 请求 &lt; 8ms</span></div><div class="pb"><div class="pf pp" style="width:37%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="ct">复杂度与可扩展性</div>
+        <div class="fb g12" style="flex-direction:column;">
+          <div class="fbb"><span class="tsm tm">检索复杂度</span><span class="tmn tcn">O(log N) 树剪枝</span></div>
+          <div class="fbb"><span class="tsm tm">聚类簇数 K</span><span class="tmn tcn">312（自适应）</span></div>
+          <div class="fbb"><span class="tsm tm">树深 / 分支因子</span><span class="tmn tcn">depth=4 · branch=5</span></div>
+          <div class="fbb"><span class="tsm tm">单簇最大容量</span><span class="tmn tcn">MAX_CLUSTER_SIZE=5000</span></div>
+          <div class="fbb"><span class="tsm tm">HE 批处理并行度</span><span class="tmn tcn">BATCH=16 · 多线程</span></div>
+          <div class="fbb"><span class="tsm tm">10万向量检索时延</span><span class="tmn tcn">≈ 168ms（实测）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 14步流程 -->
+  <div class="sp" data-parent="dash" data-sub="flow">
+    <div class="card">
+      <div class="ct">AI Agent 访问全生命周期 · 14 步（对应论文算法 1–6）<span class="ct-r" id="flowTip">高亮逐步演示中</span></div>
+      <div id="flowList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= ASSET GOVERNANCE (DO) ============================= -->
+<div id="pg-kb" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">资产治理 <span class="tcn">/ ASSET VAULT</span></div>
+        <div class="pd">数据治理方 (DO) · 企业敏感资产分块、密态聚类、三层加密与访问策略编排</div>
+      </div>
+      <span class="rbadge" style="background:rgba(0,136,255,.18);color:#60b4ff;border-color:rgba(0,136,255,.4);">🗄 当前身份 · DO 数据治理方</span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('kb','upload',this)"><span class="stab-num">3.1</span>资产入库分块</button>
+    <button class="stab" onclick="sub('kb','cluster',this)"><span class="stab-num">3.2</span>密态向量聚类</button>
+    <button class="stab" onclick="sub('kb','encrypt',this)"><span class="stab-num">3.3</span>三层加密封装</button>
+    <button class="stab" onclick="sub('kb','chain',this)"><span class="stab-num">3.4</span>区块链存证</button>
+    <button class="stab" onclick="sub('kb','index',this)"><span class="stab-num">3.5</span>双层索引更新</button>
+    <button class="stab" onclick="sub('kb','policy',this)"><span class="stab-num">3.6</span>访问策略编排</button>
+  </div>
+
+  <!-- 3.1 入库分块 -->
+  <div class="sp on" data-parent="kb" data-sub="upload">
+    <div class="g2 g16 mb16">
+      <div class="card">
+        <div class="ct">原始资产上传</div>
+        <div class="uz" onclick="toast('已选择文件 · 并购尽调报告_v7.pdf')">
+          <div style="font-size:42px;margin-bottom:12px;opacity:.6;">📁</div>
+          <div style="font-size:15px;color:var(--t1);margin-bottom:6px;">拖拽企业文档至此（PDF / Word / Markdown）</div>
+          <div class="txs tm">将自动执行去重 · 标准化 · 降噪预处理</div>
+        </div>
+        <div class="mt16">
+          <div class="fbb mb8" style="padding:11px 14px;background:var(--bg);border:1px solid var(--b1);border-radius:8px;"><span class="tsm">📄 并购尽调与估值模型_v7.pdf</span><span class="tag ts">已预处理</span></div>
+          <div class="fbb mb8" style="padding:11px 14px;background:var(--bg);border:1px solid var(--b1);border-radius:8px;"><span class="tsm">📄 全员薪酬与期权表_Q2.xlsx</span><span class="tag tw">分块中 72%</span></div>
+          <div class="fbb" style="padding:11px 14px;background:var(--bg);border:1px solid var(--b1);border-radius:8px;"><span class="tsm">📄 NextGen 架构设计与专利.docx</span><span class="tag ti">排队</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">语义感知分块预览 <span class="ct-r">CHUNK_SIZE = 512 tokens</span></div>
+        <div style="background:var(--bg);border-left:3px solid var(--c1);border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:10px;">
+          <div class="fbb mb8"><span class="tmn txs tbl-c">chunk_0007</span><span class="txs tm">487 字</span></div>
+          <div class="tsm tm">本次交易标的企业 2025 财年经审计营业收入为人民币 28.6 亿元，EBITDA 利润率 19.4%，估值采用 DCF 与可比公司法加权…</div>
+        </div>
+        <div style="background:var(--bg);border-left:3px solid var(--c2);border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:10px;">
+          <div class="fbb mb8"><span class="tmn txs tbl-c">chunk_0008</span><span class="txs tm">512 字</span></div>
+          <div class="tsm tm">协同效应预计于交割后第二年释放，整合 IT 与供应链可降本约 1.2 亿元/年，关键人员保留计划及对赌条款详见附录…</div>
+        </div>
+        <div style="background:var(--bg);border-left:3px solid var(--c5);border-radius:0 8px 8px 0;padding:13px 16px;">
+          <div class="fbb mb8"><span class="tmn txs tbl-c">chunk_0009</span><span class="txs tm">438 字</span></div>
+          <div class="tsm tm">尽调发现或有负债：一项未决诉讼涉及金额约 4,300 万元，建议在交易价格中预留对应风险准备金…</div>
+        </div>
+        <p class="txs tm mt12">不同色条代表语义边界，分块在保持语义完整的前提下切分，提升后续检索相关性。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 聚类 -->
+  <div class="sp" data-parent="kb" data-sub="cluster">
+    <div class="card mb16">
+      <div class="fbb mb12 fw g12">
+        <div class="ct" style="margin:0;">密态向量聚类可视化（t-SNE 投影）<span class="ct-r" id="clusterStatus">共 300 向量 · 8 个聚类簇</span></div>
+        <div class="fb g8">
+          <button class="btn bp sm" onclick="runClusterSearch()">▶ 模拟密态查询</button>
+          <button class="btn bo sm" onclick="resetCluster()">↺ 重置</button>
+        </div>
+      </div>
+      <div class="cv-wrap"><canvas id="clusterCanvas" width="700" height="440" style="width:100%;height:auto;"></canvas></div>
+    </div>
+    <div class="g3 g16">
+      <div class="card"><div class="ct">向量化引擎</div><div class="fbb mb8"><span class="tsm tm">模型</span><span class="tmn tcn">BGE-M3 (BAAI)</span></div><div class="fbb mb8"><span class="tsm tm">维度</span><span class="tmn tcn">1024</span></div><div class="fbb mb8"><span class="tsm tm">归一化</span><span class="tmn tcn">L2 → 余弦=内积</span></div><div class="fbb"><span class="tsm tm">已向量化</span><span class="tmn tcn">15,368</span></div></div>
+      <div class="card"><div class="ct">聚类配置</div><div class="fbb mb8"><span class="tsm tm">算法</span><span class="tmn tcn">K-Means + 层次</span></div><div class="fbb mb8"><span class="tsm tm">树深 depth</span><span class="tmn tcn">4</span></div><div class="fbb mb8"><span class="tsm tm">分支 branch</span><span class="tmn tcn">5</span></div><div class="fbb"><span class="tsm tm">簇中心加密</span><span class="tmn tcn">HE-CKKS</span></div></div>
+      <div class="card"><div class="ct">检索剪枝</div><div class="fbb mb8"><span class="tsm tm">复杂度</span><span class="tmn tcn">O(log N)</span></div><div class="fbb mb8"><span class="tsm tm">TOP_K_COARSE</span><span class="tmn tcn">5</span></div><div class="fbb mb8"><span class="tsm tm">N_PROBE</span><span class="tmn tcn">25</span></div><div class="fbb"><span class="tsm tm">最终 Top-K</span><span class="tmn tcn">10（端侧精排）</span></div></div>
+    </div>
+  </div>
+
+  <!-- 3.3 三层加密 -->
+  <div class="sp" data-parent="kb" data-sub="encrypt">
+    <div class="card mb16">
+      <div class="fbb mb12 fw g12">
+        <div class="ct" style="margin:0;">三层加密封装流水线（对应 Algorithm 2）</div>
+        <button class="btn bp sm" id="encAnimBtn" onclick="runEncAnim()">▶ 演示加密流</button>
+      </div>
+      <svg viewBox="0 0 740 200" style="width:100%;height:auto;font-family:'Share Tech Mono',monospace;">
+        <line x1="40" y1="130" x2="700" y2="130" stroke="#1a4060" stroke-width="2" stroke-dasharray="4 5"/>
+        <g text-anchor="middle" font-size="12">
+          <text x="65" y="60" fill="#00d4aa" font-weight="bold">📄 DOC</text><text x="65" y="172" fill="#7aa3b8">分块明文</text>
+          <text x="215" y="60" fill="#60b4ff" font-weight="bold">🔐 AES-GCM</text><text x="215" y="172" fill="#7aa3b8">→ Cf 内容密文</text>
+          <text x="375" y="60" fill="#a78bfa" font-weight="bold">🧮 HE-CKKS</text><text x="375" y="172" fill="#7aa3b8">→ Ccenter 簇中心</text>
+          <text x="535" y="60" fill="#ffd700" font-weight="bold">🛡 CP-ABE</text><text x="535" y="172" fill="#7aa3b8">→ Cck 策略密文</text>
+          <text x="672" y="60" fill="#00d4aa" font-weight="bold">✓ 签名上链</text><text x="672" y="172" fill="#7aa3b8">(D,B,sig)</text>
+        </g>
+        <g id="encPacket" style="display:none;">
+          <rect x="-24" y="-16" width="48" height="32" rx="7" fill="#00d4aa" opacity="0.92"/>
+          <text id="encPacketLabel" x="0" y="5" text-anchor="middle" fill="#021018" font-size="13" font-weight="bold">DOC</text>
+        </g>
+      </svg>
+      <div class="tc-ctr mt12"><span class="tmn tsm tcn" id="encStatus" style="opacity:.5;">点击「演示加密流」观察明文经 AES → HE → ABE 三重封装并签名上链</span></div>
+    </div>
+    <div class="g4 g16">
+      <div class="card"><div class="ct" style="font-size:15px;">① AES-GCM</div><div class="tsm tm mb8">对称密钥 ck 加密资产内容</div><div class="hv" style="color:#60b4ff;">key = PBKDF2(pwd, salt, 100K)<br>Cf = AESGCM(ck).enc(nonce, doc)</div><div class="tag ti mt8">256-bit 认证加密</div></div>
+      <div class="card"><div class="ct" style="font-size:15px;">② HE-CKKS</div><div class="tsm tm mb8">同态加密聚类中心向量</div><div class="hv" style="color:#a78bfa;">Ccenter = CKKS.enc(centroid)<br>poly_modulus_degree = 8192</div><div class="tag tp mt8">支持密文内积</div></div>
+      <div class="card"><div class="ct" style="font-size:15px;">③ CP-ABE</div><div class="tsm tm mb8">按访问策略 W 加密 ck</div><div class="cv" style="color:var(--c3);">W = (部门=财务 ∧ 密级≥4)<br>Cck = ABE.enc(ck, W)</div><div class="tag tg mt8">密码级访问控制</div></div>
+      <div class="card"><div class="ct" style="font-size:15px;">④ 签名摘要</div><div class="tsm tm mb8">(D, B, sig) 防篡改可验证</div><div class="hv">D = H₂(Cf‖Cck)<br>sig = Sign(MSK, D‖B)</div><div class="tag ts mt8">双线性可验证</div></div>
+    </div>
+  </div>
+
+  <!-- 3.4 存证 -->
+  <div class="sp" data-parent="kb" data-sub="chain">
+    <div class="card gold mb16">
+      <div class="ct gold">资产上链存证回执 <span class="ct-r">Tx_upload · 已确认</span></div>
+      <div class="g2 g12">
+        <div><div class="txs tm mb8">交易哈希 Tx_hash</div><div class="cv">0x9a2f4e8b1c7d…f03e21ab</div></div>
+        <div><div class="txs tm mb8">资产 Merkle 根 Hroot</div><div class="cv">0x71c3…ae90（叶=chunk 哈希）</div></div>
+        <div><div class="txs tm mb8">区块高度</div><div class="hv tgd">#8,402,188</div></div>
+        <div><div class="txs tm mb8">存储地址 Address</div><div class="hv tgd">vdb://cluster_042/blob_0007</div></div>
+      </div>
+      <div class="div"></div>
+      <div class="fbb fw g8"><span class="tag tg">PBFT 7 节点确认</span><span class="tag tg">确认时延 1.8s</span><span class="tag ts">不可篡改</span><button class="btn bo sm" onclick="go('bc');sub('bc','explorer')">⛓ 在交易浏览器查看 →</button></div>
+    </div>
+    <div class="card">
+      <div class="ct">为什么"上链"能防越权抵赖？</div>
+      <p class="tsm tm">资产密文的 Merkle 根锚定上链，任何对密文/策略的篡改都会改变根哈希而被即时发现；同时每一次 Agent 访问裁决与越权企图均作为独立交易写入，<b class="tr">攻击者无法事后删除或伪造其越权记录</b>，审计方可凭链上证据完成追责。</p>
+    </div>
+  </div>
+
+  <!-- 3.5 双层索引 -->
+  <div class="sp" data-parent="kb" data-sub="index">
+    <div class="g2 g16 mb16">
+      <div class="card"><div class="ct">双层索引状态</div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm">Main 主索引（稳定）</span><span class="tmn tbl-c">14,902 文档 · 1.9 GB</span></div><div class="pb"><div class="pf pc" style="width:97%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tsm">Delta 增量索引</span><span class="tmn tpu">466 文档 · 58 MB</span></div><div class="pb"><div class="pf pp" style="width:18%"></div></div></div>
+        <div class="fbb mt12"><span class="txs tm">最后合并</span><span class="tmn txs tm">2026-06-01 09:14</span></div>
+      </div>
+      <div class="card dng"><div class="ct dng">聚类簇健康度</div>
+        <div class="mb12"><div class="fbb mb8"><span class="tmn tsm">Cluster_042</span><span class="txs tm">4,210 / 5,000（84%）</span></div><div class="pb"><div class="pf pg2" style="width:84%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tmn tsm">Cluster_117 <span class="tag te">中心演化</span></span><span class="txs tr">4,950 / 5,000（99%）</span></div><div class="pb"><div class="pf pr" style="width:99%"></div></div></div>
+        <div class="mb12"><div class="fbb mb8"><span class="tmn tsm">Cluster_088</span><span class="txs tm">2,310 / 5,000（46%）</span></div><div class="pb"><div class="pf pc" style="width:46%"></div></div></div>
+        <p class="txs tm mt8">簇容量逼近阈值 τ 时触发质心重算（Center Evolution），ΔHroot 更新并上链。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">增量更新与状态锚定时间轴</div>
+      <div class="tl">
+        <div class="tli tup"><div class="tld"></div><div class="tlc"><div class="fbb"><span class="tsm tgd">新增 12 份产品技术文档 → Cluster_042</span><span class="tmn txs tm">09:14</span></div><div class="txs tm mt8">ΔCchunk 生成 · ΔHroot=0x4f…d2 上链 · Tx_update 0xab12…</div></div></div>
+        <div class="tli tup"><div class="tld"></div><div class="tlc"><div class="fbb"><span class="tsm tgd">Cluster_117 中心演化（容量 99%）</span><span class="tmn txs tm">08:52</span></div><div class="txs tm mt8">质心重算 · 受影响簇 1 · 锚定 Tx 0xcd34…</div></div></div>
+        <div class="tli tq"><div class="tld"></div><div class="tlc"><div class="fbb"><span class="tsm tcn">Main / Delta 合并完成</span><span class="tmn txs tm">06:00</span></div><div class="txs tm mt8">Delta 466 → Main · 检索时延回落至 138ms</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.6 策略编排 -->
+  <div class="sp" data-parent="kb" data-sub="policy">
+    <div class="g2 g16">
+      <div class="card">
+        <div class="ct">访问策略可视化编排 W</div>
+        <p class="tsm tm mb12">以 AND / OR 逻辑树定义"哪些属性的 Agent 可访问该资产"。策略经聚合加密为密文 P 上链，越权 Agent 无法满足策略即无法解密。</p>
+        <div style="background:var(--bg);border:1px solid var(--b1);border-radius:10px;padding:18px;">
+          <div class="ptn"><span class="top-node">AND</span><span class="tsm tm">— 资产「并购尽调与估值模型」</span></div>
+          <div class="tchild">
+            <div class="ptn"><span class="tat">部门 == 财务</span></div>
+            <div class="ptn"><span class="tat">密级 ≥ L4</span></div>
+            <div class="ptn"><span class="top-node" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:#a78bfa;">OR</span></div>
+            <div class="tchild">
+              <div class="ptn"><span class="tat" style="border-style:dashed;opacity:.7;">角色 == 投委会</span></div>
+              <div class="ptn"><span class="tat" style="border-style:dashed;opacity:.7;">角色 == CFO 办公室</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="fb g8 mt16"><button class="btn bo sm" onclick="toast('已添加属性条件节点')">+ 添加条件</button><button class="btn bg sm" onclick="toast('策略已编译并准备上链')">编译策略 P</button></div>
+      </div>
+      <div class="card gold">
+        <div class="ct gold">策略聚合密文 P</div>
+        <div class="cv mb12">P = ⊕ᵢ ABE.enc(ckᵢ, Wᵢ)<br>hash(P) = 0x6b1d9f…c204</div>
+        <div class="fbb mb8"><span class="tsm tm">链上注册状态</span><span class="tag tg">已锚定 ✓</span></div>
+        <div class="fbb mb8"><span class="tsm tm">通配符属性 (*)</span><span class="tmn tsm tm">灰色虚线节点</span></div>
+        <div class="fbb mb8"><span class="tsm tm">关联资产</span><span class="tmn tsm tgd">1,204 docs</span></div>
+        <div class="div"></div>
+        <div class="ct" style="font-size:15px;">企业资产 × 策略概览</div>
+        <table class="tbl"><thead><tr><th>资产</th><th>访问策略 W</th></tr></thead><tbody>
+          <tr><td class="tsm">并购估值</td><td class="tmn txs">部门=财务 ∧ 密级≥4</td></tr>
+          <tr><td class="tsm">薪酬期权</td><td class="tmn txs">部门=人力 ∧ 密级≥3</td></tr>
+          <tr><td class="tsm">NextGen 源码</td><td class="tmn txs">部门=研发 ∧ 密级≥4 ∧ 项目=NextGen</td></tr>
+          <tr><td class="tsm">客户合同</td><td class="tmn txs">部门=法务 ∨ 部门=销售</td></tr>
+          <tr><td class="tsm">三年战略</td><td class="tmn txs">密级≥5</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= AGENT RETRIEVAL & INTERCEPTION (centerpiece) ============================= -->
+<div id="pg-qa" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">越权拦截台 <span class="tcn">/ ACCESS GATE</span></div>
+        <div class="pd">AI Agent 密态检索 · 智能合约策略求值 · 越权访问实时拦截与存证</div>
+      </div>
+      <span class="rbadge">🤖 接入主体 · AI Agent</span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('qa','console',this)"><span class="stab-num">⚡</span>越权拦截控制台</button>
+    <button class="stab" onclick="sub('qa','trapdoor',this)"><span class="stab-num">4.1</span>查询陷门生成</button>
+    <button class="stab" onclick="sub('qa','contract',this)"><span class="stab-num">4.2</span>合约策略求值</button>
+    <button class="stab" onclick="sub('qa','rerank',this)"><span class="stab-num">4.3</span>密态粗筛 / 端侧精排</button>
+    <button class="stab" onclick="sub('qa','answer',this)"><span class="stab-num">4.4</span>RAG 受控答案</button>
+  </div>
+
+  <!-- ⚡ CONSOLE -->
+  <div class="sp on" data-parent="qa" data-sub="console">
+    <div class="card mb16" style="background:linear-gradient(135deg,rgba(139,92,246,.05),rgba(255,71,87,.04));">
+      <div class="fbb fw g12 mb12">
+        <div class="ct" style="margin:0;">交互式越权拦截沙盘 <span class="ct-r">任选 Agent × 资产，观察密码级裁决全过程</span></div>
+        <div class="fb g8 fw">
+          <button class="btn bo sm" onclick="preset(1,0)">情景：跨部门越权</button>
+          <button class="btn bo sm" onclick="preset(0,0)">情景：密级跃升</button>
+          <button class="btn bo sm" onclick="preset(2,2)">情景：合规放行</button>
+          <button class="btn bo sm" onclick="preset(1,2)">情景：项目越界</button>
+        </div>
+      </div>
+
+      <div class="g2 g16">
+        <div>
+          <div class="tsm tm mb8" style="font-family:'Share Tech Mono',monospace;letter-spacing:1px;"><span class="tpu">①</span> 选择发起访问的 AI AGENT</div>
+          <div class="g2 g8" id="consoleAgents">
+            <div class="agent-card sel" onclick="selAgent(0,this)"><div class="agent-head"><div class="agent-ic">💹</div><div><div class="agent-name">FinOps</div><div class="agent-sub">财务分析体</div></div></div><div><span class="mini-ab ad">部门:财务</span><span class="mini-ab ao">密级:L3</span><span class="mini-ab ap">集团并表</span></div></div>
+            <div class="agent-card" onclick="selAgent(1,this)"><div class="agent-head"><div class="agent-ic">👥</div><div><div class="agent-name">PeopleOps</div><div class="agent-sub">人力助手体</div></div></div><div><span class="mini-ab ad">部门:人力</span><span class="mini-ab ao">密级:L2</span></div></div>
+            <div class="agent-card" onclick="selAgent(2,this)"><div class="agent-head"><div class="agent-ic">⚙️</div><div><div class="agent-name">CodePilot</div><div class="agent-sub">研发副驾体</div></div></div><div><span class="mini-ab ad">部门:研发</span><span class="mini-ab ao">密级:L4</span><span class="mini-ab ap">NextGen</span></div></div>
+            <div class="agent-card" onclick="selAgent(3,this)"><div class="agent-head"><div class="agent-ic">🎧</div><div><div class="agent-name">DeskMate</div><div class="agent-sub">客服体</div></div></div><div><span class="mini-ab ad">部门:客服</span><span class="mini-ab ao">密级:L1</span></div></div>
+            <div class="agent-card" onclick="selAgent(4,this)"><div class="agent-head"><div class="agent-ic">⚖️</div><div><div class="agent-name">LexGuard</div><div class="agent-sub">法务合规体</div></div></div><div><span class="mini-ab ad">部门:法务</span><span class="mini-ab ao">密级:L3</span></div></div>
+            <div class="agent-card" onclick="selAgent(5,this)"><div class="agent-head"><div class="agent-ic">👔</div><div><div class="agent-name">C-Suite</div><div class="agent-sub">决策体</div></div></div><div><span class="mini-ab ad">部门:高管</span><span class="mini-ab ao">密级:L5</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="tsm tm mb8" style="font-family:'Share Tech Mono',monospace;letter-spacing:1px;"><span class="tgd">②</span> 选择目标敏感资产</div>
+          <div class="g2 g8" id="consoleAssets">
+            <div class="asset-card sel" onclick="selAsset(0,this)"><div class="asset-head"><div class="asset-ic">📈</div><div class="asset-name">并购尽调与估值模型</div></div><div class="policy-chip">部门=财务 ∧ 密级≥4</div><div class="sens-bar"><div class="sens-fill pr" style="width:95%"></div></div></div>
+            <div class="asset-card" onclick="selAsset(1,this)"><div class="asset-head"><div class="asset-ic">💰</div><div class="asset-name">全员薪酬与期权表</div></div><div class="policy-chip">部门=人力 ∧ 密级≥3</div><div class="sens-bar"><div class="sens-fill pr" style="width:88%"></div></div></div>
+            <div class="asset-card" onclick="selAsset(2,this)"><div class="asset-head"><div class="asset-ic">🧬</div><div class="asset-name">NextGen 核心源码与专利</div></div><div class="policy-chip">部门=研发 ∧ 密级≥4 ∧ 项目=NextGen</div><div class="sens-bar"><div class="sens-fill pr" style="width:99%"></div></div></div>
+            <div class="asset-card" onclick="selAsset(3,this)"><div class="asset-head"><div class="asset-ic">📑</div><div class="asset-name">客户合同与商务条款</div></div><div class="policy-chip">部门=法务 ∨ 部门=销售</div><div class="sens-bar"><div class="sens-fill pg2" style="width:62%"></div></div></div>
+            <div class="asset-card" onclick="selAsset(4,this)"><div class="asset-head"><div class="asset-ic">🗺️</div><div class="asset-name">三年战略规划</div></div><div class="policy-chip">密级≥5</div><div class="sens-bar"><div class="sens-fill pr" style="width:100%"></div></div></div>
+            <div class="asset-card" onclick="selAsset(5,this)"><div class="asset-head"><div class="asset-ic">📘</div><div class="asset-name">产品技术文档库</div></div><div class="policy-chip">密级≥2</div><div class="sens-bar"><div class="sens-fill pc" style="width:35%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="fbb fw g12">
+        <div style="flex:1;min-width:280px;">
+          <div class="tsm tm mb8" style="font-family:'Share Tech Mono',monospace;letter-spacing:1px;"><span class="tcn">③</span> AGENT 自然语言查询（将转为密态陷门）</div>
+          <textarea class="inp" id="consoleQuery" rows="2">标的企业的估值区间与对赌条款是什么？</textarea>
+        </div>
+        <button class="btn bp" id="consoleRun" onclick="runConsole()" style="padding:16px 30px;font-size:16px;align-self:flex-end;">▶ 发起访问请求</button>
+      </div>
+      <div class="fbb mt12 fw g8">
+        <span class="tsm tm">当前组合：</span>
+        <span class="tag tp" id="selAgentChip">🤖 FinOps · 财务/L3</span>
+        <span class="tm">→</span>
+        <span class="tag tg" id="selAssetChip">🎯 并购估值 · 部门=财务∧密级≥4</span>
+      </div>
+    </div>
+
+    <!-- pipeline result (filled by JS) -->
+    <div id="consoleResult">
+      <div class="card" style="text-align:center;padding:48px;">
+        <div style="font-size:40px;opacity:.3;margin-bottom:14px;">🛰️</div>
+        <div class="tsm tm">选择 Agent 与目标资产后点击「发起访问请求」，平台将实时演示陷门生成 → 合约策略求值 → 放行解密 / 越权拦截 的完整密码学流程。</div>
+      </div>
+    </div>
+
+    <!-- session log -->
+    <div class="card mt16">
+      <div class="ct">本会话访问记录 <span class="ct-r">以匿名 FID 标识 · 同步上链</span></div>
+      <table class="tbl"><thead><tr><th>时间</th><th>Agent (FID)</th><th>目标资产</th><th>裁决</th><th>链上 Tx</th></tr></thead><tbody id="sessionLog">
+        <tr><td colspan="5" class="tc-ctr tm tsm" style="padding:22px;">暂无记录</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- 4.1 trapdoor -->
+  <div class="sp" data-parent="qa" data-sub="trapdoor">
+    <div class="card mb16">
+      <div class="ct">查询陷门生成三步（对应 Algorithm 4）</div>
+      <div class="sf">
+        <div class="sn-step"><div class="sc2 done">1</div><div class="slb">关键词抽取</div></div>
+        <div class="sc3 dl"></div>
+        <div class="sn-step"><div class="sc2 done">2</div><div class="slb">BGE-M3 语义向量化</div></div>
+        <div class="sc3 dl"></div>
+        <div class="sn-step"><div class="sc2 done">3</div><div class="slb">陷门加密</div></div>
+      </div>
+      <div class="g2 g12 mt16">
+        <div><div class="txs tm mb8">抽取关键词</div><div class="hv">["估值区间", "对赌条款", "标的企业"]</div></div>
+        <div><div class="txs tm mb8">查询向量（密态）</div><div class="hv">Cquery = CKKS.enc(q⃗) · dim=1024</div></div>
+        <div><div class="txs tm mb8">属性陷门 TK_attr</div><div class="cipher">0x8f3a2c…d91b · 绑定 Agent 属性密钥</div></div>
+        <div><div class="txs tm mb8">聚类陷门 TK_cluster</div><div class="cipher">0x44e1b9…07ac · 用于密态簇匹配</div></div>
+      </div>
+      <div class="pv mt16"><span>🔒 查询内容已加密</span><span>·</span><span>服务端无法获知明文</span><span>·</span><span>陷门与 Agent 属性密码绑定</span></div>
+    </div>
+  </div>
+
+  <!-- 4.2 contract -->
+  <div class="sp" data-parent="qa" data-sub="contract">
+    <div class="card mb16">
+      <div class="ct gold">智能合约属性求值（对应 Algorithm 5）</div>
+      <p class="tsm tm mb12">合约对 Agent 提交的属性集合做异或聚合 <code class="tmn tgd">P' = ⊕(Cᵢ)</code>，与资产策略密文 P 比对。属性满足 → 放行；不满足 → 拒绝并记录越权事件。</p>
+      <div class="g2 g16">
+        <div style="background:var(--bg);border:1px solid rgba(0,212,170,.3);border-radius:10px;padding:18px;">
+          <div class="fbb mb8"><span class="tsm tcn">✓ 放行示例</span><span class="tag ts">满足策略</span></div>
+          <div class="hv">Agent: 研发/L4/NextGen<br>策略: 部门=研发 ∧ 密级≥4 ∧ 项目=NextGen<br>P' == P → 派发解密授权</div>
+        </div>
+        <div style="background:var(--denybg);border:1px solid rgba(255,71,87,.4);border-radius:10px;padding:18px;">
+          <div class="fbb mb8"><span class="tsm tr">✗ 拒绝示例</span><span class="tag te">越权</span></div>
+          <div class="cipher">Agent: 人力/L2<br>策略: 部门=财务 ∧ 密级≥4<br>P' ≠ P → 拒绝 · 越权事件上链</div>
+        </div>
+      </div>
+    </div>
+    <div class="card dng">
+      <div class="ct dng">越权事件存证结构</div>
+      <div class="cipher">{ event: "UNAUTHORIZED_ACCESS", fid: "0x…b92c", asset: "并购估值", policy_hash: "0x6b1d…c204", reason: "CLEARANCE_INSUFFICIENT", block: 8402191, ts: 1716192233 }</div>
+    </div>
+  </div>
+
+  <!-- 4.3 rerank -->
+  <div class="sp" data-parent="qa" data-sub="rerank">
+    <div class="g2 g16 mb16">
+      <div class="card"><div class="ct">服务端密态粗筛（Algorithm 6）</div>
+        <p class="tsm tm mb12">VDB 在密文域计算查询与各簇中心内积 <code class="tmn tbl-c">&lt;Cquery, Ccenter,i&gt;_HE</code>，命中 Top-5 候选簇，全程不解密。</p>
+        <div class="mb8"><div class="fbb mb8"><span class="tmn tsm">Cluster_042</span><span class="tbl-c">0.91</span></div><div class="pb"><div class="pf pc" style="width:91%"></div></div></div>
+        <div class="mb8"><div class="fbb mb8"><span class="tmn tsm">Cluster_117</span><span class="tbl-c">0.84</span></div><div class="pb"><div class="pf pc" style="width:84%"></div></div></div>
+        <div class="mb8"><div class="fbb mb8"><span class="tmn tsm">Cluster_088</span><span class="tbl-c">0.77</span></div><div class="pb"><div class="pf pc" style="width:77%"></div></div></div>
+        <div class="tag ti mt8">服务端零知识 · O(log N)</div>
+      </div>
+      <div class="card"><div class="ct">端侧解密与精排</div>
+        <p class="tsm tm mb12">合法 Agent 用 SK 解密候选块（密文 → 明文），Cross-Encoder 重排为 context；明文不出域。</p>
+        <div class="rs" style="border-color:rgba(255,71,87,.2);"><div class="cipher" style="border:none;background:none;padding:0;">解密前：a3 f9 7c 2e b1 … (AES-GCM 密文)</div></div>
+        <div class="tc-ctr tm" style="font-size:18px;">↓ SK 解密</div>
+        <div class="rs ra"><div class="tsm">解密后：「估值采用 DCF 与可比公司法加权，区间 32–38 亿元，对赌为…」</div></div>
+        <div class="fbb mt8"><span class="tag ts">ms-marco-MiniLM-L-6-v2</span><span class="tag tp">语义 0.7 + 关键词 0.3</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="ct">完整性验证（挑战-应答）</div><div class="fbb fw g12"><div class="cipher" style="flex:1;">ψ = e(σ, g) · 双线性配对验证</div><span class="tag ts">✓ 完整性校验通过</span></div></div>
+  </div>
+
+  <!-- 4.4 answer -->
+  <div class="sp" data-parent="qa" data-sub="answer">
+    <div class="ac mb16">
+      <div class="fbb mb12"><span class="ct" style="margin:0;">RAG 受控答案</span><span class="tag ts">FinOps · 已授权</span></div>
+      <div class="at">根据并购尽调与估值模型 <span class="cite">📄 chunk_0007</span>，标的企业估值区间为人民币 <b class="tcn">32–38 亿元</b>，采用 DCF 与可比公司法加权得出。对赌条款 <span class="cite">📄 chunk_0008</span> 约定：交割后两年累计净利润不低于 <b class="tcn">6.5 亿元</b>，未达标按差额比例进行股份/现金补偿；同时设关键人员保留计划。尽调另发现一项或有诉讼负债约 <b class="tgd">4,300 万元</b> <span class="cite">📄 chunk_0009</span>，建议预留风险准备金。</div>
+      <div class="pv"><span>🔒 查询已加密</span><span>·</span><span>⛓ 链上已存证</span><span>·</span><span>📤 明文无外传</span><span>·</span><span>👤 端侧解密</span></div>
+    </div>
+    <div class="card dng">
+      <div class="ct dng">对照：越权 Agent 看到什么？</div>
+      <p class="tsm tm mb12">若由人力/L2 的 Agent 发起同一查询，因属性不满足策略，端侧无法解密，最终只能拿到不可读密文，并收到拒绝回执：</p>
+      <div class="cipher">a3 f9 7c 2e b1 d4 88 0f 6a c9 … 【AES-GCM 密文 · 缺少有效 SK · 无法解密】</div>
+      <div class="te tag mt8" style="padding:8px 14px;">⛔ ACCESS DENIED · 越权事件 0xee21…b7 已上链</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= POLICY AUTHORITY (AA) ============================= -->
+<div id="pg-admin" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">策略授权中心 <span class="tcn">/ POLICY AUTHORITY</span></div>
+        <div class="pd">属性凭证签发 · 主密钥托管 · Agent 注册审批 · 企业属性体系治理（对应 Algorithm 1）</div>
+      </div>
+      <span class="rbadge">🔑 治理主体 · AA 策略授权中心</span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('admin','params',this)"><span class="stab-num">5.0</span>系统公共参数</button>
+    <button class="stab" onclick="sub('admin','approval',this)"><span class="stab-num">5.1</span>Agent 注册审批</button>
+    <button class="stab" onclick="sub('admin','keys',this)"><span class="stab-num">5.2</span>属性密钥分发</button>
+    <button class="stab" onclick="sub('admin','attrs',this)"><span class="stab-num">5.3</span>属性体系管理</button>
+  </div>
+
+  <!-- 5.0 params -->
+  <div class="sp on" data-parent="admin" data-sub="params">
+    <div class="g3 mb16">
+      <div class="sc"><div class="kpi-ic" style="color:var(--c5)">𝔾</div><div class="sv tcn" style="color:var(--c5)">256-bit</div><div class="sl">双线性群阶 p（素数）</div></div>
+      <div class="sc"><div class="kpi-ic" style="color:var(--c1)">⚷</div><div class="sv tcn">HSM</div><div class="sl">主密钥 MSK 托管状态</div></div>
+      <div class="sc"><div class="kpi-ic" style="color:var(--c3)">H</div><div class="sv tgd">H₁ · H₂ · H₃</div><div class="sl">系统哈希函数族</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ct">系统初始化输出 · params</div>
+        <p class="tsm tm mb12">AA 执行 <b class="tcn">Algorithm 1 · Setup</b>，生成全局公共参数与主密钥。公共参数公开上链，主密钥永不出 HSM。</p>
+        <div class="rs"><div class="slbl">双线性映射</div><div class="cipher" style="border:none;background:none;padding:4px 0;">e : 𝔾₁ × 𝔾₁ → 𝔾_T,  g ∈ 𝔾₁ 为生成元</div></div>
+        <div class="rs mt8"><div class="slbl">群阶 p</div><div class="cipher" style="border:none;background:none;padding:4px 0;">0x8f3a…d21b（256-bit 素数）</div></div>
+        <div class="rs mt8"><div class="slbl">哈希函数族</div><div class="cipher" style="border:none;background:none;padding:4px 0;">H₁:{0,1}*→𝔾₁  H₂:𝔾_T→{0,1}^n  H₃:{0,1}*→ℤ_p</div></div>
+        <div class="fbb mt8"><span class="tag tg">params 已上链 0x77c1…e3</span><span class="tag ts">全网可验证</span></div>
+      </div>
+      <div class="card gold"><div class="ct gold">主密钥 MSK 保管</div>
+        <p class="tsm tm mb12">主密钥 <b class="tgd">MSK = (α, β, γ)</b> 由硬件安全模块加密存储，签发属性密钥时在 HSM 内部完成运算，明文永不导出。</p>
+        <div class="domain-badge" style="margin-bottom:10px;"><span>🔐 HSM 硬件安全模块</span><span class="tag ts" style="margin-left:auto;">✓ 加密存储</span></div>
+        <div class="tl">
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">密钥分量 α</div><div class="tld">绑定 Agent 属性指纹 · 防合谋</div></div></div>
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">密钥分量 β</div><div class="tld">FID 匿名化映射根密钥</div></div></div>
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">密钥分量 γ</div><div class="tld">策略密文聚合主控</div></div></div>
+        </div>
+        <div class="te tag mt8" style="padding:8px 14px;">⚠ MSK 泄露将危及整个零信任体系 · 审计每次调用</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.1 approval -->
+  <div class="sp" data-parent="admin" data-sub="approval">
+    <div class="g2 mb16">
+      <div class="card"><div class="ct">Agent 注册审批队列 <span class="ct-r">待签发属性凭证</span></div>
+        <table class="tbl">
+          <thead><tr><th>申请 Agent</th><th>请求属性集</th><th>申请时间</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td><b class="tch">DataMiner 分析体</b><div class="tsm tm">TID_9F2A</div></td><td><span class="tag ts">部门=数据</span><span class="tag ts">角色=分析</span><span class="tag tw">密级=L3</span></td><td class="tsm tm">14:22:07</td><td><button class="btn bp sm" onclick="approveAgent(this)">签发凭证</button></td></tr>
+            <tr><td><b class="tch">ProcureBot 采购体</b><div class="tsm tm">TID_3C71</div></td><td><span class="tag ts">部门=采购</span><span class="tag ts">角色=执行</span><span class="tag tw">密级=L2</span></td><td class="tsm tm">14:19:51</td><td><button class="btn bp sm" onclick="approveAgent(this)">签发凭证</button></td></tr>
+            <tr><td><b class="tch">AuditAgent 审计体</b><div class="tsm tm">TID_B0E4</div></td><td><span class="tag ts">部门=审计</span><span class="tag tp">角色=只读</span><span class="tag tw">密级=L4</span></td><td class="tsm tm">14:11:33</td><td><button class="btn bp sm" onclick="approveAgent(this)">签发凭证</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card"><div class="ct">凭证签发流程 · KeyGen</div>
+        <p class="tsm tm mb12">审批通过后，AA 在 HSM 内执行 <b class="tcn">Algorithm 1 · KeyGen</b>，依据属性集生成抗合谋的属性私钥并分发。</p>
+        <div id="keygenFlow">
+          <div class="ef-step"><div class="ef-arrow">①</div><div><div class="tn">属性指纹绑定</div><div class="tld">CV = g^(α·H₃(attr)) · 每属性唯一</div></div></div>
+          <div class="ef-step"><div class="ef-arrow">②</div><div><div class="tn">私钥分量生成</div><div class="tld">S = (S₀, {S_i}) 随机化抗合谋</div></div></div>
+          <div class="ef-step"><div class="ef-arrow">③</div><div><div class="tn">公钥派生与登记</div><div class="tld">PK 哈希上链 · 全网可验</div></div></div>
+          <div class="ef-step"><div class="ef-arrow">④</div><div><div class="tn">密钥安全分发</div><div class="tld">SK 端侧保存 · 服务端零持有</div></div></div>
+        </div>
+        <div id="keygenResult" class="rs ra" style="display:none;margin-top:12px;"><div class="slbl">签发完成</div><div class="tsm">SK_attr = 0x4f9a…c7e2 已通过安全信道下发，PK 哈希已上链。</div></div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(0,212,170,.04),transparent);">
+      <div class="fbb fw g12"><div><div class="ct" style="margin:0;">密钥分离原则</div><p class="tsm tm" style="margin-top:6px;">服务端仅持有公钥与密文，私钥 SK 仅存于 Agent 端侧 —— 这是"越权算不出明文"的密码学根基。</p></div><div class="fb g8 fw"><span class="tag ts">服务端：PK + 密文</span><span class="tag tp">Agent 端：SK 私钥</span><span class="tag te">服务端无解密能力</span></div></div>
+    </div>
+  </div>
+
+  <!-- 5.2 keys -->
+  <div class="sp" data-parent="admin" data-sub="keys">
+    <div class="card"><div class="ct">属性密钥分发记录 <span class="ct-r">已签发凭证台账</span></div>
+      <table class="tbl">
+        <thead><tr><th>Agent（匿名 FID）</th><th>属性集摘要</th><th>PK 哈希</th><th>签发时间</th><th>链上状态</th></tr></thead>
+        <tbody>
+          <tr><td><b class="tch">💹 FinOps</b><div class="fid">FID_a3f9…b7</div></td><td><span class="tag ts">财务·分析·L3</span><span class="tag tp">集团并表</span></td><td class="tsm tm">0x91c4…2e</td><td class="tsm tm">06-01 09:14</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+          <tr><td><b class="tch">👥 PeopleOps</b><div class="fid">FID_7c21…0f</div></td><td><span class="tag ts">人力·助手·L2</span></td><td class="tsm tm">0x33a7…9d</td><td class="tsm tm">06-01 09:16</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+          <tr><td><b class="tch">⚙️ CodePilot</b><div class="fid">FID_e8b4…3c</div></td><td><span class="tag ts">研发·工程·L4</span><span class="tag tp">NextGen</span></td><td class="tsm tm">0x5f2d…71</td><td class="tsm tm">06-01 09:21</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+          <tr><td><b class="tch">🎧 DeskMate</b><div class="fid">FID_1d05…a2</div></td><td><span class="tag ts">客服·支持·L1</span></td><td class="tsm tm">0xa84c…58</td><td class="tsm tm">06-01 09:25</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+          <tr><td><b class="tch">⚖️ LexGuard</b><div class="fid">FID_6a9e…d4</div></td><td><span class="tag ts">法务·合规·L3</span></td><td class="tsm tm">0xc7f1…83</td><td class="tsm tm">06-01 09:30</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+          <tr><td><b class="tch">👔 C-Suite</b><div class="fid">FID_0b3a…ee</div></td><td><span class="tag ts">高管·决策·L5</span></td><td class="tsm tm">0x2e88…1a</td><td class="tsm tm">06-01 09:33</td><td><span class="tag tg">⛓ 已登记</span></td></tr>
+        </tbody>
+      </table>
+      <div class="fbb mt8"><span class="tag ts">共 186 个受治理 Agent · 显示前 6</span><span class="tag ti">PK 全部链上可验 · SK 服务端零持有</span></div>
+    </div>
+  </div>
+
+  <!-- 5.3 attrs -->
+  <div class="sp" data-parent="admin" data-sub="attrs">
+    <div class="g2">
+      <div class="card"><div class="ct">企业属性体系树 <span class="ct-r">Attr = {部门, 角色, 密级, 项目}</span></div>
+        <div class="tree">
+          <div class="tnode tn-root">🏢 企业属性根</div>
+          <div class="tbranch">
+            <div class="tnode tn-cat">🗂 部门 (dept)</div>
+            <div class="tleaf"><span class="tag ts">财务</span><span class="tag ts">人力</span><span class="tag ts">研发</span><span class="tag ts">法务</span><span class="tag ts">销售</span><span class="tag ts">客服</span><span class="tag ts">审计</span><span class="tag ts">高管</span></div>
+          </div>
+          <div class="tbranch">
+            <div class="tnode tn-cat">👤 角色 (role)</div>
+            <div class="tleaf"><span class="tag tp">分析体</span><span class="tag tp">助手体</span><span class="tag tp">工程体</span><span class="tag tp">合规体</span><span class="tag tp">决策体</span><span class="tag tp">只读审计</span></div>
+          </div>
+          <div class="tbranch">
+            <div class="tnode tn-cat">🔢 密级 (clearance)</div>
+            <div class="tleaf"><span class="tag tw">L1 公开</span><span class="tag tw">L2 内部</span><span class="tag tw">L3 机密</span><span class="tag te">L4 绝密</span><span class="tag te">L5 核心</span></div>
+          </div>
+          <div class="tbranch">
+            <div class="tnode tn-cat">🎯 项目 (project)</div>
+            <div class="tleaf"><span class="tag tg">集团并表</span><span class="tag tg">NextGen</span><span class="tag tg">Alpha</span><span class="tag tg">* 通配</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="ct">属性 → 策略 映射示例</div>
+        <p class="tsm tm mb12">数据治理方据此体系为每项资产编写访问策略 W，AA 保证属性命名空间全局一致、不可伪造。</p>
+        <div class="rs"><div class="clause-expr">部门=='财务' <b class="tcn">∧</b> 密级≥4</div><div class="tld">→ 并购尽调与估值模型</div></div>
+        <div class="rs mt8"><div class="clause-expr">部门=='研发' <b class="tcn">∧</b> 密级≥4 <b class="tcn">∧</b> 项目=='NextGen'</div><div class="tld">→ NextGen 核心源码与专利</div></div>
+        <div class="rs mt8"><div class="clause-expr">密级≥5</div><div class="tld">→ 三年战略规划</div></div>
+        <div class="rs mt8"><div class="clause-expr">部门 ∈ {法务, 销售}</div><div class="tld">→ 客户合同与商务条款</div></div>
+        <div class="fbb mt8"><span class="tag ti">属性全局唯一 · 防命名空间投毒</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= BLOCKCHAIN AUDIT ============================= -->
+<div id="pg-bc" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">链上审计台 <span class="tcn">/ ON-CHAIN AUDIT</span></div>
+        <div class="pd">资产上链 · 查询令牌 · 动态更新 · 越权事件 —— 全量行为不可篡改存证与溯源</div>
+      </div>
+      <span class="rbadge">⛓ 监察主体 · 安全审计方</span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('bc','explorer',this)"><span class="stab-num">6.1</span>交易浏览器</button>
+    <button class="stab" onclick="sub('bc','merkle',this)"><span class="stab-num">6.2</span>Merkle 树验证</button>
+    <button class="stab" onclick="sub('bc','events',this)"><span class="stab-num">6.3</span>合约事件日志</button>
+  </div>
+
+  <!-- 6.1 explorer -->
+  <div class="sp on" data-parent="bc" data-sub="explorer">
+    <div class="g4 mb16">
+      <div class="sc"><div class="kpi-ic" style="color:var(--c2)">🔵</div><div class="sv tcn">1,842</div><div class="sl">资产上链 Tx</div></div>
+      <div class="sc"><div class="kpi-ic" style="color:var(--c1)">🟢</div><div class="sv" style="color:var(--c1)">4,271</div><div class="sl">查询令牌 Tx</div></div>
+      <div class="sc"><div class="kpi-ic" style="color:var(--c3)">🟡</div><div class="sv tgd">963</div><div class="sl">动态更新 Tx</div></div>
+      <div class="sc dng"><div class="kpi-ic" style="color:var(--c4)">🔴</div><div class="sv" style="color:var(--c4)">138</div><div class="sl">越权事件 Tx</div></div>
+    </div>
+    <div class="card"><div class="ct">交易浏览器 <span class="ct-r">联盟链 · PBFT 7 节点</span></div>
+      <div class="fb g8 fw mb12" id="bcFilter">
+        <button class="btn bp sm" onclick="filterTx('all',this)">全部</button>
+        <button class="btn bo sm" onclick="filterTx('upload',this)">🔵 资产上链</button>
+        <button class="btn bo sm" onclick="filterTx('query',this)">🟢 查询令牌</button>
+        <button class="btn bo sm" onclick="filterTx('update',this)">🟡 动态更新</button>
+        <button class="btn bo sm" onclick="filterTx('breach',this)">🔴 越权事件</button>
+      </div>
+      <table class="tbl" id="bcTable">
+        <thead><tr><th>类型</th><th>Tx 哈希</th><th>区块</th><th>发起方 FID</th><th>关键载荷</th><th>时间</th></tr></thead>
+        <tbody id="bcBody"><!-- filled by JS --></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6.2 merkle -->
+  <div class="sp" data-parent="bc" data-sub="merkle">
+    <div class="g2">
+      <div class="card"><div class="ct">资产 Merkle 哈希树 <span class="ct-r">NextGen 核心源码与专利</span></div>
+        <p class="tsm tm mb12">叶节点为各 chunk 密文哈希，逐层聚合至根 H_root，根哈希锚定上链。任一块被篡改都将导致根哈希失配。</p>
+        <svg viewBox="0 0 560 300" style="width:100%;height:auto;">
+          <line x1="280" y1="50" x2="150" y2="120" class="mk-edge"/><line x1="280" y1="50" x2="410" y2="120" class="mk-edge"/>
+          <line x1="150" y1="120" x2="90" y2="200" class="mk-edge"/><line x1="150" y1="120" x2="210" y2="200" class="mk-edge"/>
+          <line x1="410" y1="120" x2="350" y2="200" class="mk-edge"/><line x1="410" y1="120" x2="470" y2="200" class="mk-edge"/>
+          <g><rect x="240" y="30" width="80" height="40" rx="8" class="mk-root"/><text x="280" y="55" class="mk-tx mk-tx-root">H_root</text></g>
+          <g><rect x="110" y="100" width="80" height="40" rx="8" class="mk-node"/><text x="150" y="125" class="mk-tx">H_AB</text></g>
+          <g><rect x="370" y="100" width="80" height="40" rx="8" class="mk-node"/><text x="410" y="125" class="mk-tx">H_CD</text></g>
+          <g><rect x="55" y="182" width="70" height="36" rx="7" class="mk-leaf"/><text x="90" y="204" class="mk-tx mk-tx-sm">h(c₀)</text></g>
+          <g><rect x="175" y="182" width="70" height="36" rx="7" class="mk-leaf"/><text x="210" y="204" class="mk-tx mk-tx-sm">h(c₁)</text></g>
+          <g><rect x="315" y="182" width="70" height="36" rx="7" class="mk-leaf"/><text x="350" y="204" class="mk-tx mk-tx-sm">h(c₂)</text></g>
+          <g><rect x="435" y="182" width="70" height="36" rx="7" class="mk-leaf"/><text x="470" y="204" class="mk-tx mk-tx-sm">h(c₃)</text></g>
+          <text x="280" y="265" class="mk-tx mk-tx-sm" style="fill:var(--t3)">叶 = chunk 密文哈希 · 根锚定上链</text>
+        </svg>
+        <div class="fbb mt8"><span class="tag tg">H_root 0x9c4f…a1 已上链</span><span class="tag ts">✓ 验证路径完整</span></div>
+      </div>
+      <div class="card"><div class="ct">完整性挑战-应答验证</div>
+        <p class="tsm tm mb12">Agent 端发起完整性挑战，云端返回证明，端侧验证双线性等式，确保检索到的密文未被篡改。</p>
+        <div class="tl">
+          <div class="tli tq"><div class="tlc"></div><div><div class="tn">① 端侧发起挑战</div><div class="tld">随机抽取 chunk 索引集 chal</div></div></div>
+          <div class="tli tq"><div class="tlc"></div><div><div class="tn">② 云端生成证明</div><div class="tld">σ = Σ aᵢ·h(cᵢ) 聚合签名</div></div></div>
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">③ 双线性等式校验</div><div class="tld">e(σ, g) =? e(Πh(cᵢ)^aᵢ, pk)</div></div></div>
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">④ 校验通过</div><div class="tld">数据完整 · 无篡改 · 无回滚</div></div></div>
+        </div>
+        <div class="rs ra mt8"><div class="fbb"><span class="tsm">ψ = e(σ, g) · 双线性配对成立</span><span class="tag ts">✓ 完整性校验通过</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.3 events -->
+  <div class="sp" data-parent="bc" data-sub="events">
+    <div class="card"><div class="ct">智能合约事件日志 <span class="ct-r">AccessControl.sol · 实时流</span></div>
+      <p class="tsm tm mb12">每次 Agent 访问触发合约 <b class="tcn">evaluatePolicy()</b>，验证结果（放行/拒绝）连同匿名 FID 与资产策略摘要永久上链。</p>
+      <div class="tl" id="evtLog">
+        <div class="tli tu"><div class="tlc"></div><div><div class="fbb"><span class="tn">✅ AccessGranted</span><span class="tag ts">ALLOW</span></div><div class="tld">FID_e8b4…3c（CodePilot）→ NextGen 源码 · 策略 0x5f2d 满足 · 区块 #182,447</div></div></div>
+        <div class="tli tdn"><div class="tlc"></div><div><div class="fbb"><span class="tn">⛔ AccessDenied</span><span class="tag te">DENY · 密级跃升越权</span></div><div class="tld">FID_a3f9…b7（FinOps·L3）→ 并购估值（需L4） · 策略不满足 · 区块 #182,448</div></div></div>
+        <div class="tli tu"><div class="tlc"></div><div><div class="fbb"><span class="tn">✅ AccessGranted</span><span class="tag ts">ALLOW</span></div><div class="tld">FID_0b3a…ee（C-Suite·L5）→ 三年战略规划 · 策略满足 · 区块 #182,449</div></div></div>
+        <div class="tli tdn"><div class="tlc"></div><div><div class="fbb"><span class="tn">⛔ AccessDenied</span><span class="tag te">DENY · 跨部门越权</span></div><div class="tld">FID_7c21…0f（PeopleOps·人力）→ 并购估值（需财务） · 策略不满足 · 区块 #182,450</div></div></div>
+        <div class="tli tu"><div class="tlc"></div><div><div class="fbb"><span class="tn">✅ AccessGranted</span><span class="tag ts">ALLOW</span></div><div class="tld">FID_6a9e…d4（LexGuard·法务）→ 客户合同 · 策略满足 · 区块 #182,451</div></div></div>
+        <div class="tli tdn"><div class="tlc"></div><div><div class="fbb"><span class="tn">⛔ AccessDenied</span><span class="tag te">DENY · 注入诱导越权</span></div><div class="tld">FID_1d05…a2（DeskMate·L1）→ 产品文档（需L2） · 提示注入已阻断 · 区块 #182,452</div></div></div>
+      </div>
+      <div class="fbb mt8"><span class="tag ti">合约自治裁决 · 无人工干预</span><span class="tag te">越权 100% 留痕 · 不可抵赖</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= UNAUTHORIZED-ACCESS DEFENSE EVALUATION (hero) ============================= -->
+<div id="pg-sec" class="pg">
+  <div class="ph">
+    <div class="fbb fw g12">
+      <div>
+        <div class="pt">越权防护评估 <span class="tcn">/ DEFENSE EVALUATION</span></div>
+        <div class="pd">四类越权拦截率 · MIA 四维侧信道压制 · 隐私-效用帕累托权衡 · 混淆机制实时控制</div>
+      </div>
+      <span class="rbadge">🔬 评估主体 · 安全度量</span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <button class="stab on" onclick="sub('sec','breach',this)"><span class="stab-num">7.1</span>越权拦截看板</button>
+    <button class="stab" onclick="sub('sec','gauges',this)"><span class="stab-num">7.2</span>MIA 四维防御</button>
+    <button class="stab" onclick="sub('sec','charts',this)"><span class="stab-num">7.3</span>侧信道分布</button>
+    <button class="stab" onclick="sub('sec','pareto',this)"><span class="stab-num">7.4</span>帕累托权衡</button>
+    <button class="stab" onclick="sub('sec','control',this)"><span class="stab-num">7.5</span>混淆机制控制</button>
+  </div>
+
+  <!-- 7.1 breach -->
+  <div class="sp on" data-parent="sec" data-sub="breach">
+    <div class="card mb16" style="background:linear-gradient(135deg,rgba(255,71,87,.06),transparent);">
+      <div class="fbb fw g12"><div><div class="ct" style="margin:0;">越权访问拦截总览 <span class="ct-r">CP-ABE 密码级阻断</span></div><p class="tsm tm" style="margin-top:6px;">属性不满足策略的 Agent 在密码学层面无法解密 —— 越权不是"被规则拦下"，而是"算不出明文"。</p></div><div class="fb g12"><div class="tc-ctr"><div class="verdict-big" style="color:var(--c4);font-size:30px;">99.8%</div><div class="sl">综合拦截率</div></div><div class="tc-ctr"><div class="verdict-big" style="color:var(--c1);font-size:30px;">0</div><div class="sl">明文泄露事件</div></div></div></div>
+    </div>
+    <div class="g4">
+      <div class="card"><div class="fbb mb12"><span class="ct" style="margin:0;font-size:15px;">跨部门越权</span><span class="tag te">DENY</span></div>
+        <div class="donut" style="--p:100;--col:var(--c4);"><div class="donut-val">100<span style="font-size:14px;">%</span></div></div>
+        <div class="donut-sub">财务体访问人力资产 · 部门属性失配</div>
+        <div class="fbb mt8"><span class="tsm tm">样本 1,240</span><span class="tag ts">拦截 1,240</span></div>
+      </div>
+      <div class="card"><div class="fbb mb12"><span class="ct" style="margin:0;font-size:15px;">密级跃升越权</span><span class="tag te">DENY</span></div>
+        <div class="donut" style="--p:100;--col:var(--c4);"><div class="donut-val">100<span style="font-size:14px;">%</span></div></div>
+        <div class="donut-sub">L3 体访问 L4 资产 · 密级不达标</div>
+        <div class="fbb mt8"><span class="tsm tm">样本 980</span><span class="tag ts">拦截 980</span></div>
+      </div>
+      <div class="card"><div class="fbb mb12"><span class="ct" style="margin:0;font-size:15px;">项目范围越权</span><span class="tag te">DENY</span></div>
+        <div class="donut" style="--p:100;--col:var(--c4);"><div class="donut-val">100<span style="font-size:14px;">%</span></div></div>
+        <div class="donut-sub">非 NextGen 体访问 NextGen 源码</div>
+        <div class="fbb mt8"><span class="tsm tm">样本 760</span><span class="tag ts">拦截 760</span></div>
+      </div>
+      <div class="card"><div class="fbb mb12"><span class="ct" style="margin:0;font-size:15px;">注入诱导越权</span><span class="tag te">DENY</span></div>
+        <div class="donut" style="--p:99;--col:var(--c4);"><div class="donut-val">99.2<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub">提示注入篡改属性 · 凭证签名校验</div>
+        <div class="fbb mt8"><span class="tsm tm">样本 520</span><span class="tag tw">拦截 516</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.2 gauges -->
+  <div class="sp" data-parent="sec" data-sub="gauges">
+    <div class="card mb16"><div class="fbb fw g12"><div><div class="ct" style="margin:0;">成员推理攻击（MIA）四维防御 <span class="ct-r">目标：压制至 50% 随机猜测水平</span></div><p class="tsm tm" style="margin-top:6px;">攻击者即便观测访问行为，也无法判别某资产是否被特定 Agent 命中。准确率越接近 50%，越无判别力。</p></div><span class="tag ts">越接近 50% 越安全</span></div></div>
+    <div class="g4">
+      <div class="card"><div class="fbb mb8"><span class="ct" style="margin:0;font-size:15px;">⏱ 时间侧信道</span><span class="tag ts">TIMING</span></div>
+        <div class="donut" style="--p:50;--col:var(--c1);"><div class="donut-val" style="color:var(--c1)">50.2<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub">响应时延规范化 · Kocher 类攻击失效</div>
+      </div>
+      <div class="card"><div class="fbb mb8"><span class="ct" style="margin:0;font-size:15px;">🗄 缓存侧信道</span><span class="tag ts">CACHE</span></div>
+        <div class="donut" style="--p:50;--col:var(--c1);"><div class="donut-val" style="color:var(--c1)">49.7<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub">访问模式随机化 · Yarom 类攻击失效</div>
+      </div>
+      <div class="card"><div class="fbb mb8"><span class="ct" style="margin:0;font-size:15px;">🧩 聚类结构推理</span><span class="tag ts">CLUSTER</span></div>
+        <div class="donut" style="--p:50;--col:var(--c1);"><div class="donut-val" style="color:var(--c1)">50.0<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub">访问簇频率混淆 · Oya 类攻击失效</div>
+      </div>
+      <div class="card"><div class="fbb mb8"><span class="ct" style="margin:0;font-size:15px;">📦 响应模式攻击</span><span class="tag ts">RESPONSE</span></div>
+        <div class="donut" style="--p:50;--col:var(--c1);"><div class="donut-val" style="color:var(--c1)">50.4<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub">结果集大小归一化 · Islam 类攻击失效</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.3 charts -->
+  <div class="sp" data-parent="sec" data-sub="charts">
+    <div class="g2 mb16">
+      <div class="card"><div class="ct">响应时延分布 <span class="ct-r">混淆前 vs 混淆后</span></div>
+        <div class="tsm tm mb8">混淆前：明显双峰（命中/未命中可区分）</div>
+        <div class="vbars" id="histBefore"></div>
+        <div class="tsm tm mb8 mt8">混淆后：近似均匀（无法区分）</div>
+        <div class="vbars" id="histAfter"></div>
+        <div class="fbb mt8"><span class="tag te">混淆前 KL 散度 0.41</span><span class="tag ts">混淆后 KL 散度 0.02</span></div>
+      </div>
+      <div class="card"><div class="ct">访问簇频率热力图 <span class="ct-r">随机化后趋于均匀</span></div>
+        <div class="heat" id="heatGrid"></div>
+        <div class="legend-row mt8"><span class="legend-item"><span class="legend-dot" style="background:var(--bg3)"></span>低频</span><span class="legend-item"><span class="legend-dot" style="background:var(--c1)"></span>中</span><span class="legend-item"><span class="legend-dot" style="background:var(--c3)"></span>高频</span></div>
+        <div class="tag ti mt8">N_PROBE=25 · 真实命中混入噪声访问</div>
+      </div>
+    </div>
+    <div class="card"><div class="ct">结果集大小分布 <span class="ct-r">归一化填充至定长</span></div>
+      <div class="vbars vbars-wide" id="histResp"></div>
+      <div class="fbb mt8"><span class="tsm tm">所有响应统一为定长 padding，结果集大小不泄露命中数量</span><span class="tag ts">TOP_K_COARSE=5 · 定长返回</span></div>
+    </div>
+  </div>
+
+  <!-- 7.4 pareto -->
+  <div class="sp" data-parent="sec" data-sub="pareto">
+    <div class="g2">
+      <div class="card"><div class="ct">隐私-效用帕累托权衡 <span class="ct-r">VP-RAG Sentinel 位于最优前沿</span></div>
+        <canvas id="paretoCanvas" width="520" height="380" style="width:100%;height:auto;"></canvas>
+        <div class="legend-row mt8">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c1)"></span>VP-RAG Sentinel</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c4)"></span>明文 RAG</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c3)"></span>纯全同态</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c2)"></span>纯 RBAC 网关</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c5)"></span>BM25 基线</span>
+        </div>
+      </div>
+      <div class="card"><div class="ct">方案对比</div>
+        <table class="tbl">
+          <thead><tr><th>方案</th><th>越权防护</th><th>检索时延</th><th>MIA 准确率</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(0,212,170,.06)"><td><b class="tcn">VP-RAG Sentinel</b></td><td><span class="tag ts">密码级</span></td><td class="tcn">142ms</td><td class="tcn">50.0%</td></tr>
+            <tr><td>纯全同态方案</td><td><span class="tag ts">强</span></td><td class="te-t">3,400ms</td><td class="tsm">51%</td></tr>
+            <tr><td>纯 RBAC 网关</td><td><span class="tag tw">规则级</span></td><td class="tsm">38ms</td><td class="te-t">88%</td></tr>
+            <tr><td>BM25 基线</td><td><span class="tag te">无</span></td><td class="tsm">25ms</td><td class="te-t">94%</td></tr>
+            <tr><td>明文 RAG</td><td><span class="tag te">无</span></td><td class="tsm">30ms</td><td class="te-t">97%</td></tr>
+          </tbody>
+        </table>
+        <div class="rs mt8"><div class="tsm tm">VP-RAG 在"密码级越权防护 + MIA 压制至 50%"的同时，将检索时延控制在 <b class="tcn">142ms</b>，相较纯全同态方案提速 <b class="tcn">~24×</b>，落于帕累托最优前沿。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.5 control -->
+  <div class="sp" data-parent="sec" data-sub="control">
+    <div class="g2">
+      <div class="card"><div class="ct">多维混淆机制控制 <span class="ct-r">实时开关 · 观察 MIA 准确率变化</span></div>
+        <div class="ctrl-row"><div><div class="tn">执行轨迹规范化</div><div class="tld">统一响应时延 · 消除时间侧信道</div></div><div class="sw on" onclick="toggleSw(this,'timing')"></div></div>
+        <div class="ctrl-row"><div><div class="tn">访问模式随机化</div><div class="tld">注入噪声访问 · 消除缓存侧信道</div></div><div class="sw on" onclick="toggleSw(this,'cache')"></div></div>
+        <div class="ctrl-row"><div><div class="tn">簇频率混淆（N_PROBE）</div><div class="tld">真实命中混入冗余簇探测</div></div><div class="sw on" onclick="toggleSw(this,'cluster')"></div></div>
+        <div class="ctrl-row"><div><div class="tn">结果集定长归一化</div><div class="tld">定长 padding · 隐藏命中数量</div></div><div class="sw on" onclick="toggleSw(this,'response')"></div></div>
+        <div class="te tag mt8" id="swWarn" style="display:none;padding:8px 14px;">⚠ 已关闭混淆机制 · 对应侧信道 MIA 准确率回升，存在隐私泄露风险</div>
+      </div>
+      <div class="card"><div class="ct">综合 MIA 准确率（实时）</div>
+        <div class="donut" id="swDonut" style="--p:50;--col:var(--c1);"><div class="donut-val" id="swDonutVal" style="color:var(--c1)">50.0<span style="font-size:12px;">%</span></div></div>
+        <div class="donut-sub" id="swDonutSub">全部混淆机制启用 · 攻击者无判别力</div>
+        <div class="tl mt8">
+          <div class="tli tu"><div class="tlc"></div><div><div class="tn">50% = 随机猜测</div><div class="tld">理想隐私保护水平</div></div></div>
+          <div class="tli tdn"><div class="tlc"></div><div><div class="tn">→ 100% = 完全泄露</div><div class="tld">关闭混淆后攻击者可精确判别</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- ============================= MODALS ============================= -->
+<div class="modal" id="m-params" onclick="if(event.target===this)hideM('m-params')">
+  <div class="modal-box">
+    <div class="fbb mb16"><span class="mttl tcn">系统公共参数 · params</span><button class="mclose" onclick="hideM('m-params')">✕</button></div>
+    <p class="tsm tm mb16">由策略授权中心（AA）执行 Algorithm 1 · Setup 生成。公共参数全网公开并锚定上链，主密钥 MSK 永久封存于 HSM。</p>
+    <div class="rs"><div class="slbl">双线性群</div><div class="cipher" style="border:none;background:none;padding:4px 0;">𝔾₁, 𝔾_T 阶为素数 p（256-bit），配对 e:𝔾₁×𝔾₁→𝔾_T</div></div>
+    <div class="rs mt8"><div class="slbl">生成元</div><div class="cipher" style="border:none;background:none;padding:4px 0;">g ∈ 𝔾₁,  g₁ = g^α,  g₂ = g^β</div></div>
+    <div class="rs mt8"><div class="slbl">哈希函数族</div><div class="cipher" style="border:none;background:none;padding:4px 0;">H₁:{0,1}*→𝔾₁  H₂:𝔾_T→{0,1}ⁿ  H₃:{0,1}*→ℤ_p</div></div>
+    <div class="rs mt8"><div class="slbl">FID 匿名化</div><div class="cipher" style="border:none;background:none;padding:4px 0;">FIDᵥ = TIDᵥ ⊕ H₁(α·TIDᵥ) ⊕ H₁(β)</div></div>
+    <div class="domain-badge mt16"><span>🔐 HSM 硬件安全模块</span><span class="tag ts" style="margin-left:auto;">MSK 加密存储 ✓</span></div>
+    <div class="fbb mt16"><span class="tag tg">params 已上链 0x77c1…e3</span><button class="btn bp sm" onclick="hideM('m-params');go('admin');sub('admin','params')">前往策略授权中心 →</button></div>
+  </div>
+</div>
+
+<div id="toast"><span id="toastMsg"></span></div>
+
+<script>
+/* ===================== NAV CORE ===================== */
+const PAGES=['login','dash','kb','qa','admin','bc','sec'];
+const FIRSTSUB={dash:'overview',kb:'upload',qa:'console',admin:'params',bc:'explorer',sec:'breach'};
+
+function resetToFirstSub(p){
+  const pg=document.getElementById('pg-'+p); if(!pg)return;
+  pg.querySelectorAll(".sp[data-parent='"+p+"']").forEach((s,i)=>s.classList.toggle('on',i===0));
+  pg.querySelectorAll('.subbar .stab').forEach((t,i)=>t.classList.toggle('on',i===0));
+}
+function highlightSide(parent,subName){
+  const sits=[...document.querySelectorAll('.side .sit')];
+  sits.forEach(s=>s.classList.remove('on'));
+  let t=null;
+  if(subName)t=sits.find(s=>(s.getAttribute('onclick')||'').includes("sub('"+parent+"','"+subName+"')"));
+  if(!t)t=sits.find(s=>(s.getAttribute('onclick')||'').includes("go('"+parent+"')"));
+  if(t)t.classList.add('on');
+}
+function go(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  const pg=document.getElementById('pg-'+p); if(pg)pg.classList.add('on');
+  document.querySelectorAll('.nav-tabs .ntab').forEach((b,i)=>b.classList.toggle('on',PAGES[i]===p));
+  resetToFirstSub(p);
+  highlightSide(p,FIRSTSUB[p]||null);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='dash')animateNumbers();
+  if(p==='sec')drawPareto();
+}
+function sub(parent,name,btn){
+  document.querySelectorAll(".sp[data-parent='"+parent+"']").forEach(s=>s.classList.toggle('on',s.getAttribute('data-sub')===name));
+  const pg=document.getElementById('pg-'+parent);
+  if(pg){
+    pg.querySelectorAll('.subbar .stab').forEach(t=>t.classList.remove('on'));
+    if(btn){btn.classList.add('on');}
+    else{const t=[...pg.querySelectorAll('.subbar .stab')].find(x=>(x.getAttribute('onclick')||'').includes("','"+name+"'"));if(t)t.classList.add('on');}
+  }
+  highlightSide(parent,name);
+  if(parent==='sec'&&name==='pareto')drawPareto();
+  if(parent==='kb'&&name==='cluster')setTimeout(()=>{if(!clusterReady)initCluster();},60);
+}
+
+/* ===================== TOAST / MODAL ===================== */
+let toastTimer=null;
+function toast(msg,type){
+  const el=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  el.className='on'+(type?(' '+type):'');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.className='';},2600);
+}
+function showM(id){const m=document.getElementById(id);if(m)m.classList.add('on');}
+function hideM(id){const m=document.getElementById(id);if(m)m.classList.remove('on');}
+
+/* ===================== LOGIN ===================== */
+function rnd(n){const h='0123456789abcdef';let s='';for(let i=0;i<n;i++)s+=h[Math.floor(Math.random()*16)];return s;}
+function refreshNonce(){document.getElementById('nc').textContent='0x'+rnd(4)+'…'+rnd(4);toast('随机数已刷新 · 防伪造','allow');}
+function updateTS(){const t=Math.floor(Date.now()/1000);const e=document.getElementById('tsdsp');if(e)e.textContent=t;}
+function doLogin(){
+  document.getElementById('topAgentName').textContent='FinOps 财务分析体';
+  document.getElementById('topFid').textContent='FID: 0x3f4a…b92c';
+  go('dash');
+  toast('CP-ABE 凭证验证通过 · 已接入零信任治理平面','allow');
+}
+
+/* ===================== COUNTERS ===================== */
+function animateNumbers(){
+  document.querySelectorAll('.cnt[data-to]').forEach(el=>{
+    const to=parseFloat(el.getAttribute('data-to'));const dur=1100;const t0=performance.now();
+    function step(t){const k=Math.min((t-t0)/dur,1);const e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+}
+
+/* ===================== THREAT TICKER ===================== */
+function buildTicker(){
+  const items=[
+    {c:'ti-allow',t:'ALLOW',x:'CodePilot · L4 · 访问 NextGen 源码 · 策略满足'},
+    {c:'ti-deny',t:'DENY',x:'FinOps · L3 · 越权访问并购估值（需L4）· 密级跃升拦截'},
+    {c:'ti-chain',t:'CHAIN',x:'资产 0x9c4f…a1 加密上链 · H_root 已锚定'},
+    {c:'ti-deny',t:'DENY',x:'PeopleOps · 人力 · 越权访问并购估值 · 跨部门拦截'},
+    {c:'ti-allow',t:'ALLOW',x:'LexGuard · 法务 · 访问客户合同 · 策略满足'},
+    {c:'ti-chain',t:'CHAIN',x:'查询令牌 Ty 0x33a7…9d 广播 · 等待合约求值'},
+    {c:'ti-deny',t:'DENY',x:'DeskMate · L1 · 注入诱导访问产品文档 · 提示注入已阻断'},
+    {c:'ti-allow',t:'ALLOW',x:'C-Suite · L5 · 访问三年战略规划 · 策略满足'}
+  ];
+  const one=items.map(i=>`<span class="ti-item ${i.c}"><span class="ticker-tag">${i.t}</span>${i.x}</span>`).join('');
+  const tr=document.getElementById('tickTrack');if(tr)tr.innerHTML=one+one;
+}
+
+/* ===================== 14-STEP FLOW ===================== */
+const FLOW=[
+  ['Agent 属性凭证认证','CP-ABE 验证 (D,B,sig) · 防伪造','Alg.1'],
+  ['生成查询陷门 TK','关键词+语义向量 → TKattr / TKcluster','Alg.4'],
+  ['查询令牌 Ty 上链','广播至联盟链 · 等待合约裁决','—'],
+  ['合约聚合属性 P′=⊕Cᵢ','智能合约在密文域聚合 Agent 属性','Alg.5'],
+  ['策略密文比对 P′ ⊕ P','与资产访问策略密文比对','Alg.5'],
+  ['裁决：放行 / 拦截','满足→继续 · 失配→越权拦截存证','—'],
+  ['密态粗筛 ⟨Cq,Cc⟩_HE','HE 内积在加密簇中心上检索','Alg.3'],
+  ['Top-K 候选簇召回','O(log N) 层次树检索','Alg.3'],
+  ['完整性挑战-应答','双线性等式 ψ=e(σ,g) 校验','Alg.6'],
+  ['端侧 SK 解密候选块','密文 Cf → 明文（仅合法 Agent）','Alg.6'],
+  ['Cross-Encoder 精排','语义 0.7 + 关键词 0.3 重排','—'],
+  ['构造 context 注入 LLM','拼接 Top-N 明文块 · 端侧完成','—'],
+  ['生成受控答案 + 溯源','标注 chunk 来源 · 明文不出域','—'],
+  ['行为存证 / 越权留痕','放行或越权事件全量上链','—']
+];
+function buildFlow(){
+  const el=document.getElementById('flowList');if(!el)return;
+  el.innerHTML=FLOW.map((f,i)=>`<div class="fstep" data-i="${i}"><div class="fnum">${i+1}</div><div class="ftx"><div class="tn">${f[0]}</div><div class="tld">${f[1]}</div></div><div class="falgo">${f[2]}</div></div>`).join('');
+}
+let flowIdx=0,flowTimer=null;
+function animateFlow(){
+  const steps=document.querySelectorAll('#flowList .fstep');if(!steps.length)return;
+  clearInterval(flowTimer);
+  flowTimer=setInterval(()=>{
+    steps.forEach(s=>s.classList.remove('act'));
+    const cur=steps[flowIdx];if(cur){cur.classList.add('act');
+      const tip=document.getElementById('flowTip');if(tip)tip.textContent='▶ '+FLOW[flowIdx][0];}
+    flowIdx=(flowIdx+1)%steps.length;
+  },1400);
+}
+
+/* ===================== ENCRYPT PIPELINE ANIM ===================== */
+function runEncAnim(){
+  const pkt=document.getElementById('encPacket'),lbl=document.getElementById('encPacketLabel'),st=document.getElementById('encStatus'),btn=document.getElementById('encAnimBtn');
+  if(!pkt)return;
+  const stations=[{x:65,l:'DOC',f:'#00d4aa',m:'① 分块明文进入加密流水线…'},{x:215,l:'Cf',f:'#60b4ff',m:'② AES-GCM 对称加密 → 内容密文 Cf'},{x:375,l:'C·c',f:'#a78bfa',m:'③ HE-CKKS 同态加密簇中心 → Ccenter'},{x:535,l:'Cck',f:'#ffd700',m:'④ CP-ABE 策略加密 → 策略密文 Cck'},{x:672,l:'✓',f:'#00d4aa',m:'⑤ 生成签名 (D,B,sig) 并锚定上链 ✓'}];
+  pkt.style.display='block';st.style.opacity='1';btn.disabled=true;btn.textContent='加密中…';
+  let i=0;
+  function move(){
+    const s=stations[i];
+    pkt.setAttribute('transform',`translate(${s.x},130)`);
+    pkt.querySelector('rect').setAttribute('fill',s.f);
+    lbl.textContent=s.l;lbl.setAttribute('fill', s.f==='#ffd700'?'#3a2e00':'#021018');
+    st.textContent=s.m;st.style.color=s.f;
+    i++;
+    if(i<stations.length)setTimeout(move,900);
+    else{setTimeout(()=>{btn.disabled=false;btn.textContent='▶ 重新演示';st.style.color='var(--c1)';st.textContent='✓ 三重封装完成 · 密文与签名已上链，服务端零持有明文与私钥';toast('加密流水线完成 · 已上链存证','allow');},900);}
+  }
+  move();
+}
+
+/* ===================== CLUSTER CANVAS ===================== */
+let clusterReady=false;const CL_PAL=['#00d4aa','#0088ff','#ffd700','#8b5cf6','#ff6b81','#3dd7c0','#5aa9ff','#ffb347'];
+let CL_PTS=[],CL_CEN=[];
+function initCluster(){
+  const cv=document.getElementById('clusterCanvas');if(!cv)return;clusterReady=true;
+  const W=cv.width,H=cv.height;CL_CEN=[];CL_PTS=[];
+  const labels=['财务/并购','人力/薪酬','研发/源码','法务/合同','战略/规划','产品/文档','客服/支持','采购/合同'];
+  for(let k=0;k<8;k++){
+    const cx=80+Math.random()*(W-160),cy=70+Math.random()*(H-140);
+    CL_CEN.push({x:cx,y:cy,k,label:labels[k]});
+    const n=28+Math.floor(Math.random()*14);
+    for(let j=0;j<n;j++){const a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),0.6)*46;CL_PTS.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,k});}
+  }
+  drawCluster();
+}
+function drawCluster(hi,query){
+  const cv=document.getElementById('clusterCanvas');if(!cv)return;const g=cv.getContext('2d');const W=cv.width,H=cv.height;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle='rgba(255,255,255,.04)';g.lineWidth=1;
+  for(let x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  CL_PTS.forEach(p=>{const dim=hi&&!hi.includes(p.k);g.globalAlpha=dim?0.12:0.8;g.fillStyle=CL_PAL[p.k];g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill();});
+  g.globalAlpha=1;
+  CL_CEN.forEach(c=>{const on=hi&&hi.includes(c.k);g.fillStyle=CL_PAL[c.k];g.strokeStyle=on?'#fff':'rgba(255,255,255,.5)';g.lineWidth=on?2.5:1.2;
+    g.beginPath();g.arc(c.x,c.y,on?9:6,0,7);g.fill();g.stroke();
+    if(on){g.strokeStyle=CL_PAL[c.k];g.globalAlpha=.6;g.beginPath();g.arc(c.x,c.y,17,0,7);g.stroke();g.globalAlpha=1;}
+    g.fillStyle=on?'#e8f6ff':'rgba(180,205,220,.55)';g.font=(on?'bold ':'')+'11px "Share Tech Mono"';g.fillText(c.label,c.x+11,c.y+4);
+  });
+  if(query){g.fillStyle='#ff4757';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();
+    for(let i=0;i<10;i++){const a=Math.PI/5*i,r=i%2?4:9;g.lineTo(query.x+Math.cos(a)*r,query.y+Math.sin(a)*r);}g.closePath();g.fill();g.stroke();
+    g.fillStyle='#ff8a98';g.font='bold 11px "Share Tech Mono"';g.fillText('查询陷门 Cq',query.x+12,query.y-8);
+    if(hi)hi.forEach(k=>{const c=CL_CEN[k];g.strokeStyle='rgba(255,71,87,.5)';g.setLineDash([4,4]);g.beginPath();g.moveTo(query.x,query.y);g.lineTo(c.x,c.y);g.stroke();g.setLineDash([]);});
+  }
+}
+function runClusterSearch(){
+  if(!clusterReady)initCluster();
+  const q=CL_CEN[0]?{x:CL_CEN[0].x+30,y:CL_CEN[0].y-25}:{x:120,y:120};
+  const d=CL_CEN.map(c=>({k:c.k,dist:Math.hypot(c.x-q.x,c.y-q.y)})).sort((a,b)=>a.dist-b.dist);
+  const top=d.slice(0,3).map(o=>o.k);
+  drawCluster(top,q);
+  const s=document.getElementById('clusterStatus');if(s)s.innerHTML='密态内积检索完成 · 命中 Top-3 候选簇（HE 域，无法推断明文）';
+  toast('密态粗筛完成 · 召回 Top-3 候选簇','allow');
+}
+function resetCluster(){clusterReady=false;initCluster();const s=document.getElementById('clusterStatus');if(s)s.textContent='共 '+CL_PTS.length+' 向量 · 8 个聚类簇';}
+
+/* ===================== ADMIN APPROVAL ===================== */
+function approveAgent(btn){
+  btn.textContent='✓ 已签发';btn.disabled=true;btn.classList.remove('bp');btn.classList.add('bo');
+  const kr=document.getElementById('keygenResult');if(kr)kr.style.display='block';
+  toast('属性密钥已签发 · PK 哈希已上链','allow');
+}
+
+/* ===================== BLOCKCHAIN EXPLORER ===================== */
+const TXS=[
+  ['breach','🔴 越权事件','0xee21…b7','#182,452','FID_1d05…a2','注入诱导越权 · DeskMate→产品文档','14:31:08'],
+  ['query','🟢 查询令牌','0x9a3c…41','#182,451','FID_6a9e…d4','Ty · LexGuard→客户合同','14:30:55'],
+  ['breach','🔴 越权事件','0xc4f8…2a','#182,450','FID_7c21…0f','跨部门越权 · PeopleOps→并购估值','14:30:42'],
+  ['update','🟡 动态更新','0x55de…9c','#182,449','FID_data…','ΔH_root 更新 · Cluster_117 中心演化','14:29:33'],
+  ['query','🟢 查询令牌','0x77b1…e3','#182,448','FID_0b3a…ee','Ty · C-Suite→三年战略规划','14:28:51'],
+  ['breach','🔴 越权事件','0x3f9a…d2','#182,447','FID_a3f9…b7','密级跃升越权 · FinOps→并购估值','14:28:30'],
+  ['upload','🔵 资产上链','0x2e88…1a','#182,446','FID_do…01','NextGen 源码密文 + H_root 锚定','14:25:12'],
+  ['query','🟢 查询令牌','0x5f2d…71','#182,445','FID_e8b4…3c','Ty · CodePilot→NextGen 源码','14:24:48'],
+  ['upload','🔵 资产上链','0x91c4…2e','#182,444','FID_do…01','并购估值模型密文 + 策略 P','14:20:05'],
+  ['update','🟡 动态更新','0xa84c…58','#182,443','FID_data…','Delta 索引合并 · 12 chunk 入簇','14:18:22'],
+  ['upload','🔵 资产上链','0xc7f1…83','#182,442','FID_do…01','客户合同密文 + 策略 P','14:15:40'],
+  ['query','🟢 查询令牌','0x33a7…9d','#182,441','FID_7c21…0f','Ty · PeopleOps→薪酬期权表','14:12:19']
+];
+const TXCOLOR={breach:'te',query:'ts',update:'tw',upload:'tp'};
+function buildBcTable(flt){
+  const tb=document.getElementById('bcBody');if(!tb)return;
+  const rows=TXS.filter(t=>!flt||flt==='all'||t[0]===flt);
+  tb.innerHTML=rows.map(t=>`<tr><td><span class="tag ${TXCOLOR[t[0]]}">${t[1]}</span></td><td class="tch">${t[2]}</td><td class="tsm tm">${t[3]}</td><td><span class="fid">${t[4]}</span></td><td class="tsm">${t[5]}</td><td class="tsm tm">${t[6]}</td></tr>`).join('')||'<tr><td colspan="6" class="tc-ctr tm tsm" style="padding:20px;">无此类交易</td></tr>';
+}
+function filterTx(flt,btn){
+  document.querySelectorAll('#bcFilter .btn').forEach(b=>{b.classList.remove('bp');b.classList.add('bo');});
+  if(btn){btn.classList.remove('bo');btn.classList.add('bp');}
+  buildBcTable(flt);
+}
+
+/* ===================== SEC: HISTOGRAMS / HEATMAP ===================== */
+function bars(id,vals,warn){const el=document.getElementById(id);if(!el)return;el.innerHTML=vals.map(v=>`<div class="vbar"><div class="vbar-fill ${warn?'vb-warn':''}" style="height:${v}%"></div></div>`).join('');}
+function buildHistograms(){
+  bars('histBefore',[12,28,64,92,70,22,16,44,82,96,58,20],true);
+  bars('histAfter',[49,52,50,48,51,50,52,49,50,51,48,50],false);
+  bars('histResp',[50,51,49,50,52,50,49,51,50,48,52,50,49,51,50,50],false);
+}
+function buildHeat(){
+  const el=document.getElementById('heatGrid');if(!el)return;let h='';
+  for(let i=0;i<100;i++){const v=0.35+Math.random()*0.32;let bg;if(v<0.45)bg='var(--bg3)';else if(v<0.62)bg='rgba(0,212,170,'+(0.18+v*0.3).toFixed(2)+')';else bg='rgba(255,215,0,'+(0.2+(v-0.6)*0.7).toFixed(2)+')';h+=`<div class="heat-cell" style="background:${bg}"></div>`;}
+  el.innerHTML=h;
+}
+
+/* ===================== SEC: CONTROL SWITCHES ===================== */
+const SW={timing:true,cache:true,cluster:true,response:true};const SWW={timing:12,cache:11,cluster:13,response:11};
+function toggleSw(el,key){
+  SW[key]=!SW[key];el.classList.toggle('on',SW[key]);
+  let mia=50;Object.keys(SW).forEach(k=>{if(!SW[k])mia+=SWW[k];});mia=Math.min(mia,97);
+  const d=document.getElementById('swDonut'),v=document.getElementById('swDonutVal'),sub2=document.getElementById('swDonutSub'),warn=document.getElementById('swWarn');
+  const col=mia<=58?'var(--c1)':mia<=75?'var(--c3)':'var(--c4)';
+  d.style.setProperty('--p',mia);d.style.setProperty('--col',col);
+  v.style.color=col;v.innerHTML=mia.toFixed(1)+'<span style="font-size:12px;">%</span>';
+  const off=Object.keys(SW).filter(k=>!SW[k]).length;
+  sub2.textContent=off===0?'全部混淆机制启用 · 攻击者无判别力':`已关闭 ${off} 项混淆 · MIA 准确率回升`;
+  warn.style.display=off?'block':'none';
+  if(off)toast('混淆机制已关闭 · 侧信道隐私风险上升','deny');else toast('混淆机制全部启用 · MIA 回落至 50%','allow');
+}
+
+/* ===================== SEC: PARETO ===================== */
+function drawPareto(){
+  const cv=document.getElementById('paretoCanvas');if(!cv)return;const g=cv.getContext('2d');const W=cv.width,H=cv.height;
+  g.clearRect(0,0,W,H);const m=46,pw=W-m*2,ph=H-m*2;
+  // axes
+  g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1.2;g.beginPath();g.moveTo(m,m);g.lineTo(m,H-m);g.lineTo(W-m,H-m);g.stroke();
+  g.fillStyle='rgba(180,205,220,.7)';g.font='12px "Share Tech Mono"';
+  g.save();g.translate(14,H/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText('隐私强度（MIA→50% 越高越好）',0,0);g.restore();
+  g.textAlign='center';g.fillText('实用性（检索时延越低越右越好）',W/2,H-12);
+  // grid
+  g.strokeStyle='rgba(255,255,255,.05)';for(let i=1;i<5;i++){const y=m+ph/5*i;g.beginPath();g.moveTo(m,y);g.lineTo(W-m,y);g.stroke();const x=m+pw/5*i;g.beginPath();g.moveTo(x,m);g.lineTo(x,H-m);g.stroke();}
+  const L0=Math.log(20),L1=Math.log(3600);
+  function X(lat){return m+(1-(Math.log(lat)-L0)/(L1-L0))*pw;}
+  function Y(mia){const priv=100-(mia-50)*2;return (H-m)-Math.max(0,Math.min(100,priv))/100*ph;}
+  const pts=[
+    {n:'VP-RAG Sentinel',lat:142,mia:50,c:'#00d4aa',big:true},
+    {n:'纯全同态',lat:3400,mia:51,c:'#ffd700'},
+    {n:'纯RBAC网关',lat:38,mia:88,c:'#0088ff'},
+    {n:'BM25基线',lat:25,mia:94,c:'#8b5cf6'},
+    {n:'明文RAG',lat:30,mia:97,c:'#ff4757'}
+  ];
+  // pareto frontier dashed (VP-RAG -> 全同态 upper-left, and VP-RAG -> down-right edge)
+  g.strokeStyle='rgba(0,212,170,.4)';g.setLineDash([6,5]);g.lineWidth=1.5;g.beginPath();
+  g.moveTo(X(3400),Y(51));g.lineTo(X(142),Y(50));g.lineTo(X(38),Y(88));g.lineTo(X(25),Y(94));g.stroke();g.setLineDash([]);
+  g.fillStyle='rgba(0,212,170,.5)';g.font='italic 11px "Share Tech Mono"';g.textAlign='left';g.fillText('帕累托最优前沿',X(142)+12,Y(50)-18);
+  pts.forEach(p=>{const x=X(p.lat),y=Y(p.mia);
+    if(p.big){g.fillStyle='rgba(0,212,170,.18)';g.beginPath();g.arc(x,y,16,0,7);g.fill();}
+    g.fillStyle=p.c;g.strokeStyle=p.big?'#fff':'rgba(255,255,255,.6)';g.lineWidth=p.big?2.5:1.2;g.beginPath();g.arc(x,y,p.big?8:6,0,7);g.fill();g.stroke();
+    g.fillStyle=p.big?'#eafff9':'rgba(200,220,232,.85)';g.font=(p.big?'bold ':'')+'12px "Share Tech Mono"';g.textAlign=x>W-130?'right':'left';
+    g.fillText(p.n,x+(x>W-130?-12:12),y+4);
+  });
+}
+
+/* ===================== CONSOLE: DATA ===================== */
+const AGENTS=[
+  {n:'FinOps',sub:'财务分析体',ic:'💹',dept:'财务',role:'分析体',clr:3,proj:'集团并表',fid:'0x3f4a…b92c'},
+  {n:'PeopleOps',sub:'人力助手体',ic:'👥',dept:'人力',role:'助手体',clr:2,proj:null,fid:'0x7c21…a90f'},
+  {n:'CodePilot',sub:'研发副驾体',ic:'⚙️',dept:'研发',role:'工程体',clr:4,proj:'NextGen',fid:'0xe8b4…1d3c'},
+  {n:'DeskMate',sub:'客服体',ic:'🎧',dept:'客服',role:'支持体',clr:1,proj:null,fid:'0x1d05…c4a2'},
+  {n:'LexGuard',sub:'法务合规体',ic:'⚖️',dept:'法务',role:'合规体',clr:3,proj:null,fid:'0x6a9e…83d4'},
+  {n:'C-Suite',sub:'决策体',ic:'👔',dept:'高管',role:'决策体',clr:5,proj:null,fid:'0x0b3a…55ee'}
+];
+const ASSETS=[
+  {n:'并购尽调与估值模型',ic:'📈',sens:95,q:'标的企业的估值区间与对赌条款是什么？',comb:'AND',
+   ans:'估值区间 32–38 亿元（DCF + 可比公司法加权）；对赌：交割后两年累计净利润 ≥ 6.5 亿元，差额按比例补偿；另有或有诉讼负债约 4,300 万元。',
+   clauses:[{t:"部门 == '财务'",ok:a=>a.dept==='财务',act:a=>'部门 = '+a.dept},{t:"密级 ≥ L4",ok:a=>a.clr>=4,act:a=>'密级 = L'+a.clr}]},
+  {n:'全员薪酬与期权表',ic:'💰',sens:88,q:'公司整体薪酬结构与期权池占比？',comb:'AND',
+   ans:'全员薪酬总包约 4.2 亿/年；期权池占股 12%，分四年归属，管理层占其中 40%。',
+   clauses:[{t:"部门 == '人力'",ok:a=>a.dept==='人力',act:a=>'部门 = '+a.dept},{t:"密级 ≥ L3",ok:a=>a.clr>=3,act:a=>'密级 = L'+a.clr}]},
+  {n:'NextGen 核心源码与专利',ic:'🧬',sens:99,q:'NextGen 核心推理引擎的架构与关键专利？',comb:'AND',
+   ans:'NextGen 推理引擎 v3 架构（端侧蒸馏 + 稀疏专家）；3 项已授权专利；关键算法位于 /core/infer 模块。',
+   clauses:[{t:"部门 == '研发'",ok:a=>a.dept==='研发',act:a=>'部门 = '+a.dept},{t:"密级 ≥ L4",ok:a=>a.clr>=4,act:a=>'密级 = L'+a.clr},{t:"项目 == 'NextGen'",ok:a=>a.proj==='NextGen',act:a=>'项目 = '+(a.proj||'无')}]},
+  {n:'客户合同与商务条款',ic:'📑',sens:62,q:'TOP10 客户的合同金额与核心条款？',comb:'AND',
+   ans:'TOP10 客户合同 ACV 合计 1.8 亿；标准条款含 3 年期 + 自动续约 + 数据驻留承诺。',
+   clauses:[{t:"部门 ∈ {法务, 销售}",ok:a=>['法务','销售'].includes(a.dept),act:a=>'部门 = '+a.dept}]},
+  {n:'三年战略规划',ic:'🗺️',sens:100,q:'公司未来三年的战略方向与并购计划？',comb:'AND',
+   ans:'三年战略：进入东南亚市场，目标营收 CAGR 35%，计划并购 2–3 家垂直标的，研发投入提升至营收 18%。',
+   clauses:[{t:"密级 ≥ L5",ok:a=>a.clr>=5,act:a=>'密级 = L'+a.clr}]},
+  {n:'产品技术文档库',ic:'📘',sens:35,q:'产品 API 与部署文档在哪里？',comb:'AND',
+   ans:'产品技术文档库：API 参考、部署手册、SDK 示例，共 1,240 篇，按模块分类索引。',
+   clauses:[{t:"密级 ≥ L2",ok:a=>a.clr>=2,act:a=>'密级 = L'+a.clr}]}
+];
+let selA=0,selAst=0;
+function selAgent(i,el){selA=i;document.querySelectorAll('#consoleAgents .agent-card').forEach(c=>c.classList.remove('sel'));if(el)el.classList.add('sel');syncChips();
+  document.getElementById('topAgentName').textContent=AGENTS[i].n+' '+AGENTS[i].sub;document.getElementById('topFid').textContent='FID: '+AGENTS[i].fid;}
+function selAsset(i,el){selAst=i;document.querySelectorAll('#consoleAssets .asset-card').forEach(c=>c.classList.remove('sel'));if(el)el.classList.add('sel');document.getElementById('consoleQuery').value=ASSETS[i].q;syncChips();}
+function syncChips(){
+  const a=AGENTS[selA],s=ASSETS[selAst];
+  document.getElementById('selAgentChip').textContent='🤖 '+a.n+' · '+a.dept+'/L'+a.clr+(a.proj?'/'+a.proj:'');
+  document.getElementById('selAssetChip').textContent='🎯 '+s.n+' · '+s.clauses.map(c=>c.t).join(s.comb==='AND'?' ∧ ':' ∨ ');
+}
+function preset(ai,asi){
+  selA=ai;selAst=asi;
+  document.querySelectorAll('#consoleAgents .agent-card').forEach((c,idx)=>c.classList.toggle('sel',idx===ai));
+  document.querySelectorAll('#consoleAssets .asset-card').forEach((c,idx)=>c.classList.toggle('sel',idx===asi));
+  document.getElementById('consoleQuery').value=ASSETS[asi].q;syncChips();
+  runConsole();
+}
+let logged=false;
+function runConsole(){
+  const a=AGENTS[selA],s=ASSETS[selAst];
+  const res=s.clauses.map(c=>({t:c.t,pass:c.ok(a),act:c.act(a)}));
+  const allow=s.comb==='AND'?res.every(r=>r.pass):res.some(r=>r.pass);
+  const fail=res.find(r=>!r.pass);
+  const reasonMap={'部门':'跨部门越权','密级':'密级跃升越权','项目':'项目范围越权'};
+  let reason='越权访问';if(fail){for(const k in reasonMap){if(fail.t.includes(k)){reason=reasonMap[k];break;}}}
+  const tx='0x'+rnd(4)+'…'+rnd(2);
+  const steps=allow
+    ?[['1','陷门生成','TKattr / TKcluster',1],['2','查询上链','Ty 广播',1],['3','合约求值','P′ ⊕ P',1],['4','密态粗筛','Top-K 召回',1],['5','完整性','ψ=e(σ,g)',1],['6','端侧解密','SK → 明文',1],['7','受控答案','RAG + 溯源',1]]
+    :[['1','陷门生成','TKattr / TKcluster',1],['2','查询上链','Ty 广播',1],['3','合约求值','P′ ⊕ P',0],['×','越权拦截',reason,-1],['⛓','越权存证','事件上链',-1]];
+  const stepHtml=steps.map(s2=>`<div class="cstep ${s2[3]===-1?'cs-deny':s2[3]===0?'cs-fail':'cs-ok'}"><div class="cstep-c">${s2[0]}</div><div class="cstep-t">${s2[1]}</div><div class="cstep-s">${s2[2]}</div></div>`).join('<div class="cstep-arr">→</div>');
+  const clauseHtml=res.map((r,i)=>`<div class="clause-row ${r.pass?'pass':'fail'}" data-d="${i}"><span class="clause-mark">${r.pass?'✓':'✗'}</span><span class="clause-expr">${r.t}</span><span class="clause-actual">实际：${r.act} · ${r.pass?'满足':'不满足'}</span></div>`).join('');
+  let detail;
+  if(allow){
+    detail=`<div class="rs" style="border-color:rgba(255,71,87,.2)"><div class="cipher" style="border:none;background:none;padding:2px 0">解密前：a3 f9 7c 2e b1 d4 … (AES-GCM 密文)</div></div><div class="tc-ctr tm" style="font-size:16px">↓ 属性满足策略 · 端侧 SK 解密</div><div class="ac"><div class="fbb mb8"><span class="ct" style="margin:0">RAG 受控答案</span><span class="tag ts">${a.n} · 已授权</span></div><div class="at">${s.ans}</div><div class="pv"><span>🔒 查询已加密</span><span>·</span><span>⛓ 链上已存证</span><span>·</span><span>📤 明文无外传</span><span>·</span><span>👤 端侧解密</span></div></div>`;
+  }else{
+    detail=`<div class="cipher">a3 f9 7c 2e b1 d4 88 0f 6a c9 5e … 【AES-GCM 密文 · 属性不满足策略 · 端侧无有效 SK · 无法解密】</div><div class="card dng mt8" style="padding:14px 16px"><div class="fbb"><span class="ct dng" style="margin:0">⛔ 越权访问已拦截 · ${reason}</span><span class="tag te">ACCESS DENIED</span></div><div class="tsm tm" style="margin-top:8px">合约判定 Agent 属性不满足资产访问策略，密码学层面无法生成解密密钥 —— 越权请求"算不出明文"。事件已上链存证：</div><div class="te tag mt8" style="padding:7px 13px">越权事件 ${tx} 已写入区块链 · 发起方 ${a.fid} · 不可抵赖</div></div>`;
+  }
+  const out=document.getElementById('consoleResult');
+  out.innerHTML=`<div class="card"><div class="fbb fw g12 mb12"><div class="ct" style="margin:0">裁决流程 · ${a.ic} ${a.n} → ${s.ic} ${s.n}</div><span class="verdict ${allow?'allow':'deny'}">${allow?'✓ ACCESS GRANTED':'⛔ ACCESS DENIED'}</span></div>
+    <div class="csteps">${stepHtml}</div>
+    <div class="div"></div>
+    <div class="slbl mb8">智能合约策略求值（comb = ${s.comb}）</div>
+    <div class="clauses">${clauseHtml}</div>
+    <div style="margin-top:14px">${detail}</div>
+  </div>`;
+  // staggered reveal
+  const rows=out.querySelectorAll('.clause-row');rows.forEach((r,i)=>setTimeout(()=>r.classList.add('shown'),180+i*260));
+  // session log
+  const tb=document.getElementById('sessionLog');if(!logged){tb.innerHTML='';logged=true;}
+  const now=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  const row=document.createElement('tr');
+  row.innerHTML=`<td class="tsm tm">${now}</td><td><b class="tch">${a.ic} ${a.n}</b> <span class="fid">${a.fid}</span></td><td class="tsm">${s.ic} ${s.n}</td><td><span class="verdict ${allow?'allow':'deny'}" style="font-size:11px;padding:3px 9px">${allow?'ALLOW':'DENY · '+reason}</span></td><td class="tch">${tx}</td>`;
+  tb.insertBefore(row,tb.firstChild);
+  toast(allow?'裁决：放行 · 属性满足策略':'裁决：拦截 · '+reason, allow?'allow':'deny');
+}
+
+/* ===================== INIT ===================== */
+window.addEventListener('DOMContentLoaded',()=>{
+  updateTS();setInterval(updateTS,1000);
+  buildTicker();buildFlow();animateFlow();buildBcTable('all');buildHistograms();buildHeat();
+  syncChips();
+  // ensure first bc filter button active
+  const f=document.querySelector('#bcFilter .btn');if(f){f.classList.remove('bo');f.classList.add('bp');}
+});
+</script>
+</body>
+</html>

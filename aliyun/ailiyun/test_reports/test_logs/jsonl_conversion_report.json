@@ -1,0 +1,8 @@
+{
+  "source": "/root/aliyun/ailiyun/datasets/nq/corpus.jsonl",
+  "output_fixed": "/root/aliyun/ailiyun/datasets/nq/corpus_fixed.json",
+  "bad_fragments_file": "/root/aliyun/ailiyun/test_reports/test_logs/jsonl_bad_fragments.txt",
+  "total_fragments_found": 9052,
+  "parsed_objects": 9053,
+  "failed_fragments": 0
+}

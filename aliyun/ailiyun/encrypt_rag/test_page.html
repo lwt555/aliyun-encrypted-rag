@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VP-RAG Sentinel - 测试页面</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: Arial, sans-serif; 
+  background: linear-gradient(135deg, #030d1a 0%, #0a1e30 100%);
+  color: #e8f4f8; 
+  min-height: 100vh; 
+  padding: 40px; 
+}
+.container { max-width: 1200px; margin: 0 auto; }
+.header { 
+  text-align: center; 
+  margin-bottom: 40px; 
+  padding: 30px;
+  background: rgba(0, 212, 170, 0.1);
+  border: 2px solid #00d4aa;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0, 212, 170, 0.3);
+}
+h1 { 
+  font-size: 48px; 
+  color: #00d4aa; 
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+}
+.subtitle { 
+  font-size: 18px; 
+  color: #7aa3b8; 
+}
+.card {
+  background: #0a1e30;
+  border: 1px solid #1a4060;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+h2 { 
+  color: #00d4aa; 
+  margin-bottom: 20px; 
+  font-size: 24px;
+}
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 16px; 
+  margin-bottom: 20px;
+}
+.agent, .asset {
+  padding: 20px;
+  background: #061424;
+  border: 2px solid #1a4060;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.agent:hover, .asset:hover {
+  border-color: #00d4aa;
+  transform: translateY(-3px);
+}
+.agent.selected {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+}
+.asset.selected {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+}
+.icon { font-size: 32px; margin-bottom: 10px; }
+.name { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(0, 136, 255, 0.15);
+  color: #60b4ff;
+  border: 1px solid rgba(0, 136, 255, 0.3);
+}
+.tag.success { background: rgba(0, 212, 170, 0.15); color: #00d4aa; border-color: rgba(0, 212, 170, 0.3); }
+.tag.warn { background: rgba(255, 149, 0, 0.15); color: #ff9500; border-color: rgba(255, 149, 0, 0.3); }
+.btn {
+  width: 100%;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #00d4aa, #0088ff);
+  color: #021018;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 170, 0.5);
+}
+.result {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+.allow {
+  background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 136, 255, 0.1));
+  border: 2px solid #00d4aa;
+  color: #00d4aa;
+}
+.deny {
+  background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(26, 12, 18, 0.4));
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+.steps {
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.step {
+  padding: 10px 16px;
+  background: #061424;
+  border: 1px solid #1a4060;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.step.ok { border-color: #00d4aa; background: rgba(0, 212, 170, 0.1); }
+.step.fail { border-color: #ff4757; background: rgba(255, 71, 87, 0.1); }
+.info { margin-top: 16px; padding: 16px; background: #061424; border-radius: 8px; font-size: 14px; line-height: 1.8; }
+.fid { font-family: monospace; color: #ffd700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🛡️ VP-RAG Sentinel</h1>
+    <p class="subtitle">企业级 AI Agent 零信任检索与越权访问防护平台</p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 越权拦截控制台</h2>
+    
+    <h3 style="color: #7aa3b8; margin-bottom: 15px;">选择 Agent</h3>
+    <div class="grid" id="agents"></div>
+    
+    <h3 style="color: #7aa3b8; margin: 20px 0 15px;">选择目标资产</h3>
+    <div class="grid" id="assets"></div>
+    
+    <button class="btn" onclick="execute()">▶ 执行访问裁决</button>
+    
+    <div id="result"></div>
+  </div>
+</div>
+
+<script>
+// Agent数据
+const AGENTS = [
+  { id: 0, name: 'FinOps', sub: '财务分析体', dept: '财务', clr: 3, proj: '集团并表', fid: '0x3f4a...b92c', icon: '💹' },
+  { id: 1, name: 'PeopleOps', sub: '人力助手体', dept: '人力', clr: 2, proj: null, fid: '0x7c21...a90f', icon: '👥' },
+  { id: 2, name: 'CodePilot', sub: '研发副驾体', dept: '研发', clr: 4, proj: 'NextGen', fid: '0xe8b4...1d3c', icon: '⚙️' },
+  { id: 3, name: 'DeskMate', sub: '客服体', dept: '客服', clr: 1, proj: null, fid: '0x1d05...c4a2', icon: '🎧' },
+  { id: 4, name: 'LexGuard', sub: '法务合规体', dept: '法务', clr: 3, proj: null, fid: '0x6a9e...83d4', icon: '⚖️' },
+  { id: 5, name: 'C-Suite', sub: '决策体', dept: '高管', clr: 5, proj: null, fid: '0x0b3a...55ee', icon: '👔' }
+];
+
+// 资产数据
+const ASSETS = [
+  { id: 0, name: '并购尽调与估值模型', icon: '📈', clauses: [
+    { t: "部门 == '财务'", ok: a => a.dept === '财务', act: a => '部门=' + a.dept },
+    { t: "密级 ≥ L4", ok: a => a.clr >= 4, act: a => '密级=L' + a.clr }
+  ]},
+  { id: 1, name: '全员薪酬与期权表', icon: '💰', clauses: [
+    { t: "部门 == '人力'", ok: a => a.dept === '人力', act: a => '部门=' + a.dept },
+    { t: "密级 ≥ L3", ok: a => a.clr >= 3, act: a => '密级=L' + a.clr }
+  ]},
+  { id: 2, name: 'NextGen 核心源码', icon: '🧬', clauses: [
+    { t: "部门 == '研发'", ok: a => a.dept === '研发', act: a => '部门=' + a.dept },
+    { t: "密级 ≥ L4", ok: a => a.clr >= 4, act: a => '密级=L' + a.clr },
+    { t: "项目 == 'NextGen'", ok: a => a.proj === 'NextGen', act: a => '项目=' + (a.proj || '无') }
+  ]},
+  { id: 3, name: '客户合同与商务条款', icon: '📑', clauses: [
+    { t: "部门 ∈ {法务, 销售}", ok: a => ['法务','销售'].includes(a.dept), act: a => '部门=' + a.dept }
+  ]},
+  { id: 4, name: '三年战略规划', icon: '🗺️', clauses: [
+    { t: "密级 ≥ L5", ok: a => a.clr >= 5, act: a => '密级=L' + a.clr }
+  ]},
+  { id: 5, name: '产品技术文档库', icon: '📘', clauses: [
+    { t: "密级 ≥ L2", ok: a => a.clr >= 2, act: a => '密级=L' + a.clr }
+  ]}
+];
+
+const ANSWERS = [
+  '估值区间 32–38 亿元（DCF + 可比公司法加权）；对赌条款：交割后两年累计净利润 ≥ 6.5 亿元。',
+  '全员薪酬总包约 4.2 亿/年；期权池占股 12%，分四年归属，管理层占其中 40%。',
+  'NextGen 推理引擎 v3 架构（端侧蒸馏 + 稀疏专家）；3 项已授权专利。',
+  'TOP10 客户合同 ACV 合计 1.8 亿；标准条款含 3 年期 + 自动续约。',
+  '三年战略：进入东南亚市场，目标营收 CAGR 35%，计划并购 2–3 家垂直标的。',
+  '产品技术文档库：API 参考、部署手册、SDK 示例，共 1,240 篇。'
+];
+
+let selAgent = 0;
+let selAsset = 0;
+
+// 初始化
+function init() {
+  const agentsEl = document.getElementById('agents');
+  AGENTS.forEach(a => {
+    agentsEl.innerHTML += `
+      <div class="agent ${a.id===0?'selected':''}" onclick="selectAgent(${a.id}, this)">
+        <div class="icon">${a.icon}</div>
+        <div class="name">${a.name}</div>
+        <div style="font-size: 12px; color: #7aa3b8;">${a.sub}</div>
+        <div class="tags">
+          <span class="tag">${a.dept}</span>
+          <span class="tag warn">L${a.clr}</span>
+          ${a.proj ? '<span class="tag success">'+a.proj+'</span>' : ''}
+        </div>
+      </div>`;
+  });
+
+  const assetsEl = document.getElementById('assets');
+  ASSETS.forEach(a => {
+    assetsEl.innerHTML += `
+      <div class="asset" onclick="selectAsset(${a.id}, this)">
+        <div class="icon">${a.icon}</div>
+        <div class="name">${a.name}</div>
+        <div class="tags">
+          <span class="tag">${a.clauses.length} 项策略</span>
+        </div>
+      </div>`;
+  });
+}
+
+function selectAgent(id, el) {
+  selAgent = id;
+  document.querySelectorAll('.agent').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectAsset(id, el) {
+  selAsset = id;
+  document.querySelectorAll('.asset').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function execute() {
+  const a = AGENTS[selAgent];
+  const s = ASSETS[selAsset];
+  
+  // 评估策略
+  const results = s.clauses.map(c => ({
+    t: c.t,
+    pass: c.ok(a),
+    act: c.act(a)
+  }));
+  
+  const allow = results.every(r => r.pass);
+  const fail = results.find(r => !r.pass);
+  
+  let reason = '越权访问';
+  if (fail) {
+    if (fail.t.includes('部门')) reason = '跨部门越权';
+    else if (fail.t.includes('密级')) reason = '密级跃升越权';
+    else if (fail.t.includes('项目')) reason = '项目范围越权';
+  }
+
+  // 生成步骤
+  const steps = allow
+    ? ['陷门生成', '查询上链', '合约求值', '密态粗筛', '端侧解密', '受控答案']
+    : ['陷门生成', '查询上链', '合约求值', '越权拦截', '越权存证'];
+
+  let html = `<div class="result ${allow ? 'allow' : 'deny'}">
+    ${allow ? '✅ ACCESS GRANTED' : '❌ ACCESS DENIED'}
+  </div>
+
+  <div class="steps">
+    ${steps.map((s, i) => `<div class="step ${allow ? 'ok' : 'fail'}">${i+1}. ${s}</div>`).join('')}
+  </div>
+
+  <div class="info">
+    <h3 style="color: #7aa3b8; margin-bottom: 15px;">策略评估</h3>
+    ${results.map(r => `<div style="padding: 10px; margin-bottom: 8px; background: rgba(6, 20, 36, 0.8); border-radius: 6px; border-left: 3px solid ${r.pass ? '#00d4aa' : '#ff4757'};">
+      <span style="margin-right: 10px; font-weight: bold;">${r.pass ? '✅' : '❌'}</span>
+      ${r.t}
+      <br><span style="font-size: 12px; color: #7aa3b8;">实际：${r.act}</span>
+    </div>`).join('')}
+  </div>`;
+
+  if (allow) {
+    html += `<div class="info" style="border-color: #00d4aa; margin-top: 16px;">
+      <h3 style="color: #00d4aa;">📄 RAG 受控答案</h3>
+      <p>${ANSWERS[selAsset]}</p>
+      <p style="margin-top: 12px; font-size: 12px; color: #7aa3b8;">
+        🔒 查询已加密 | ⛓ 链上已存证 | 👤 端侧解密 | 📤 明文无外传
+      </p>
+    </div>`;
+  } else {
+    html += `<div class="info" style="border-color: #ff4757; margin-top: 16px; color: #ff8fa0;">
+      <h3 style="color: #ff4757;">⛔ 越权访问已拦截</h3>
+      <p><strong>原因：</strong>${reason}</p>
+      <p style="margin-top: 12px;">⚠️ 属性不满足策略 | 端侧无有效 SK | 无法解密</p>
+      <p style="font-size: 12px; color: #7aa3b8; margin-top: 12px;">
+        越权事件已写入区块链 · 发起方 <span class="fid">${a.fid}</span>
+      </p>
+    </div>`;
+  }
+
+  document.getElementById('result').innerHTML = html;
+}
+
+// 页面加载时初始化
+init();
+</script>
+</body>
+</html>

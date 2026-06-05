@@ -1,0 +1,368 @@
+2026-01-04 08:44:09,982 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 20.99 GiB (GPU 0; 47.38 GiB total capacity; 25.71 GiB already allocated; 17.39 GiB free; 29.53 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:44:17,748 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 22.35 GiB (GPU 0; 47.38 GiB total capacity; 27.29 GiB already allocated; 17.01 GiB free; 29.91 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:44:25,064 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 19.80 GiB (GPU 0; 47.38 GiB total capacity; 14.44 GiB already allocated; 17.01 GiB free; 29.91 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:44:32,611 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 7.53 GiB (GPU 0; 47.38 GiB total capacity; 33.91 GiB already allocated; 1.95 GiB free; 44.97 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:44:37,473 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 17.23 GiB (GPU 0; 47.38 GiB total capacity; 12.75 GiB already allocated; 17.01 GiB free; 29.91 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:44:49,830 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 19.10 GiB (GPU 0; 47.38 GiB total capacity; 13.98 GiB already allocated; 17.33 GiB free; 29.59 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:45:04,877 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 13.65 GiB (GPU 0; 47.38 GiB total capacity; 18.08 GiB already allocated; 3.68 GiB free; 43.25 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:45:12,151 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 14.50 GiB (GPU 0; 47.38 GiB total capacity; 19.12 GiB already allocated; 2.83 GiB free; 44.09 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:45:17,221 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 8.47 GiB (GPU 0; 47.38 GiB total capacity; 37.95 GiB already allocated; 406.69 MiB free; 46.53 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:45:55,856 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 8.54 GiB (GPU 0; 47.38 GiB total capacity; 38.26 GiB already allocated; 262.69 MiB free; 46.67 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:46:03,897 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 7.70 GiB (GPU 0; 47.38 GiB total capacity; 34.64 GiB already allocated; 262.69 MiB free; 46.67 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:46:21,214 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 8.04 GiB (GPU 0; 47.38 GiB total capacity; 36.13 GiB already allocated; 262.69 MiB free; 46.67 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 08:46:33,570 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: OutOfMemoryError: CUDA out of memory. Tried to allocate 8.55 GiB (GPU 0; 47.38 GiB total capacity; 38.33 GiB already allocated; 226.69 MiB free; 46.70 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+2026-01-04 09:06:18,735 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: iteration over a 0-d array
+2026-01-04 21:33:49,095 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,097 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,165 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,167 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,234 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,235 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,302 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,303 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,370 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,370 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,437 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,438 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,505 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,506 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,573 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,573 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,640 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,641 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,708 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,709 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,775 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,776 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,843 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,844 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,911 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,912 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:49,979 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:49,980 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,046 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,047 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,116 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,117 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,184 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,185 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,252 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,253 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,320 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,321 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,388 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,545 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,614 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,615 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,683 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,685 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,752 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,753 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,820 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,821 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,889 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,890 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:50,957 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:50,958 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,025 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,026 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,101 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,102 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,170 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,171 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,238 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,239 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,306 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,307 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,374 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,375 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,442 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,443 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,510 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,511 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,578 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,579 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,645 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,646 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,715 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,715 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,783 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,784 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,851 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,852 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,919 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,920 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:51,987 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:51,988 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,055 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,055 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,122 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,123 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,191 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,192 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,259 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,259 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,326 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,327 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:33:52,395 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:33:52,396 - client_reranker - ERROR - ❌ qwen3-rerank 重排失败: AttributeError: 'dict' object has no attribute 'lower'
+2026-01-04 21:35:21,954 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,046 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,135 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,225 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,314 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,403 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,492 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,580 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,668 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,756 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,844 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:22,931 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,020 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,109 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,196 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,284 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,353 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,419 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,486 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,552 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,619 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,686 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,752 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,818 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:23,885 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,095 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,162 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,229 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,296 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,362 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,429 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,494 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,560 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,629 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,695 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,761 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,828 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,894 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:24,960 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,025 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,091 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,160 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,226 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,293 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,359 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,425 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:35:25,491 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:57,953 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,046 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,140 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,234 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,328 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,419 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,510 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,601 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,694 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,786 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,876 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:58,968 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,060 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,145 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,214 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,282 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,500 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,572 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,642 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,711 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,785 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,855 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,924 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:53:59,995 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,065 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,135 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,205 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,274 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,344 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,420 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,489 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,556 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,623 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,690 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,762 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,830 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,899 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:00,967 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,034 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,105 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,172 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,239 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,308 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,382 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,450 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,518 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-04 21:54:01,586 - client_reranker - ERROR - ❌ qwen3-rerank 调用失败或抛出异常: TypeError: TextInputSequence must be str
+2026-01-05 17:44:08,412 - run_qrels_included - ERROR - 错误：无法导入 sentence_transformers_embedding: cannot import name 'BATCH_SIZE_GPU' from 'config' (d:\f_RAG\ailiyun\encrypt_rag\config.py)
+2026-01-05 17:45:21,817 - run_qrels_included - ERROR - 错误：无法导入 sentence_transformers_embedding: cannot import name 'BATCH_SIZE_GPU' from 'config' (d:\f_RAG\ailiyun\encrypt_rag\config.py)
+2026-01-05 17:46:04,443 - run_qrels_included - ERROR - 错误：无法导入 sentence_transformers_embedding: cannot import name 'BATCH_SIZE_GPU' from 'config' (d:\f_RAG\ailiyun\encrypt_rag\config.py)
+2026-01-05 18:35:53,076 - run_qrels_included - ERROR - 错误：无法导入 sentence_transformers_embedding: cannot import name 'BATCH_SIZE_GPU' from 'config' (d:\f_RAG\ailiyun\encrypt_rag\config.py)
+2026-03-30 10:39:21,922 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:22,480 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:22,481 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:23,137 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:23,619 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:23,621 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:24,127 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:24,650 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:24,651 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:25,303 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:25,650 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:25,651 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:26,033 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:26,545 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:26,546 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:27,011 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:27,400 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:27,401 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:27,618 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:27,961 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:27,962 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:28,218 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:28,814 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:28,815 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:29,376 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:29,976 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:29,978 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-30 10:39:30,438 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:30,898 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-30 10:39:30,900 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:03:53,926 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:53,927 - ai_evaluation - ERROR - 响应内容: {"request_id":"5355ced7-0329-9ddd-92b6-5c9034b36ad7","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:54,472 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:54,473 - ai_evaluation - ERROR - 响应内容: {"request_id":"d42d489a-83a9-9b20-8ded-a0a3c63583ce","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:54,473 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:03:54,934 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:54,935 - ai_evaluation - ERROR - 响应内容: {"request_id":"c77d30a1-0c7f-9fed-895e-0f1e64c4f314","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:55,547 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:55,548 - ai_evaluation - ERROR - 响应内容: {"request_id":"f9cdf8cd-70e7-9c9f-a739-282acbd6e707","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:55,548 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:03:56,135 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:56,136 - ai_evaluation - ERROR - 响应内容: {"request_id":"999beb4e-e627-90e0-8bc8-9f6646999f33","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:56,810 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:56,811 - ai_evaluation - ERROR - 响应内容: {"request_id":"14907130-cd35-955b-8d98-eede04aed8e9","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:56,811 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:03:57,419 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:57,421 - ai_evaluation - ERROR - 响应内容: {"request_id":"34d96dfe-2404-9298-8352-9be75cdb8752","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:58,546 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:58,547 - ai_evaluation - ERROR - 响应内容: {"request_id":"5ee69ab5-64a2-90d5-904e-585f95d65ad4","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:58,547 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:03:59,020 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:59,021 - ai_evaluation - ERROR - 响应内容: {"request_id":"32e10699-98b6-9ab4-831f-469f698c77b9","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:59,893 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:03:59,894 - ai_evaluation - ERROR - 响应内容: {"request_id":"d05d0937-4d8a-9c5d-b3e0-567bb1bc7c97","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:03:59,894 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:04:00,503 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:00,504 - ai_evaluation - ERROR - 响应内容: {"request_id":"1b557c31-bad7-9bcb-be81-bccb560ac25c","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:00,926 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:00,927 - ai_evaluation - ERROR - 响应内容: {"request_id":"7d25bd57-4f60-9b9d-aa38-be213e8dc12d","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:00,927 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:04:01,701 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:01,703 - ai_evaluation - ERROR - 响应内容: {"request_id":"139cb272-30d1-98a1-9fad-be9ec3d544ce","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:02,143 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:02,144 - ai_evaluation - ERROR - 响应内容: {"request_id":"5ea84126-2f27-97b2-8375-ec6a6dce7162","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:02,145 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:04:02,563 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:02,564 - ai_evaluation - ERROR - 响应内容: {"request_id":"0f81017c-17b3-9b85-9825-8ddd2cb50220","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:02,997 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:02,998 - ai_evaluation - ERROR - 响应内容: {"request_id":"44eba00b-f3fd-9da4-bce6-d04204aa693d","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:02,999 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:04:03,658 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:03,659 - ai_evaluation - ERROR - 响应内容: {"request_id":"8bc4dcec-1d50-9b1c-bdbf-a05b6eecb7c1","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:04,181 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:04,182 - ai_evaluation - ERROR - 响应内容: {"request_id":"d70ef34a-c7df-9f1b-b2d4-1674dda28119","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:04,182 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:04:04,709 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:04,710 - ai_evaluation - ERROR - 响应内容: {"request_id":"457d8c79-93e9-959e-82ec-8e770cde5ec7","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:05,204 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:04:05,205 - ai_evaluation - ERROR - 响应内容: {"request_id":"3193dfbc-2262-9cfa-ab4c-41b8e9237bb8","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:04:05,205 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:41,622 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:41,624 - ai_evaluation - ERROR - 响应内容: {"request_id":"bb304a2c-f2bf-9ada-ad37-63fde1dc1b0a","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:42,216 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:42,217 - ai_evaluation - ERROR - 响应内容: {"request_id":"909f328c-66d7-9388-88e1-71b14d47f685","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:42,218 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:42,908 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:42,909 - ai_evaluation - ERROR - 响应内容: {"request_id":"59d0fdad-0860-92a0-8caf-73b35f2c19b1","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:43,604 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:43,605 - ai_evaluation - ERROR - 响应内容: {"request_id":"e3c736c2-5823-9baa-a05c-22aa681a946c","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:43,605 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:44,137 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:44,139 - ai_evaluation - ERROR - 响应内容: {"request_id":"a74eed62-2d19-9bd6-ba65-ea489f18d620","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:44,750 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:44,751 - ai_evaluation - ERROR - 响应内容: {"request_id":"692f9786-fad2-910e-b086-a868188b8e91","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:44,752 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:45,240 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:45,242 - ai_evaluation - ERROR - 响应内容: {"request_id":"a0dc1ef9-f4f2-984f-a330-0bf6fff48c7d","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:45,990 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:45,991 - ai_evaluation - ERROR - 响应内容: {"request_id":"16fdebe9-9c53-9cf6-88f4-6cc4194707a6","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:45,992 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:46,453 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:46,455 - ai_evaluation - ERROR - 响应内容: {"request_id":"e0efb75e-2bb9-975c-9c62-121fedbcc717","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:47,298 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:47,299 - ai_evaluation - ERROR - 响应内容: {"request_id":"c2ec8c29-3241-95de-b601-14597ffe2af0","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:47,300 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:47,668 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:47,669 - ai_evaluation - ERROR - 响应内容: {"request_id":"23dc88f0-ee5a-9b6d-878b-bbf85a6c15b0","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:48,191 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:48,192 - ai_evaluation - ERROR - 响应内容: {"request_id":"7789b7f4-9248-9153-b452-011e985ded3c","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:48,192 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:48,882 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:48,883 - ai_evaluation - ERROR - 响应内容: {"request_id":"cd55a3c0-fe20-9e29-9f33-681dca3940b1","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:49,470 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:49,471 - ai_evaluation - ERROR - 响应内容: {"request_id":"85bbbfbd-92d4-95b3-b1cc-b139c6bac91b","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:49,471 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:50,289 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:50,290 - ai_evaluation - ERROR - 响应内容: {"request_id":"a3e4831e-2832-9b19-98dc-c4a58461874f","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:51,020 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:51,021 - ai_evaluation - ERROR - 响应内容: {"request_id":"e2c419cc-b095-9732-a685-10ad432c708b","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:51,021 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:51,384 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:51,385 - ai_evaluation - ERROR - 响应内容: {"request_id":"a240f006-6d15-97cb-89ca-9130a3eba8a7","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:52,087 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:52,088 - ai_evaluation - ERROR - 响应内容: {"request_id":"4ac2e4a0-0697-9e49-a3f9-32551435f708","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:52,089 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-03-31 23:38:52,696 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:52,698 - ai_evaluation - ERROR - 响应内容: {"request_id":"578ff36f-bdb8-9079-a722-a4d5755900ea","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:53,312 - ai_evaluation - ERROR - 通义千问 API 调用失败: 400 Client Error: Bad Request for url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+2026-03-31 23:38:53,313 - ai_evaluation - ERROR - 响应内容: {"request_id":"d8d03e13-e5e1-9308-ba32-b39a1efd60ca","code":"InvalidParameter","message":"url error, please check url！ For details, see: https://help.aliyun.com/zh/model-studio/error-code#error-url"}
+2026-03-31 23:38:53,313 - ai_evaluation - ERROR - 评估失败: Expecting value: line 1 column 1 (char 0)
+2026-05-08 21:04:32,862 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/modules.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f26b1c648b0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 21ae3d55-d786-4952-b150-42f18fb61fd7)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/modules.json
+2026-05-08 21:04:32,862 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-05-08 21:04:43,926 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/modules.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f26b1c64c70>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 3101b8d7-cb9f-4ce3-a523-dabd41b0647d)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/modules.json
+2026-05-08 21:04:43,927 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-05-08 21:04:56,000 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/modules.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f26b1c64fa0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 23055c1a-fc09-496f-94fd-46a9c66f576f)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/modules.json
+2026-05-08 21:04:56,000 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-05-08 21:05:10,071 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/modules.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f26b1c07310>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 34d8dfc5-5a64-482c-88b0-fe9b2c503f92)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/modules.json
+2026-05-08 21:05:10,071 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-05-08 21:05:28,152 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/modules.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f26b1c07640>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 2fd29479-e48d-43e7-b0cc-0c0e1e324b05)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/modules.json
+2026-05-08 21:05:28,152 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2026-05-08 21:06:58,942 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c3bfa0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 760e818c-c625-46e7-9824-007a97d12c07)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:06:58,943 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-05-08 21:07:10,022 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c61340>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 1a33b657-8071-4177-8354-65e9ec5498b7)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:07:10,022 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-05-08 21:07:22,059 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c61670>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: fb7a98e8-67a5-4801-8af9-e64230e2dd99)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:07:22,059 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-05-08 21:07:36,126 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c619a0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: f7080d0e-fe14-4e79-9492-1c71864579ef)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:07:36,126 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-05-08 21:07:54,201 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c61cd0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 58b92a66-f29d-47ee-be67-afbfbb86353b)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:07:54,201 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2026-05-08 21:08:12,296 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f9849c61fd0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 8b0cf85f-4d85-4a9c-8229-5de027b337f8)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:10:05,369 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630df20070>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 078e35cb-93df-4ae6-8e1c-259773526e9e)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:10:05,369 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-05-08 21:10:16,400 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630df203d0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 773f6aae-8950-49df-885f-db247b501eea)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:10:16,400 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-05-08 21:10:28,437 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630df20700>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 375e4d6d-a50c-4906-abb7-faa8afb02ced)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:10:28,437 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-05-08 21:10:42,475 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630df20a30>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 2196014e-9417-4ad9-891b-cb9310e55447)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:10:42,475 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-05-08 21:11:00,549 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630df20d60>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 588a58ee-3405-4fbc-8597-76d89ab460db)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json
+2026-05-08 21:11:00,550 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2026-05-08 21:11:18,591 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-m3/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f630deb20a0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 970039a1-07e5-4c84-9c87-b3b22f15857f)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-m3/resolve/main/config.json

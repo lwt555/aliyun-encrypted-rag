@@ -1,0 +1,237 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - text: VP-RAG
+      - generic [ref=e5]: SENTINEL
+    - generic [ref=e6]:
+      - button "🛡 Agent 接入" [ref=e7] [cursor=pointer]
+      - button "📊 治理总览" [ref=e8] [cursor=pointer]
+      - button "🗄 资产治理" [ref=e9] [cursor=pointer]
+      - button "🎯 越权拦截台" [ref=e10] [cursor=pointer]
+      - button "🔑 策略授权" [ref=e11] [cursor=pointer]
+      - button "⛓ 链上审计" [ref=e12] [cursor=pointer]
+      - button "🔬 越权防护评估" [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - generic "实时治理中" [ref=e15]
+      - generic [ref=e16]: 🤖 接入主体 · AI Agent
+      - generic [ref=e17]: PeopleOps 人力助手体
+      - generic [ref=e18]: "FID: 0x7c21...a90f"
+      - button "注销" [ref=e19] [cursor=pointer]
+  - generic [ref=e20]:
+    - generic [ref=e21]: Agent 接入
+    - generic [ref=e22] [cursor=pointer]: Agent 属性凭证
+    - generic [ref=e24] [cursor=pointer]: FID 匿名指纹
+    - generic [ref=e26]: 治理总览
+    - generic [ref=e27] [cursor=pointer]: 零信任态势
+    - generic [ref=e29] [cursor=pointer]: 四象限防护架构
+    - generic [ref=e31] [cursor=pointer]: 系统数据流图
+    - generic [ref=e33] [cursor=pointer]: 运行性能监控
+    - generic [ref=e35] [cursor=pointer]: 14步访问全流程
+    - generic [ref=e37]: 资产治理 · DO
+    - generic [ref=e38] [cursor=pointer]: 敏感资产入库分块
+    - generic [ref=e40] [cursor=pointer]: 密态向量聚类
+    - generic [ref=e42] [cursor=pointer]: 三层加密封装
+    - generic [ref=e44] [cursor=pointer]: 区块链存证锚定
+    - generic [ref=e46] [cursor=pointer]: 双层索引动态更新
+    - generic [ref=e48] [cursor=pointer]: 访问策略编排
+    - generic [ref=e50]: 越权拦截台 · Agent
+    - generic [ref=e51] [cursor=pointer]:
+      - text: 越权拦截控制台
+      - generic [ref=e53]: HOT
+    - generic [ref=e54] [cursor=pointer]: 查询陷门生成
+    - generic [ref=e56] [cursor=pointer]: 合约策略求值
+    - generic [ref=e58] [cursor=pointer]: 密态粗筛与端侧精排
+    - generic [ref=e60] [cursor=pointer]: RAG 受控答案
+    - generic [ref=e62]: 策略授权 · AA
+    - generic [ref=e63] [cursor=pointer]: 系统公共参数
+    - generic [ref=e65] [cursor=pointer]: Agent 注册审批
+    - generic [ref=e67] [cursor=pointer]: 属性密钥分发
+    - generic [ref=e69] [cursor=pointer]: 属性体系管理
+    - generic [ref=e71]: 链上审计
+    - generic [ref=e72] [cursor=pointer]: 交易浏览器
+    - generic [ref=e74] [cursor=pointer]: Merkle 树验证
+    - generic [ref=e76] [cursor=pointer]: 合约事件日志
+    - generic [ref=e78]: 越权防护评估
+    - generic [ref=e79] [cursor=pointer]: 越权拦截看板
+    - generic [ref=e81] [cursor=pointer]: MIA 四维防御
+    - generic [ref=e83] [cursor=pointer]: 侧信道分布
+    - generic [ref=e85] [cursor=pointer]: 帕累托权衡
+    - generic [ref=e87] [cursor=pointer]: 混淆机制控制
+  - generic [ref=e89]:
+    - text: ✓ 已选
+    - generic [ref=e90]:
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]: 治理总览 / ZERO-TRUST OPS
+          - generic [ref=e95]: 企业 AI Agent 访问态势 · 越权拦截实时监测 · VP-RAG Sentinel 运行状态
+        - generic [ref=e96]:
+          - button "🔄 实时刷新" [ref=e97] [cursor=pointer]
+          - button "📊 导出周报" [ref=e98] [cursor=pointer]
+      - generic [ref=e99]:
+        - generic [ref=e100]: LIVE 访问流
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - generic [ref=e105]: ALLOW
+            - text: CodePilot · L4 · 访问 NextGen 源码 · 策略满足
+          - generic [ref=e106]:
+            - generic [ref=e107]: DENY
+            - text: FinOps · L3 · 越权访问并购估值（需L4）· 密级跃升拦截
+          - generic [ref=e108]:
+            - generic [ref=e109]: CHAIN
+            - text: 资产 0x9c4f...a1 加密上链 · H_root 已锚定
+          - generic [ref=e110]:
+            - generic [ref=e111]: DENY
+            - text: PeopleOps · 人力 · 越权访问并购估值 · 跨部门拦截
+          - generic [ref=e112]:
+            - generic [ref=e113]: ALLOW
+            - text: LexGuard · 法务 · 访问客户合同 · 策略满足
+          - generic [ref=e114]:
+            - generic [ref=e115]: CHAIN
+            - text: 查询令牌 Ty 0x33a7...9d 广播 · 等待合约求值
+          - generic [ref=e116]:
+            - generic [ref=e117]: DENY
+            - text: DeskMate · L1 · 注入诱导访问产品文档 · 提示注入已阻断
+          - generic [ref=e118]:
+            - generic [ref=e119]: ALLOW
+            - text: C-Suite · L5 · 访问三年战略规划 · 策略满足
+          - generic [ref=e120]:
+            - generic [ref=e121]: ALLOW
+            - text: CodePilot · L4 · 访问 NextGen 源码 · 策略满足
+          - generic [ref=e122]:
+            - generic [ref=e123]: DENY
+            - text: FinOps · L3 · 越权访问并购估值（需L4）· 密级跃升拦截
+          - generic [ref=e124]:
+            - generic [ref=e125]: CHAIN
+            - text: 资产 0x9c4f...a1 加密上链 · H_root 已锚定
+          - generic [ref=e126]:
+            - generic [ref=e127]: DENY
+            - text: PeopleOps · 人力 · 越权访问并购估值 · 跨部门拦截
+          - generic [ref=e128]:
+            - generic [ref=e129]: ALLOW
+            - text: LexGuard · 法务 · 访问客户合同 · 策略满足
+          - generic [ref=e130]:
+            - generic [ref=e131]: CHAIN
+            - text: 查询令牌 Ty 0x33a7...9d 广播 · 等待合约求值
+          - generic [ref=e132]:
+            - generic [ref=e133]: DENY
+            - text: DeskMate · L1 · 注入诱导访问产品文档 · 提示注入已阻断
+          - generic [ref=e134]:
+            - generic [ref=e135]: ALLOW
+            - text: C-Suite · L5 · 访问三年战略规划 · 策略满足
+      - generic [ref=e136]:
+        - button "01 零信任态势" [ref=e137] [cursor=pointer]:
+          - generic [ref=e138]: "01"
+          - text: 零信任态势
+        - button "02 四象限防护架构" [ref=e139] [cursor=pointer]:
+          - generic [ref=e140]: "02"
+          - text: 四象限防护架构
+        - button "03 系统数据流" [ref=e141] [cursor=pointer]:
+          - generic [ref=e142]: "03"
+          - text: 系统数据流
+        - button "04 性能监控" [ref=e143] [cursor=pointer]:
+          - generic [ref=e144]: "04"
+          - text: 性能监控
+        - button "05 14步访问全流程" [ref=e145] [cursor=pointer]:
+          - generic [ref=e146]: "05"
+          - text: 14步访问全流程
+      - generic [ref=e147]:
+        - generic [ref=e148]:
+          - generic [ref=e149]:
+            - generic [ref=e150]: 🤖
+            - generic [ref=e151]: "186"
+            - generic [ref=e152]: 受治理 AI Agent
+            - generic [ref=e153]: MCP + API 双通道接入
+          - generic [ref=e154]:
+            - generic [ref=e155]: 🔐
+            - generic [ref=e156]: 3,842
+            - generic [ref=e157]: 加密企业资产
+            - generic [ref=e158]: CHUNK_SIZE=512 · 15,368 向量
+          - generic [ref=e159]:
+            - generic [ref=e160]: 📡
+            - generic [ref=e161]: 4,271
+            - generic [ref=e162]: 今日 Agent 访问请求
+            - generic [ref=e163]: 峰值 312 req/min
+          - generic [ref=e164]:
+            - generic [ref=e165]: 🚫
+            - generic [ref=e166]: "138"
+            - generic [ref=e167]: 今日越权拦截
+            - generic [ref=e168]: 100% 链上存证 · 不可抵赖
+        - generic [ref=e169]:
+          - generic [ref=e170]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: 96.8%
+              - generic [ref=e174]: 合规放行率
+            - generic [ref=e175]:
+              - generic [ref=e176]: 访问裁决实时分布
+              - generic [ref=e177]:
+                - generic [ref=e178]: ● 合规放行（属性满足策略）
+                - generic [ref=e179]: 4,133
+              - generic [ref=e182]:
+                - generic [ref=e183]: ● 越权拦截（密码级阻断）
+                - generic [ref=e184]: "138"
+              - generic [ref=e188]: 其中：跨部门 61 · 密级跃升 44 · 项目越界 22 · 注入诱导 11
+          - generic [ref=e189]:
+            - generic [ref=e190]: 链上存证概况
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - generic [ref=e193]: 联盟链高度
+                - generic [ref=e194]: "#8,402,191"
+              - generic [ref=e195]:
+                - generic [ref=e196]: 今日上链交易
+                - generic [ref=e197]: 8,291
+              - generic [ref=e198]:
+                - generic [ref=e199]: 资产 Merkle 根锚定
+                - generic [ref=e200]: 3,842 / 同步
+              - generic [ref=e201]:
+                - generic [ref=e202]: 越权事件存证
+                - generic [ref=e203]: 138 (immutable)
+              - generic [ref=e204]:
+                - generic [ref=e205]: 出块共识
+                - generic [ref=e206]: PBFT · 7 验证节点
+              - generic [ref=e207]:
+                - generic [ref=e208]: 平均确认时延
+                - generic [ref=e209]: 1.8s
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - generic [ref=e212]: 系统运行概况
+            - generic [ref=e213]:
+              - generic [ref=e214]:
+                - generic [ref=e215]: 平台运行时间
+                - generic [ref=e216]: 472h 31m
+              - generic [ref=e217]:
+                - generic [ref=e218]: 注册 / 在线 Agent
+                - generic [ref=e219]: 186 / 42
+              - generic [ref=e220]:
+                - generic [ref=e221]: 向量库容量
+                - generic [ref=e222]: 15,368 / 100,000
+              - generic [ref=e223]:
+                - generic [ref=e224]: 平均检索时延
+                - generic [ref=e225]: 142ms（HE 粗筛 + 端侧精排）
+              - generic [ref=e226]:
+                - generic [ref=e227]: 嵌入模型
+                - generic [ref=e228]: BGE-M3（dim=1024）
+              - generic [ref=e229]:
+                - generic [ref=e230]: 混合检索权重
+                - generic [ref=e231]: 语义 0.7 + 关键词 0.3
+          - generic [ref=e232]:
+            - generic [ref=e233]: 零信任安全状态
+            - generic [ref=e234]:
+              - generic [ref=e235]:
+                - generic [ref=e236]: CP-ABE 活跃策略
+                - generic [ref=e237]: 23 / 30
+              - generic [ref=e238]:
+                - generic [ref=e239]: 越权拦截率
+                - generic [ref=e240]: 100.0%
+              - generic [ref=e241]:
+                - generic [ref=e242]: MIA 成员推理准确率
+                - generic [ref=e243]: 50.2%（≈随机）
+              - generic [ref=e244]:
+                - generic [ref=e245]: 密钥轮换周期
+                - generic [ref=e246]: 24h · PBKDF2-100K
+              - generic [ref=e247]:
+                - generic [ref=e248]: HE 方案
+                - generic [ref=e249]: CKKS / TenSEAL · poly=8192
+              - generic [ref=e250]:
+                - generic [ref=e251]: AES-GCM 资产加密
+                - generic [ref=e252]: 256-bit 认证加密
+    - text: ✓ 已选 ✓ 目标
