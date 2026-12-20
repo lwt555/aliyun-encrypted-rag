@@ -1,0 +1,66 @@
+{
+  "experiment": "E2_smoke",
+  "run_id": "20261209_230502",
+  "seed": 20261008,
+  "args": {
+    "scales": "30k",
+    "data_root": null,
+    "cache_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag\\temp_experiment_data",
+    "output_root": "D:\\test-aliyun\\aliyun\\ailiyun\\experiment_prep\\results",
+    "experiment": "E2_smoke",
+    "query_source": "scale",
+    "queries": 5,
+    "repeats": 1,
+    "seed": 20261008,
+    "top_k": 30,
+    "coarse_n": 5,
+    "batch": 16,
+    "verify_modes": "defensed,verification_off",
+    "padding_buckets": "0,4096",
+    "delta_ratio": 0.0,
+    "max_delta_records": 500,
+    "max_cluster_size": 5000,
+    "tree_depth": 4,
+    "branching_factor": 5,
+    "dry_run": false,
+    "current_scale": "30k"
+  },
+  "config_hash": "9e589713e82baa69",
+  "git_commit": "2b1dca8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.16 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:36:16) [MSC v.1942 64 bit (AMD64)]",
+  "queries": 5,
+  "capability_fetch": {
+    "crypto_init_s": 0.5759,
+    "public_context_bytes": 35475364,
+    "abe_keygen": 1
+  },
+  "scales": {
+    "30k": {
+      "r0_defensed_pad0": {
+        "anchor_build_s": 0.116,
+        "rows": 5
+      },
+      "r0_defensed_pad4096": {
+        "anchor_build_s": 0.075,
+        "rows": 5
+      },
+      "r0_verification_off_pad0": {
+        "anchor_build_s": 0.071,
+        "rows": 5
+      },
+      "r0_verification_off_pad4096": {
+        "anchor_build_s": 0.069,
+        "rows": 5
+      },
+      "corpus": 30000,
+      "queries": 5,
+      "leaf_clusters": 21,
+      "delta_records": 0,
+      "cluster_build_s": 12.363,
+      "encrypt_s": 0.961,
+      "content_cipher_bytes": 32991315
+    }
+  }
+}

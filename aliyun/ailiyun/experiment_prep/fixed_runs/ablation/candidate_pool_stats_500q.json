@@ -1,0 +1,49 @@
+{
+  "n_queries": 500,
+  "cluster_structure": {
+    "n_leaf_clusters": 21,
+    "n_nodes": 26,
+    "n_leaf_nodes": 21,
+    "n_internal_nodes": 5,
+    "n_cluster_centers": 21,
+    "cluster_sizes": {
+      "1": 1021,
+      "2": 1288,
+      "3": 1345,
+      "4": 1711,
+      "5": 1095,
+      "6": 3177,
+      "8": 1385,
+      "9": 1564,
+      "10": 1402,
+      "11": 871,
+      "12": 1396,
+      "14": 1302,
+      "15": 1512,
+      "16": 968,
+      "17": 1234,
+      "18": 1244,
+      "20": 1296,
+      "21": 1520,
+      "22": 1284,
+      "23": 1939,
+      "24": 1446
+    },
+    "size_min": 871,
+    "size_max": 3177,
+    "size_mean": 1428.5714285714287,
+    "size_median": 1345.0
+  },
+  "candidate_pool_size": {
+    "min": 5673,
+    "p10": 6150.0,
+    "median": 6673.0,
+    "mean": 7075.122,
+    "p90": 8643.400000000001,
+    "max": 9646
+  },
+  "b_q_equals_200_all": true,
+  "mean_candidate_recall_all_gold": 0.9126666666666666,
+  "queries_candidate_recall_zero": 38,
+  "queries_candidate_recall_one": 451
+}

@@ -1,0 +1,2 @@
+attack,queries,top_k,replace_ratio,slots,injected,slot_detection_rate,response_rejection_rate,false_rejection_rate,false_response_rejection_rate,mean_kept_results,merkle_enabled,injected_reasons
+f2,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""decrypt:PermissionError"": 3000}"

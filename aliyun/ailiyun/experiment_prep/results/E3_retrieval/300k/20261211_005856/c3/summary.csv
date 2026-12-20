@@ -1,0 +1,2 @@
+scale,attack,queries,top_k,replace_ratio,response_rejection_rate,false_rejection_rate,mean_kept_slots,recall_baseline,recall_accept,recall_kept,recall_rejected,recall_drop_accept,recall_drop_kept,recall_drop_rejected
+300k,c3,440,30,0.1,1.0,0.0,27.006818181818183,0.6579545454545455,0.5806818181818182,0.5761363636363637,0.0,0.07727272727272727,0.08181818181818182,0.6579545454545455

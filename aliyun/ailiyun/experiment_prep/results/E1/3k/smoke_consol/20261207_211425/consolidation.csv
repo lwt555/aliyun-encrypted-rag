@@ -1,0 +1,3 @@
+phase,delta_records,delta_ratio,latency_ms,recall@30,rebuilt_leaf_clusters,partial_consolidation_s,full_cluster_s,full_encrypt_s,full_total_s,full_clusters
+before,100,0.032258,5945.132,1.0,,,,,,
+after,0,0.0,3558.049,1.0,21,0.4246,4.1334,0.2107,4.3441,21

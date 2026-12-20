@@ -1,0 +1,114 @@
+{
+  "run_id": "20261207_212240_seed20261008",
+  "experiment": "retrieval_eval",
+  "variant": "baseline",
+  "scale": "30k",
+  "query_source": "scale",
+  "num_queries": 47,
+  "corpus_size": 30000,
+  "repeats": 1,
+  "seed": 20261008,
+  "B": 200,
+  "k": 30,
+  "cutoffs": [
+    30,
+    50,
+    200
+  ],
+  "N": 5,
+  "max_cluster_size": 5000,
+  "tree_depth": 4,
+  "branching_factor": 5,
+  "embedding_batch": 16,
+  "he_context_hash": "94e9ad84ed216656",
+  "abe_user_key_present": true,
+  "git_commit": "2b1dca868666d7202911b6660f6ddadee26e1134",
+  "config_hash": "6de1aa8b0950ef20",
+  "start_time": "2026-12-07T21:22:40",
+  "end_time": "2026-12-07T21:31:27",
+  "wall_time_s": 526.59,
+  "host": "LAPTOP-0POLQAAP",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.16",
+  "python_executable": "D:\\Anaconda\\envs\\trustmem\\python.exe",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "timings": {
+    "aes_init_s": 0.04477262496948242,
+    "he_init_s": 0.7922680377960205,
+    "public_context_s": 1.5081589221954346,
+    "aes_encrypt_docs_s": 0.9312303066253662,
+    "cluster_s": 81.12742447853088,
+    "index_build_s": 0.1386420726776123,
+    "he_encrypt_centroids_s": 0.08902478218078613,
+    "aes_encrypt_contents_s": 0.6337740421295166,
+    "he_encrypt_queries_s": 0.3120145797729492,
+    "warmup_s": 7.623485088348389
+  },
+  "aggregate": {
+    "recall@30": {
+      "mean": 0.9361702127659575,
+      "std": 0.0
+    },
+    "precision@30": {
+      "mean": 0.03120567375886526,
+      "std": 0.0
+    },
+    "f1@30": {
+      "mean": 0.06039807824296498,
+      "std": 0.0
+    },
+    "ndcg@30": {
+      "mean": 0.8812886845887373,
+      "std": 0.0
+    },
+    "map@30": {
+      "mean": 0.8658687943262411,
+      "std": 0.0
+    },
+    "recall@50": {
+      "mean": 0.9361702127659575,
+      "std": 0.0
+    },
+    "precision@50": {
+      "mean": 0.01872340425531915,
+      "std": 0.0
+    },
+    "f1@50": {
+      "mean": 0.03671255736337089,
+      "std": 0.0
+    },
+    "ndcg@50": {
+      "mean": 0.8812886845887373,
+      "std": 0.0
+    },
+    "map@50": {
+      "mean": 0.8658687943262411,
+      "std": 0.0
+    },
+    "recall@200": {
+      "mean": 0.9361702127659575,
+      "std": 0.0
+    },
+    "precision@200": {
+      "mean": 0.004680851063829788,
+      "std": 0.0
+    },
+    "f1@200": {
+      "mean": 0.009315126495183658,
+      "std": 0.0
+    },
+    "ndcg@200": {
+      "mean": 0.8812886845887373,
+      "std": 0.0
+    },
+    "map@200": {
+      "mean": 0.8658687943262411,
+      "std": 0.0
+    },
+    "time_avg": {
+      "mean": 7.936768906374284,
+      "std": 0.0
+    }
+  },
+  "output_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\experiment_prep\\results\\retrieval_eval\\30k\\baseline\\20261207_212240_seed20261008"
+}

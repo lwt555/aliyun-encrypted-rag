@@ -1,0 +1,172 @@
+# VP-RAG 补充实验统一配置(草案 v0.1)
+# 所有新脚本应读取本文件,禁止在脚本内散落硬编码参数。
+# 带 TODO 的项需在实验启动前由论文负责人确认。
+
+meta:
+  project: VP-RAG
+  purpose: TDSC 补充实验 E1-E6
+  config_version: "0.1"
+  created: "2026-12-07"
+  owner: "TODO"
+  paper_table_hardware: "TODO: 旧机(i5-8300H/Win10) 还是 新机(i9-14900HX/RTX4060)"
+
+environment:
+  python: "D:/Anaconda/envs/trustmem/python.exe"
+  python_version: "3.11.16"
+  torch: "2.9.1+cu126"
+  cuda: "12.6"
+  tenseal: "0.3.16"
+  sentence_transformers: "5.2.0"
+  transformers: "5.16.1"
+  embedding_model: "encrypt_rag/bge-m3"
+  embedding_dim: 1024
+  device: "cuda"
+
+hardware:
+  cpu: "Intel(R) Core(TM) i9-14900HX"
+  ram_gb: 31.8
+  gpu: "NVIDIA GeForce RTX 4060 Laptop GPU"
+  vram_mb: 8188
+  driver: "561.17"
+  os: "Windows 11 Home China"
+
+datasets:
+  # ≤30k: datasets_2/nq,qrels 命名 test_<scale>.tsv
+  # ≥60k: nq/,qrels 命名 qrels_<scale>.tsv
+  3k:   {corpus: "datasets_2/nq/corpus_3k.json",   queries: "datasets_2/nq/queries_3k.json",   qrels: "datasets_2/nq/qrels/test_3k.tsv"}
+  12k:
+    corpus: "datasets_2/nq/corpus_12k.json"
+    queries: "datasets_2/nq/queries_12k.json"
+    qrels: "datasets_2/nq/qrels/test_12k.tsv"
+  18k:
+    corpus: "datasets_2/nq/corpus_18k.json"
+    queries: "datasets_2/nq/queries_18k.json"
+    qrels: "datasets_2/nq/qrels/test_18k.tsv"
+  21k:
+    corpus: "datasets_2/nq/corpus_21k.json"
+    queries: "datasets_2/nq/queries_21k.json"
+    qrels: "datasets_2/nq/qrels/test_21k.tsv"
+  24k:
+    corpus: "datasets_2/nq/corpus_24k.json"
+    queries: "datasets_2/nq/queries_24k.json"
+    qrels: "datasets_2/nq/qrels/test_24k.tsv"
+  27k:
+    corpus: "datasets_2/nq/corpus_27k.json"
+    queries: "datasets_2/nq/queries_27k.json"
+    qrels: "datasets_2/nq/qrels/test_27k.tsv"
+  30k:
+    corpus: "datasets_2/nq/corpus_30k.json"
+    queries: "datasets_2/nq/queries_30k.json"
+    qrels: "datasets_2/nq/qrels/test_30k.tsv"
+  60k:
+    corpus: "nq/corpus_60k.json"
+    queries: "nq/queries_60k.json"
+    qrels: "nq/qrels/qrels_60k.tsv"
+  120k:
+    corpus: "nq/corpus_120k.json"
+    queries: "nq/queries_120k.json"
+    qrels: "nq/qrels/qrels_120k.tsv"
+  180k:
+    corpus: "nq/corpus_180k.json"
+    queries: "nq/queries_180k.json"
+    qrels: "nq/qrels/qrels_180k.tsv"
+  240k:
+    corpus: "nq/corpus_240k.json"
+    queries: "nq/queries_240k.json"
+    qrels: "nq/qrels/qrels_240k.tsv"
+  300k:
+    corpus: "nq/corpus_300k.json"
+    queries: "nq/queries_300k.json"
+    qrels: "nq/qrels/qrels_300k.tsv"
+  full:
+    # E2 的 500 查询从全量查询池采样:--query-source full --queries 500
+    queries: "nq/queries.json"
+    qrels: "nq/qrels/test.tsv"
+    corpus_count: 3452
+
+defaults:
+  # 论文统一约定(experiment-requirements.md)
+  B_candidate_pool: 200        # 对应现有脚本 TOPK(精排候选数)
+  k_final: 30                  # 最终返回条数
+  N_coarse: 5                  # TODO 确认:对应 top_k_coarse 默认值
+  m_max_cluster_size: 5000     # TODO 确认:类默认 100 vs 评估脚本 5000
+  b_branching_factor: 5
+  D_tree_depth: 4              # TODO 确认:类默认 3 vs 评估脚本 4
+  repeats: 5
+  confidence: "mean ± std"
+  topk_metrics: [30, 50, 200]  # 同时保留旧口径便于对照
+
+seeds:
+  global: 20261008             # 与 MIA 一致
+  pythonhashseed: 20261008
+  note: "TenSEAL 密钥生成含随机性,需记录 context 哈希;聚类 random_state 必须显式传入"
+
+experiments:
+  E1:
+    scales: [60k, 120k, 180k]
+    operations: [insert, update_content, update_policy, delete]
+    batch_sizes: [1, 100, 1000]
+    delta_ratios: [0.0, 0.01, 0.05, 0.10]
+    repeats: 5
+    metrics: [do_prepare_s, aa_sign_s, commit_s, total_s, retrieval_latency_ms, recall_30]
+  E2:
+    scales: [12k, 60k, 180k]
+    queries_per_scale: 500
+    repeats: 5
+    metrics: [capability_ms, cluster_decrypt_select_ms, state_proof_ms, abe_unseal_ms,
+              mac_verify_ms, aes_decrypt_ms, rerank_ms, audit_receipt_ms,
+              he_score_ms, candidate_parse_ms, proof_assemble_ms, padding_ms,
+              interaction_rounds, uplink_kb, downlink_kb]
+    control: verification_off
+  E3:
+    scales: [60k, 120k, 180k]
+    attacks: [stale_version, deleted_record, tampered_ciphertext,
+              old_epoch_replay, mixed_epoch, over_privilege]
+    queries_per_attack: 1000
+    replacement_ratio: 0.10
+    metrics: [reject_rate, false_reject_rate, recall_30_drop]
+  E4:
+    scales: [18k, 21k, 24k, 27k, 30k]   # 延续现有 MIA 阶梯;60k+ 索引可用
+    channels: [timing, cache, cluster, response]
+    repeats: 25
+    folds: 5
+    ablations: [no_padding, no_fixed_N]
+    strong_attacker_known_docs: [0.10, 0.50]
+    metrics: [auc, accuracy]
+  E5:
+    type: documentation_only
+    items: [1, 2, 3, 4, 5, 6, 7, 8]
+  E6:
+    priority: P2
+    systems: [vp_rag, local_rag, strongest_baseline]
+    dimensions: [relevance, accuracy, completeness, fluency, helpfulness]
+
+outputs:
+  root: "experiment_prep/results"
+  layout: "{experiment}/{scale}/{variant}/{run_id}/"
+  required_files:
+    - metrics.csv
+    - config_snapshot.yaml
+    - run_manifest.json
+    - stderr.log
+  run_manifest_fields:
+    - run_id
+    - experiment
+    - scale
+    - variant
+    - seed
+    - config_hash
+    - code_git_commit
+    - start_time
+    - end_time
+    - host
+    - gpu
+    - python_env
+
+open_questions:
+  - "Main-Delta/版本/epoch/state proof 的现有实现位置?"
+  - "AA 签名算法与密钥体系?"
+  - "SRAG/PaRAG 是否有可运行代码?"
+  - "padding 与固定簇预算 N 是否已实现?"
+  - "论文 Table IV 硬件口径?"
+  - "E4 成员定义是否与 C3 一致?"

@@ -55,3 +55,37 @@ aliyun/ailiyun/lda2vec/
 # Model weights
 model.safetensors
 pytorch_model.bin
+
+# Local large artifacts / caches / secrets (added 2026-12-20)
+aliyun.zip
+*.zip
+aliyun/ailiyun/.keys/
+aliyun/ailiyun/.configs/
+aliyun/ailiyun/.trae/
+aliyun/ailiyun/.workbuddy/
+aliyun/ailiyun/datasets/
+aliyun/ailiyun/datasets_2/
+aliyun/ailiyun/datasets3/
+aliyun/ailiyun/nq/
+aliyun/ailiyun/venv/
+aliyun/ailiyun/english_embedding_model/
+aliyun/ailiyun/mia_experiment/*.joblib
+aliyun/ailiyun/encrypt_rag/bge-m3/
+aliyun/ailiyun/encrypt_rag/english_embedding_model/
+aliyun/ailiyun/encrypt_rag/english_rerank_model/
+aliyun/ailiyun/encrypt_rag/models/
+aliyun/ailiyun/encrypt_rag/encrypted_index/
+aliyun/ailiyun/encrypt_rag/cluster_results/
+aliyun/ailiyun/encrypt_rag/venv/
+aliyun/ailiyun/encrypt_rag/node_modules/
+aliyun/ailiyun/encrypt_rag/temp_experiment_data*/
+aliyun/ailiyun/encrypt_rag/temp_query_vectors/
+aliyun/ailiyun/encrypt_rag_original/bge-m3
+aliyun/ailiyun/encrypt_rag_original/english_embedding_model
+aliyun/ailiyun/encrypt_rag_original/english_rerank_model
+aliyun/ailiyun/encrypt_rag_original/models
+aliyun/ailiyun/encrypt_rag_original/temp_experiment_data*/
+aliyun/ailiyun/encrypt_rag_original/temp_query_vectors/
+aliyun/ailiyun/experiment_prep/**/*.log
+aliyun/ailiyun/experiment_prep/*.log
+aliyun/ailiyun/experiment_prep/**/store_*.json

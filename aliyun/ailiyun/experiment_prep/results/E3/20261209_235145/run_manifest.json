@@ -1,0 +1,31 @@
+{
+  "experiment": "E3",
+  "run_id": "20261209_235145",
+  "scale": "60k",
+  "corpus_size": 60000,
+  "queries": 1000,
+  "top_k": 30,
+  "replace_ratio": 0.1,
+  "attacks": [
+    "clean",
+    "c1",
+    "c2",
+    "c3",
+    "f1",
+    "f2"
+  ],
+  "policy_public": "dept:IT",
+  "policy_sensitive": "dept:IT AND clearance:secret",
+  "user_attrs": "dept:IT,role:user",
+  "seed": 20261008,
+  "pool": {
+    "public": 3000,
+    "sensitive": 500
+  },
+  "timing_s": {
+    "abe_encrypt": 0.089,
+    "merkle_build": 0.182,
+    "total": 11.411
+  },
+  "note": "响应层注入模拟；Merkle 锚点覆盖全语料，密文只加密抽取的 pool。不使用检索/GPU；真实检索与 Recall@30 下降需在 GPU 空闲时另跑。"
+}

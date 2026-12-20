@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VP-RAG Sentinel — 多主体角色认证中心</title>
+<style>
+:root{--c1:#008f6b;--c2:#0066cc;--c3:#9a7d00;--c4:#d63447;--c5:#7c3aed;--bg:#0f1923;--bg2:#161e2a;--b1:#253040;--b2:#334155;--t1:#e2e8f0;--t2:#94a3b8;--t3:#64748b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 30% 10%,rgba(0,143,107,.08),transparent),radial-gradient(ellipse 60% 50% at 70% 80%,rgba(124,58,237,.06),transparent);pointer-events:none;z-index:0}
+
+/* ── Top Bar ── */
+.bar{position:fixed;top:0;left:0;right:0;height:64px;background:rgba(22,30,42,.97);border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 24px;z-index:1000;backdrop-filter:blur(12px)}
+.logo{font-size:22px;font-weight:700;letter-spacing:2px;color:var(--c1);display:flex;align-items:center;gap:10px}
+.logo-hex{width:30px;height:30px;background:linear-gradient(135deg,var(--c1),var(--c5));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.logo small{font-size:10px;letter-spacing:1px;color:var(--t3);font-weight:400}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.bar-r .badge{padding:5px 12px;border-radius:12px;font-size:11px;font-family:'Cascadia Code',monospace}
+.badge-agent{background:rgba(124,58,237,.15);color:var(--c5);border:1px solid rgba(124,58,237,.3)}
+.badge-do{background:rgba(0,102,204,.15);color:var(--c2);border:1px solid rgba(0,102,204,.3)}
+.badge-aa{background:rgba(154,125,0,.15);color:var(--c3);border:1px solid rgba(154,125,0,.3)}
+.badge-audit{background:rgba(214,52,71,.15);color:var(--c4);border:1px solid rgba(214,52,71,.3)}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 8px var(--c1);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── Main Layout ── */
+.main-wrap{display:flex;margin-top:64px;min-height:calc(100vh - 64px);position:relative;z-index:1}
+
+/* ── Sidebar ── */
+.side{width:266px;background:rgba(22,30,42,.95);border-right:1px solid var(--b1);padding:16px 0;flex-shrink:0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.slbl{padding:14px 20px 6px;font-size:10px;color:var(--t3);letter-spacing:2px;font-family:'Cascadia Code',monospace;display:flex;align-items:center;gap:6px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--b1)}
+.sit{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;color:var(--t2);cursor:pointer;transition:.15s;border-left:3px solid transparent}
+.sit:hover{color:var(--t1);background:rgba(255,255,255,.04)}
+.sit.on{color:var(--c1);background:rgba(0,143,107,.08);border-left-color:var(--c1)}
+.sit .sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sit .sdot.lock{background:var(--c4);box-shadow:0 0 6px var(--c4)}
+.sit .sdot.open{background:var(--c1);box-shadow:0 0 6px var(--c1)}
+.sit.on .sdot{background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.sit .stab-pill{margin-left:auto;font-size:9px;padding:2px 7px;border-radius:8px;background:rgba(214,52,71,.16);color:var(--c4);border:1px solid rgba(214,52,71,.3)}
+
+/* ── Content Area ── */
+.content{flex:1;padding:32px;overflow-y:auto}
+.pg{display:none;animation:fadeIn .35s}
+.pg.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Role Cards on Home ── */
+.role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.role-card{background:var(--bg2);border:1px solid var(--b1);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:.25s;position:relative}
+.role-card:hover{border-color:var(--c1);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,143,107,.15)}
+.role-card .rc-icon{font-size:40px;margin-bottom:10px}
+.role-card .rc-name{font-size:16px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.role-card .rc-desc{font-size:11px;color:var(--t3);line-height:1.5}
+.role-card .rc-lock{position:absolute;top:12px;right:14px;font-size:14px;color:var(--c4)}
+.role-card .rc-unlock{position:absolute;top:12px;right:14px;font-size:14px;color:var(--c1)}
+
+/* ── Login Gate Modal ── */
+.gate-overlay{position:fixed;inset:0;background:rgba(2,8,16,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:2000}
+.gate-overlay.on{display:flex}
+.gate-box{background:var(--bg2);border:1px solid var(--b1);border-radius:16px;padding:30px 34px;width:420px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:slideUp .3s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.gate-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.gate-icon{font-size:36px}
+.gate-title{font-size:20px;font-weight:700}
+.gate-sub{font-size:12px;color:var(--t3);margin-bottom:16px}
+.gate-hint{font-size:11px;color:var(--t3);font-family:'Cascadia Code',monospace;margin:8px 0 14px}
+.gate-input{width:100%;padding:13px 16px;background:var(--bg);border:2px solid var(--b1);border-radius:10px;color:var(--t1);font-size:15px;font-family:'Cascadia Code',monospace;outline:none;transition:.2s}
+.gate-input:focus{border-color:var(--c1);box-shadow:0 0 14px rgba(0,143,107,.2)}
+.gate-actions{display:flex;gap:10px;margin-top:14px}
+.gate-error{font-size:12px;color:var(--c4);margin-top:6px;display:none}
+
+/* ── In-Role Dashboard ── */
+.role-header{display:flex;align-items:center;gap:14px;padding:20px 24px;background:var(--bg2);border:1px solid var(--b1);border-radius:12px;margin-bottom:20px}
+.role-header .rh-icon{font-size:36px}
+.role-header .rh-info{flex:1}
+.role-header .rh-name{font-size:22px;font-weight:700}
+.role-header .rh-meta{font-size:12px;color:var(--t3);font-family:'Cascadia Code',monospace}
+.role-header .rh-badge{padding:6px 14px;border-radius:12px;font-size:11px;font-weight:600}
+.role-iframe{width:100%;height:calc(100vh - 240px);border:1px solid var(--b1);border-radius:12px;background:var(--bg2)}
+.role-placeholder{text-align:center;padding:60px 20px;background:var(--bg2);border:2px dashed var(--b1);border-radius:12px}
+.role-placeholder .rp-icon{font-size:64px;margin-bottom:14px}
+.role-placeholder .rp-title{font-size:20px;font-weight:700;margin-bottom:8px}
+.role-placeholder .rp-desc{font-size:13px;color:var(--t2);line-height:1.7;max-width:500px;margin:0 auto}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:inherit}
+.btn-p{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 4px 14px rgba(0,143,107,.3)}
+.btn-p:hover{box-shadow:0 6px 22px rgba(0,143,107,.5);transform:translateY(-1px)}
+.btn-o{background:transparent;border:1px solid var(--b1);color:var(--t2)}
+.btn-o:hover{border-color:var(--c1);color:var(--c1)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-d{background:rgba(214,52,71,.12);border:1px solid rgba(214,52,71,.3);color:var(--c4)}
+.btn-d:hover{background:rgba(214,52,71,.2)}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--bg2);border:1px solid var(--c1);color:var(--t1);padding:12px 24px;border-radius:10px;font-size:13px;box-shadow:0 12px 40px -8px rgba(0,0,0,.7);opacity:0;transition:.4s;z-index:3000}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+#toast.deny{border-color:var(--c4)}
+
+@media(max-width:900px){.role-grid{grid-template-columns:1fr 1fr}.side{display:none}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="bar">
+  <div class="logo"><div class="logo-hex"></div>VP-RAG<small>SENTINEL</small></div>
+  <div class="bar-r">
+    <span class="livedot"></span>
+    <span class="badge badge-agent" id="topBadge">🏠 未认证</span>
+    <span id="topRole" style="font-size:13px;color:var(--t2)">请选择角色入口</span>
+    <button class="btn btn-o btn-sm" onclick="doLogout()">注销</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+<!-- SIDEBAR -->
+<div class="side" id="sidebar">
+  <div class="slbl">🔓 公共区域（无需认证）</div>
+  <div class="sit open on" data-role="home" onclick="enterRole('home')"><div class="sdot open"></div>🏠 角色管理中心</div>
+  <div class="sit open" data-role="dash" onclick="enterRole('dash')"><div class="sdot open"></div>📊 治理总览</div>
+  <div class="sit open" data-role="qa" onclick="enterRole('qa')"><div class="sdot open"></div>🎯 越权拦截台</div>
+  <div class="sit open" data-role="sec" onclick="enterRole('sec')"><div class="sdot open"></div>🔬 越权防护评估</div>
+
+  <div class="slbl">🔒 认证专区（需密码验证）</div>
+  <div class="sit" data-role="agent" onclick="showGate('agent')"><div class="sdot lock"></div>🤖 Agent 开发者控制台<span class="stab-pill">🔐</span></div>
+  <div class="sit" data-role="do" onclick="showGate('do')"><div class="sdot lock"></div>🗄 DO 数据治理方<span class="stab-pill">🔐</span></div>
+  <div class="sit" data-role="aa" onclick="showGate('aa')"><div class="sdot lock"></div>🔑 AA 策略授权中心<span class="stab-pill">🔐</span></div>
+  <div class="sit" data-role="audit" onclick="showGate('audit')"><div class="sdot lock"></div>⛓ 链上审计浏览器<span class="stab-pill">🔐</span></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="contentArea">
+  <!-- HOME -->
+  <div class="pg on" id="pg-home">
+    <div style="text-align:center;margin-bottom:30px">
+      <div style="font-size:36px;font-weight:700;color:var(--c1);letter-spacing:2px;margin-bottom:8px">VP-RAG SENTINEL</div>
+      <div style="font-size:14px;color:var(--t2)">企业级 AI Agent 零信任检索与越权访问防护平台</div>
+    </div>
+
+    <div class="role-grid">
+      <!-- 公共区域 -->
+      <div class="role-card" onclick="enterRole('dash')">
+        <div class="rc-unlock">🔓</div>
+        <div class="rc-icon">📊</div><div class="rc-name">治理总览</div>
+        <div class="rc-desc">零信任态势 / 四象限防护 / 14步全流程 / 性能监控</div>
+      </div>
+      <div class="role-card" onclick="enterRole('qa')">
+        <div class="rc-unlock">🔓</div>
+        <div class="rc-icon">🎯</div><div class="rc-name">越权拦截台</div>
+        <div class="rc-desc">Agent×资产 交互式越权拦截沙盘 / 策略求值 / RAG 受控答案</div>
+      </div>
+      <div class="role-card" onclick="enterRole('sec')">
+        <div class="rc-unlock">🔓</div>
+        <div class="rc-icon">🔬</div><div class="rc-name">越权防护评估</div>
+        <div class="rc-desc">四类越权拦截率 / MIA 四维防御 / 帕累托权衡 / 混淆控制</div>
+      </div>
+
+      <!-- 认证专区 -->
+      <div class="role-card" onclick="showGate('agent')" style="border-color:rgba(124,58,237,.2)">
+        <div class="rc-lock">🔐</div>
+        <div class="rc-icon">🤖</div><div class="rc-name">Agent 开发者控制台</div>
+        <div class="rc-desc">注册Agent / LLM供应商配置 / CP-ABE凭证签发 / API Token</div>
+      </div>
+      <div class="role-card" onclick="showGate('do')" style="border-color:rgba(0,102,204,.2)">
+        <div class="rc-lock">🔐</div>
+        <div class="rc-icon">🗄</div><div class="rc-name">DO 数据治理方</div>
+        <div class="rc-desc">资产入库分块 / 密态向量聚类 / 三层加密封装 / 策略编排</div>
+      </div>
+      <div class="role-card" onclick="showGate('aa')" style="border-color:rgba(154,125,0,.2)">
+        <div class="rc-lock">🔐</div>
+        <div class="rc-icon">🔑</div><div class="rc-name">AA 策略授权中心</div>
+        <div class="rc-desc">系统公共参数 / Agent注册审批 / 属性密钥分发 / 属性体系</div>
+      </div>
+      <div class="role-card" onclick="showGate('audit')" style="border-color:rgba(214,52,71,.2)">
+        <div class="rc-lock">🔐</div>
+        <div class="rc-icon">⛓</div><div class="rc-name">链上审计浏览器</div>
+        <div class="rc-desc">交易浏览器 / Merkle树验证 / 合约事件日志 / 越权存证</div>
+      </div>
+    </div>
+
+    <div class="role-placeholder">
+      <div class="rp-icon">🛡️</div>
+      <div class="rp-title">VP-RAG Sentinel · 零信任架构</div>
+      <div class="rp-desc">
+        上方四个 🔓 <b>公开区域</b>无需认证即可访问（治理总览 / 越权拦截台 / 越权防护评估）。<br>
+        下方四个 🔐 <b>认证专区</b>需输入对应角色的访问密码。<br>
+        侧边栏已区分 🔓 公开(绿色圆点) 与 🔐 认证(红色圆点)，点击认证项将弹出密码验证窗口。
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Role Pages (loaded after auth) -->
+  <div class="pg" id="pg-role">
+    <div class="role-header" id="roleHeader"></div>
+    <div id="roleContent"></div>
+  </div>
+</div>
+</div>
+
+<!-- LOGIN GATE MODAL -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-box">
+    <div class="gate-header">
+      <div class="gate-icon" id="gateIcon">🤖</div>
+      <div>
+        <div class="gate-title" id="gateTitle">Agent 开发者控制台</div>
+      </div>
+    </div>
+    <div class="gate-sub" id="gateSub">此区域需要身份验证</div>
+    <input type="password" class="gate-input" id="gateInput" placeholder="请输入访问密码..." onkeydown="if(event.key==='Enter')doGateAuth()">
+    <div class="gate-hint" id="gateHint">提示：默认密码为角色代号，如 agent / do / aa / audit</div>
+    <div class="gate-error" id="gateError">密码错误，请重试</div>
+    <div class="gate-actions">
+      <button class="btn btn-p" onclick="doGateAuth()" style="flex:1">🔓 验证并进入</button>
+      <button class="btn btn-o" onclick="hideGate()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// ROLE CREDENTIALS
+// ═══════════════════════════════════════════════
+const ROLES = {
+  home: { name:'角色管理中心', icon:'🏠', desc:'选择入口', locked:false, page:'home' },
+  dash: { name:'治理总览', icon:'📊', desc:'零信任态势 / 四象限防护', locked:false, emoji:'📊', color:'var(--c1)' },
+  qa:   { name:'越权拦截台', icon:'🎯', desc:'Agent×资产 越权拦截沙盘', locked:false, emoji:'🎯', color:'var(--c5)' },
+  sec:  { name:'越权防护评估', icon:'🔬', desc:'MIA 四维防御 / 帕累托权衡', locked:false, emoji:'🔬', color:'var(--c3)' },
+
+  agent:{ name:'Agent 开发者控制台', icon:'🤖', desc:'注册Agent / LLM配置 / CP-ABE凭证', locked:true,
+          password:'agent', url:'frontend/agent_console.html', emoji:'🤖', color:'#7c3aed',
+          hint:'输入 Agent 接入密码 (默认: agent)' },
+  do:   { name:'DO 数据治理方', icon:'🗄', desc:'资产入库 / 加密分块 / 策略编排', locked:true,
+          password:'do', url:'frontend/do_console.html', emoji:'🗄', color:'#0066cc',
+          hint:'输入 DO 数据治理方密码 (默认: do)' },
+  aa:   { name:'AA 策略授权中心', icon:'🔑', desc:'公共参数 / 凭证签发 / 属性体系', locked:true,
+          password:'aa', url:'frontend/aa_console.html', emoji:'🔑', color:'#9a7d00',
+          hint:'输入 AA 策略授权中心密码 (默认: aa)' },
+  audit:{ name:'链上审计浏览器', icon:'⛓', desc:'交易浏览 / Merkle验证 / 越权存证', locked:true,
+          password:'audit', url:'frontend/auditor_console.html', emoji:'⛓', color:'#d63447',
+          hint:'输入审计方密码 (默认: audit)' },
+};
+
+let currentRole = 'home';
+let pendingRole = null;
+let toastTimer = null;
+
+// ═══════════════ GATE ═══════════════
+function showGate(role) {
+  pendingRole = role;
+  const r = ROLES[role];
+  document.getElementById('gateIcon').textContent = r.icon;
+  document.getElementById('gateTitle').textContent = r.name;
+  document.getElementById('gateSub').textContent = r.desc;
+  document.getElementById('gateHint').textContent = r.hint || '';
+  document.getElementById('gateInput').value = '';
+  document.getElementById('gateError').style.display = 'none';
+  document.getElementById('gateOverlay').classList.add('on');
+  setTimeout(() => document.getElementById('gateInput').focus(), 200);
+}
+
+function hideGate() {
+  document.getElementById('gateOverlay').classList.remove('on');
+  pendingRole = null;
+}
+
+function doGateAuth() {
+  const input = document.getElementById('gateInput').value.trim();
+  const role = pendingRole;
+  if (!role) return;
+
+  if (input === ROLES[role].password) {
+    hideGate();
+    enterRole(role);  // 验证通过 → 进入角色主页
+    toast('✅ 身份验证通过 · 已进入 ' + ROLES[role].name, 'allow');
+  } else {
+    document.getElementById('gateError').style.display = 'block';
+    document.getElementById('gateInput').value = '';
+    document.getElementById('gateInput').focus();
+    // Shake
+    const box = document.querySelector('.gate-box');
+    box.style.transform = 'translateX(-6px)';
+    setTimeout(() => box.style.transform = 'translateX(6px)', 60);
+    setTimeout(() => box.style.transform = 'translateX(-4px)', 120);
+    setTimeout(() => box.style.transform = 'translateX(4px)', 180);
+    setTimeout(() => box.style.transform = '', 240);
+  }
+}
+
+// ═══════════════ ROLE ENTRY ═══════════════
+function enterRole(role) {
+  if (role !== 'home' && ROLES[role].locked && !sessionStorage.getItem('auth_' + role)) {
+    showGate(role);
+    return;
+  }
+
+  currentRole = role;
+  sessionStorage.setItem('auth_' + role, '1');
+  const r = ROLES[role];
+
+  // Update top bar
+  document.getElementById('topBadge').textContent = r.emoji + ' ' + r.name;
+  document.getElementById('topBadge').className = 'badge ' + getBadgeClass(role);
+  document.getElementById('topRole').textContent = r.desc;
+
+  // Update sidebar
+  document.querySelectorAll('.side .sit').forEach(s => {
+    s.classList.toggle('on', s.dataset.role === role);
+    // Mark authenticated roles
+    if (s.dataset.role && ROLES[s.dataset.role]?.locked && sessionStorage.getItem('auth_' + s.dataset.role)) {
+      s.querySelector('.sdot').className = 'sdot open';
+      if (s.querySelector('.stab-pill')) s.querySelector('.stab-pill').textContent = '✓';
+    }
+  });
+
+  // Show content
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+
+  if (role === 'home' || role === 'dash' || role === 'qa' || role === 'sec') {
+    // ── 公开区域：显示内建的占位页面 ──
+    document.getElementById('pg-home').classList.add('on');
+    document.getElementById('pg-role').classList.remove('on');
+
+    // Scroll to relevant section if not home
+    if (role !== 'home') {
+      const sectionEl = document.getElementById('sec-' + role);
+      if (sectionEl) sectionEl.scrollIntoView({behavior:'smooth'});
+    }
+  } else {
+    // ── 认证专区：显示角色专属页面 ──
+    document.getElementById('pg-home').classList.remove('on');
+    document.getElementById('pg-role').classList.add('on');
+
+    // Header
+    document.getElementById('roleHeader').innerHTML = `
+      <div class="rh-icon">${r.emoji}</div>
+      <div class="rh-info">
+        <div class="rh-name">${r.name}</div>
+        <div class="rh-meta">${r.desc} · 已认证</div>
+      </div>
+      <span class="rh-badge" style="background:rgba(0,143,107,.15);color:var(--c1);border:1px solid rgba(0,143,107,.3)">🔓 已授权</span>
+      <button class="btn btn-d btn-sm" onclick="doLogout()">退出</button>
+    `;
+
+    // Content: 加载对应的独立 HTML 页面到 iframe
+    document.getElementById('roleContent').innerHTML = `
+      <iframe src="${r.url}" class="role-iframe" id="roleFrame"
+        style="width:100%;height:calc(100vh - 240px);border:1px solid var(--b1);border-radius:12px;background:var(--bg2)"></iframe>
+      <div style="margin-top:10px;font-size:11px;color:var(--t3);text-align:center">
+        🔗 正在加载 ${r.name} · 若页面空白请确认 ${r.url} 可访问
+      </div>`;
+  }
+}
+
+function getBadgeClass(role) {
+  if (role === 'agent') return 'badge-agent';
+  if (role === 'do') return 'badge-do';
+  if (role === 'aa') return 'badge-aa';
+  if (role === 'audit') return 'badge-audit';
+  return 'badge-agent';
+}
+
+// ═══════════════ LOGOUT ═══════════════
+function doLogout() {
+  if (currentRole && ROLES[currentRole].locked) {
+    sessionStorage.removeItem('auth_' + currentRole);
+  }
+  currentRole = 'home';
+  document.getElementById('topBadge').textContent = '🏠 未认证';
+  document.getElementById('topBadge').className = 'badge badge-agent';
+  document.getElementById('topRole').textContent = '请选择角色入口';
+
+  // Reset sidebar auth markers
+  document.querySelectorAll('.side .sit').forEach(s => {
+    s.classList.remove('on');
+    if (s.dataset.role === 'home') s.classList.add('on');
+    if (s.dataset.role && ROLES[s.dataset.role]?.locked) {
+      s.querySelector('.sdot').className = 'sdot lock';
+      if (s.querySelector('.stab-pill')) s.querySelector('.stab-pill').textContent = '🔐';
+    }
+  });
+
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.getElementById('pg-home').classList.add('on');
+  document.getElementById('pg-role').classList.remove('on');
+  toast('已安全退出 · 认证凭据已清除', 'allow');
+}
+
+// ═══════════════ TOAST ═══════════════
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'on' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = '', 2600);
+}
+
+// ═══════════════ RESTORE SESSION ═══════════════
+function restoreSession() {
+  for (const role of ['agent','do','aa','audit']) {
+    if (sessionStorage.getItem('auth_' + role)) {
+      enterRole(role);
+      return;
+    }
+  }
+  enterRole('home');
+}
+
+// Init
+restoreSession();
+</script>
+
+</body>
+</html>

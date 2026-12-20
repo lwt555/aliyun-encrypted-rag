@@ -1,0 +1,16 @@
+scale: 3k
+query_source: scale
+queries_limit: 3
+repeats: 2
+seed: 20261008
+B: 50
+k: 30
+N: 2
+batch: 16
+max_cluster_size: 5000
+tree_depth: 4
+branching_factor: 5
+corpus: D:\test-aliyun\aliyun\ailiyun\datasets_2\nq\corpus_3k.json
+queries_file: D:\test-aliyun\aliyun\ailiyun\datasets_2\nq\queries_3k.json
+qrels: D:\test-aliyun\aliyun\ailiyun\datasets_2\nq\qrels\test_3k.tsv
+config_file: D:\test-aliyun\aliyun\ailiyun\experiment_prep\run_config.yaml

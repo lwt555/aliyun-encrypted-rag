@@ -1,0 +1,115 @@
+{
+  "variant": "no_clustering",
+  "config": {
+    "variant": "no_clustering",
+    "data_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag_original\\..\\datasets_fixed\\nq",
+    "vec_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag_original\\temp_experiment_data_500q",
+    "corpus_file": "corpus_30k.json",
+    "queries_file": "queries_500q.json",
+    "qrels_file": "qrels\\test_500q.tsv",
+    "vectors_file": "corpus_vectors_30k.npy",
+    "ids_file": "chunk_ids_30k.npy",
+    "query_vectors_file": "query_vectors_500q.npy",
+    "out_dir": "../experiment_prep/fixed_runs/ablation/no_clustering_20q",
+    "limit": 20,
+    "topk": 200,
+    "coarse": 5,
+    "max_cluster_size": 5000,
+    "depth": 4,
+    "branch": 5,
+    "seed": 20261008,
+    "warmup": 0
+  },
+  "n_queries": 20,
+  "n_corpus": 30000,
+  "prep": {
+    "n_docs_reranked_per_query": 30000
+  },
+  "metrics": {
+    "hit@30": {
+      "mean": 0.95,
+      "std": 0.21794494717703372,
+      "median": 1.0
+    },
+    "recall@30": {
+      "mean": 0.925,
+      "std": 0.23848480035423641,
+      "median": 1.0
+    },
+    "recall@200": {
+      "mean": 0.925,
+      "std": 0.23848480035423641,
+      "median": 1.0
+    },
+    "ndcg@50": {
+      "mean": 0.7743179908027581,
+      "std": 0.3053024537742149,
+      "median": 1.0
+    },
+    "map@30": {
+      "mean": 0.72,
+      "std": 0.36211569667411236,
+      "median": 1.0
+    },
+    "map@200": {
+      "mean": 0.72,
+      "std": 0.36211569667411236,
+      "median": 1.0
+    },
+    "retrieval_time_s": {
+      "mean": 24.800430023670195,
+      "std": 1.1901967447036856,
+      "median": 24.31587517261505
+    },
+    "coarse_time_s": {
+      "mean": 0.0,
+      "std": 0.0,
+      "median": 0.0
+    },
+    "rerank_time_s": {
+      "mean": 24.800430023670195,
+      "std": 1.1901967447036856,
+      "median": 24.31587517261505
+    }
+  },
+  "ci95": {
+    "hit@30": [
+      0.85,
+      1.0
+    ],
+    "recall@30": [
+      0.8,
+      1.0
+    ],
+    "recall@200": [
+      0.8,
+      1.0
+    ],
+    "ndcg@50": [
+      0.6348213403157181,
+      0.9021911875419425
+    ],
+    "map@30": [
+      0.5574999999999999,
+      0.875
+    ],
+    "map@200": [
+      0.5574999999999999,
+      0.875
+    ],
+    "retrieval_time_s": [
+      24.337614196240903,
+      25.36315791070461
+    ],
+    "coarse_time_s": [
+      0.0,
+      0.0
+    ],
+    "rerank_time_s": [
+      24.337614196240903,
+      25.36315791070461
+    ]
+  },
+  "E_1_over_R": 0.85,
+  "criterion1_upper_points": 15.000000000000002
+}

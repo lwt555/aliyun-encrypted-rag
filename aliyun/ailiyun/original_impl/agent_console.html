@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 开发者控制台 — PriRAG Sentinel</title>
+<style>
+:root{--role:#3b82f6;--bg:#f5f6f8;--bg2:#fff;--brand:#0f6e56;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--t1:#1a202c;--t2:#6b7280;--t3:#9ca3af;--b1:#e5e7eb;--b2:#d1d5db}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:15px;line-height:1.6}
+
+.topbar{display:flex;align-items:center;padding:0 28px;height:60px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100;gap:20px}
+.topbar .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--t1)}
+.topbar .logo .hex{width:22px;height:22px;background:var(--role);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex-shrink:0}
+.topbar .logo span{color:var(--role)}
+.topbar .nav{display:flex;gap:4px;flex:1}
+.topbar .nav button{padding:8px 16px;border:none;background:transparent;color:var(--t2);font-size:14px;border-radius:8px;cursor:pointer;transition:.2s;font-weight:500;font-family:inherit}
+.topbar .nav button:hover{background:rgba(59,130,246,.08);color:var(--role)}
+.topbar .nav button.on{background:rgba(59,130,246,.12);color:var(--role);font-weight:600}
+.topbar .topr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--t2)}
+.topbar .topr .badge{padding:5px 12px;border-radius:14px;font-size:12px;font-family:'Cascadia Code','Consolas',monospace;background:rgba(59,130,246,.1);color:var(--role);border:1px solid rgba(59,130,246,.25)}
+.logout-btn{background:none;border:1px solid var(--b2);color:var(--t2);padding:5px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-family:inherit}
+
+.container{max-width:1140px;margin:0 auto;padding:28px 24px}
+.page{display:none}
+.page.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:22px;margin-bottom:20px}
+.ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--t1)}
+.ct::before{content:'';width:3px;height:18px;background:var(--role);border-radius:2px}
+
+/* Form */
+.form-row{display:flex;gap:14px;margin-bottom:14px}
+.form-row>*{flex:1}
+.f-lbl{font-size:11px;color:var(--t3);margin-bottom:4px;font-weight:600}
+.f-inp,.f-sel{padding:11px 14px;border:1px solid var(--b1);border-radius:9px;background:var(--bg);color:var(--t1);font-size:14px;font-family:'Cascadia Code','Consolas',monospace;outline:none;width:100%;transition:.2s}
+.f-inp:focus,.f-sel:focus{border-color:var(--role)}
+.f-sel{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:34px}
+
+/* Agent/Asset grids */
+.agent-grid,.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.agent-card,.asset-card{cursor:pointer;border:2px solid var(--b1);border-radius:12px;padding:16px;transition:all .2s;position:relative}
+.agent-card:hover,.asset-card:hover{border-color:var(--b2);transform:translateY(-1px)}
+.agent-card.sel{border-color:var(--role);background:rgba(59,130,246,.03)}
+.agent-card.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-weight:700;color:var(--role)}
+.asset-card.sel{border-color:var(--warning);background:rgba(245,158,11,.03)}
+.asset-card.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-weight:700;color:var(--warning)}
+.ac-ic{font-size:30px;margin-bottom:6px}
+.ac-name{font-weight:700;font-size:14px;color:var(--t1)}
+.ac-meta{font-size:11px;color:var(--t3);margin-top:2px}
+.as-name{font-weight:600;font-size:13px;color:var(--t1);margin-bottom:4px}
+.as-policy{font-size:10px;color:var(--warning);font-family:'Cascadia Code','Consolas',monospace;background:rgba(245,158,11,.08);padding:3px 7px;border-radius:5px;display:inline-block;margin-top:2px}
+
+/* Pipeline */
+.pipeline{display:flex;align-items:center;gap:0;background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:10px 12px;margin-bottom:18px;overflow-x:auto}
+.ps{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:7px;transition:.4s;min-width:100px;flex-shrink:0;opacity:.35}
+.ps.active{opacity:1;background:rgba(59,130,246,.06)}
+.ps.done{opacity:.85}
+.ps.fail{opacity:.85}
+.ps-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid var(--b2);color:var(--t3);background:var(--bg);transition:.4s;flex-shrink:0}
+.ps.active .ps-num{border-color:var(--role);color:var(--role);background:rgba(59,130,246,.1)}
+.ps.done .ps-num{background:var(--role);color:#fff;border-color:var(--role)}
+.ps.fail .ps-num{background:var(--danger);color:#fff;border-color:var(--danger)}
+.ps-label{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap}
+.arrow{color:var(--b2);font-size:16px;flex-shrink:0;margin:0 2px}
+
+/* Verdict */
+.verdict-hero{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:14px;margin-bottom:16px}
+.verdict-hero.granted{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.3)}
+.verdict-hero.denied{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.3)}
+.verdict-hero .v-icon{font-size:40px;flex-shrink:0}
+.verdict-hero .v-title{font-size:18px;font-weight:700;margin-bottom:2px}
+.verdict-hero.granted .v-title{color:var(--success)}
+.verdict-hero.denied .v-title{color:var(--danger)}
+.verdict-hero .v-sub{font-size:12px;color:var(--t2)}
+.verdict-hero .v-badge{font-size:13px;font-weight:700;padding:6px 16px;border-radius:16px;font-family:monospace}
+.verdict-hero.granted .v-badge{background:var(--success);color:#fff}
+.verdict-hero.denied .v-badge{background:var(--danger);color:#fff}
+
+/* Clause */
+.clause-row{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:10px 14px;margin-bottom:7px;font-family:'Cascadia Code','Consolas',monospace;font-size:13px;transition:all .35s;opacity:.35;transform:translateX(-6px)}
+.clause-row.shown{opacity:1;transform:translateX(0)}
+.clause-row.pass{border-color:rgba(16,185,129,.35)}
+.clause-row.fail{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.03)}
+.clause-mark{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.clause-row.pass .clause-mark{background:rgba(16,185,129,.15);color:var(--success);border:1px solid rgba(16,185,129,.3)}
+.clause-row.fail .clause-mark{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.3)}
+.clause-expr{flex:1;color:var(--t1)}
+.clause-actual{color:var(--t3);font-size:11px}
+
+/* Cred match */
+.cred-tag{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:16px;font-size:12px;margin:3px;font-weight:500}
+.cred-match{background:rgba(16,185,129,.12);color:var(--success);border:2px solid rgba(16,185,129,.4)}
+.cred-miss{background:rgba(239,68,68,.06);color:var(--danger);border:2px dashed rgba(239,68,68,.35)}
+
+/* Chat */
+.chat-container{background:var(--bg2);border:2px solid var(--role);border-radius:14px;margin-top:16px;overflow:hidden}
+.chat-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(59,130,246,.06);border-bottom:1px solid rgba(59,130,246,.12)}
+.chat-header .ch-icon{font-size:24px}
+.chat-header .ch-title{font-weight:700;font-size:14px;color:var(--role)}
+.chat-header .ch-badge{font-size:11px;background:rgba(16,185,129,.15);color:var(--success);padding:2px 10px;border-radius:10px;font-weight:600;margin-left:auto}
+.chat-messages{padding:16px;max-height:500px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.chat-msg{display:flex;gap:10px;animation:msgIn .4s ease}
+.chat-msg.user{flex-direction:row-reverse}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.chat-avatar{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chat-msg.agent .chat-avatar{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3)}
+.chat-msg.user .chat-avatar{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3)}
+.chat-bubble{max-width:75%;padding:12px 16px;border-radius:12px;line-height:1.7;font-size:14px}
+.chat-msg.agent .chat-bubble{background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.12);border-top-left-radius:4px}
+.chat-msg.user .chat-bubble{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);border-top-right-radius:4px}
+.chat-deny{text-align:center;padding:20px;color:var(--danger)}
+.chat-deny .cd-icon{font-size:40px;margin-bottom:6px}
+.chat-deny .cd-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.chat-deny .cd-msg{font-size:12px;color:var(--t2)}
+
+/* Key card */
+.key-card{background:#0f0b1a;border:1px solid rgba(59,130,246,.4);border-radius:12px;padding:20px 24px;margin-top:14px}
+.key-card .key-label{font-size:10px;color:#8b8f9a;margin-bottom:6px}
+.key-card .key-value{font-size:18px;color:#60a5fa;font-weight:700;font-family:'Cascadia Code','Consolas',monospace;word-break:break-all}
+.key-card .key-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#6b6678;font-family:'Cascadia Code','Consolas',monospace}
+.key-card .copy-btn{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);color:#60a5fa;padding:5px 12px;border-radius:7px;cursor:pointer;font-size:11px;font-family:'Cascadia Code','Consolas',monospace;transition:.2s}
+.key-card .copy-btn:hover{background:rgba(59,130,246,.25)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:none;font-family:inherit}
+.btn-primary{background:var(--role);color:#fff;}
+.btn-primary:hover{background:#2563eb;}
+.btn-outline{background:transparent;border:1px solid var(--b2);color:var(--t2)}
+.btn-outline:hover{border-color:var(--role);color:var(--role)}
+.btn-sm{padding:6px 13px;font-size:11px}
+.btn-danger{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:var(--danger)}
+
+/* Login */
+.login-wrap{max-width:800px;margin:40px auto}
+.login-avatar{text-align:center;margin-bottom:28px}
+.login-avatar .la-icon{font-size:56px;margin-bottom:10px}
+.login-avatar .la-title{font-size:22px;font-weight:800;margin-bottom:4px;color:var(--t1)}
+.login-avatar .la-sub{font-size:14px;color:var(--t2)}
+
+/* Section label */
+.section-label{font-size:11px;font-weight:700;color:var(--role);padding:4px 0 8px;border-top:1px solid rgba(59,130,246,.1);margin-top:8px}
+
+/* Expand button */
+.expand-wrap{text-align:center;margin-top:10px}
+.expand-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:1px dashed var(--b2);border-radius:20px;background:transparent;color:var(--t2);font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit}
+.expand-btn:hover{border-color:var(--role);color:var(--role);background:rgba(59,130,246,.04)}
+.expand-btn .expand-arrow{transition:transform .3s;font-size:10px}
+.expand-btn.expanded .expand-arrow{transform:rotate(180deg)}
+.asset-grid.collapsed .asset-card:nth-child(n+4){display:none}
+
+/* Full Chat View */
+.chat-full{display:none;flex-direction:column;position:fixed;inset:0;background:#f8f9fb;z-index:1000;font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif}
+.chat-full.on{display:flex}
+.chat-full-header{display:flex;align-items:center;gap:14px;padding:0 24px;height:60px;background:#fff;border-bottom:1px solid var(--b1);flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.chat-full-header .cf-back{display:flex;align-items:center;gap:4px;padding:7px 14px;border:1px solid var(--b1);border-radius:8px;background:#fff;color:var(--t2);font-size:13px;cursor:pointer;transition:.2s;font-family:inherit;white-space:nowrap}
+.chat-full-header .cf-back:hover{border-color:var(--role);color:var(--role)}
+.chat-full-header .cf-title{flex:1;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--t1);min-width:0}
+.chat-full-header .cf-title .cf-agent-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25)}
+.chat-full-header .cf-asset-tag{font-size:11px;color:var(--t3);font-family:'Cascadia Code',monospace;background:var(--bg);padding:4px 10px;border-radius:6px;white-space:nowrap}
+.chat-full-header .cf-badge{font-size:11px;font-weight:600;padding:4px 12px;border-radius:12px;background:rgba(16,185,129,.12);color:var(--success);border:1px solid rgba(16,185,129,.3);white-space:nowrap}
+.chat-full-body{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+.chat-full-body .cf-date-divider{text-align:center;font-size:11px;color:var(--t3);font-family:'Cascadia Code',monospace;position:relative}
+.chat-full-body .cf-date-divider::before,.chat-full-body .cf-date-divider::after{content:'';position:absolute;top:50%;width:80px;height:1px;background:var(--b1)}
+.chat-full-body .cf-date-divider::before{left:50%;margin-left:-210px}
+.chat-full-body .cf-date-divider::after{right:50%;margin-right:-210px}
+.cf-msg{display:flex;gap:12px;animation:msgSlide .35s ease}
+.cf-msg.user{flex-direction:row-reverse}
+@keyframes msgSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cf-msg .cf-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cf-msg.agent .cf-avatar{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25)}
+.cf-msg.user .cf-avatar{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25)}
+.cf-msg .cf-bubble{max-width:72%;padding:14px 18px;border-radius:14px;line-height:1.8;font-size:14.5px;word-break:break-word}
+.cf-msg.agent .cf-bubble{background:#fff;border:1px solid var(--b1);border-top-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.cf-msg.user .cf-bubble{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);border-top-right-radius:4px}
+.cf-msg .cf-bubble .cf-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b1)}
+.cf-msg .cf-bubble .cf-src-tag{font-size:10px;font-family:'Cascadia Code',monospace;padding:3px 8px;border-radius:5px;background:rgba(59,130,246,.06);color:var(--role);cursor:pointer}
+.cf-msg .cf-bubble .cf-src-tag:hover{background:rgba(59,130,246,.14)}
+.cf-msg .cf-bubble .cf-encrypt-note{font-size:10px;color:var(--t3);margin-top:6px;display:flex;align-items:center;gap:4px}
+.cf-msg.user .cf-bubble .cf-time{font-size:10px;color:var(--t3);margin-top:4px;text-align:right}
+.cf-msg.agent .cf-bubble .cf-time{font-size:10px;color:var(--t3);margin-top:4px}
+.chat-full-input-wrap{flex-shrink:0;padding:14px 24px 18px;background:#fff;border-top:1px solid var(--b1)}
+.chat-full-input-wrap .cf-input-row{display:flex;gap:10px;align-items:flex-end;max-width:900px;margin:0 auto}
+.chat-full-input-wrap .cf-input{flex:1;padding:12px 16px;border:2px solid var(--b1);border-radius:12px;background:var(--bg);color:var(--t1);font-size:14px;font-family:inherit;outline:none;resize:none;min-height:46px;max-height:140px;transition:.2s;line-height:1.5}
+.chat-full-input-wrap .cf-input:focus{border-color:var(--role);box-shadow:0 0 14px rgba(59,130,246,.1)}
+.chat-full-input-wrap .cf-send{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:none;background:var(--role);color:#fff;font-size:18px;cursor:pointer;transition:.2s;flex-shrink:0}
+.chat-full-input-wrap .cf-send:hover{background:#2563eb;transform:scale(1.04)}
+.chat-full-input-wrap .cf-send:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.chat-full-input-wrap .cf-hint{text-align:center;font-size:10px;color:var(--t3);margin-top:7px;font-family:'Cascadia Code',monospace}
+
+/* DeepSeek-style thinking process */
+.cf-thinking{margin-bottom:10px;border:1px solid rgba(59,130,246,.2);border-radius:10px;overflow:hidden;background:rgba(59,130,246,.02)}
+.cf-thinking-toggle{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;font-size:12px;color:var(--t2);transition:.2s;user-select:none}
+.cf-thinking-toggle:hover{background:rgba(59,130,246,.04)}
+.cf-thinking-toggle .cf-think-icon{font-size:14px}
+.cf-thinking-toggle .cf-think-label{font-weight:600;color:var(--role);flex:1}
+.cf-thinking-toggle .cf-think-arrow{font-size:10px;transition:transform .3s;color:var(--t3)}
+.cf-thinking.open .cf-thinking-toggle .cf-think-arrow{transform:rotate(180deg)}
+.cf-thinking-content{display:none;padding:0 14px 14px;font-size:12.5px;color:var(--t2);line-height:1.75;font-family:'Cascadia Code',Consolas,monospace}
+.cf-thinking.open .cf-thinking-content{display:block}
+.cf-thinking-content .cf-think-line{padding:3px 0;border-left:2px solid rgba(59,130,246,.15);padding-left:12px;margin:2px 0}
+.cf-thinking-content .cf-think-line.done{color:var(--t3)}
+.cf-thinking-content .cf-think-line.cur{color:var(--role);border-left-color:var(--role);font-weight:500}
+
+/* Typewriter cursor */
+.cf-typing-wrap{position:relative}
+.cf-typing-cursor{display:inline-block;width:2px;height:1em;background:var(--role);margin-left:2px;animation:tcBlink .8s infinite;vertical-align:text-bottom}
+@keyframes tcBlink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* Answer source citations */
+.cf-answer-ref{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-family:'Cascadia Code',monospace;padding:2px 8px;border-radius:5px;background:rgba(16,185,129,.08);color:var(--success);cursor:pointer;vertical-align:middle;margin:0 2px;transition:.2s;text-decoration:none}
+.cf-answer-ref:hover{background:rgba(16,185,129,.18)}
+.cf-answer-ref::before{content:'📎';font-size:10px}
+
+@media(max-width:768px){.agent-grid,.asset-grid{grid-template-columns:1fr 1fr}.form-row{flex-direction:column}.chat-full-body{padding:16px;gap:14px}.cf-msg .cf-bubble{max-width:88%}.chat-full-body .cf-date-divider::before,.chat-full-body .cf-date-divider::after{width:40px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="hex"></div>PriRAG<span> Agent</span></div>
+  <div class="nav">
+    <button class="on" onclick="showTab('login')">登录 / 注册</button>
+    <button onclick="showTab('console')">越权拦截台</button>
+  </div>
+  <div class="topr">
+    <span class="badge" id="topAgent">未登录</span>
+    <button class="logout-btn" onclick="handleLogout()">注销</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ LOGIN / REGISTER ═══════════ -->
+<div class="page on" id="tab-login">
+  <div class="login-wrap">
+    <div class="login-avatar">
+      <div class="la-icon">🤖</div>
+      <div class="la-title">Agent 开发者控制台</div>
+      <div class="la-sub">注册 AI Agent，获取 CP-ABE 属性凭证</div>
+    </div>
+
+    <!-- Select/Register agent -->
+    <div id="loginForm">
+      <div class="card">
+        <div class="ct">① 选择已注册 Agent 或注册新 Agent</div>
+        <div class="agent-grid" id="loginAgentGrid"></div>
+        <div style="text-align:center;margin-top:12px;">
+          <button class="btn btn-outline" onclick="toggleRegister()" id="regToggleBtn">+ 注册新 Agent</button>
+        </div>
+      </div>
+
+      <div class="card" id="loginKeyCard">
+        <div class="ct">② 输入属性密钥</div>
+        <div style="display:flex;gap:12px;">
+          <input type="password" class="f-inp" id="loginSecret" placeholder="例: finops@fin#2024" style="flex:1;font-family:inherit;" onkeydown="if(event.keyCode===13)doLogin()">
+          <button class="btn btn-primary" onclick="doLogin()">验证凭证 · 接入</button>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:6px;">格式: agent名@部门缩写#年份</div>
+      </div>
+    </div>
+
+    <!-- Register form -->
+    <div id="registerForm" style="display:none;">
+      <div class="card">
+        <div class="ct">注册新 AI Agent</div>
+        <div class="section-label">身份 & 访问属性</div>
+        <div class="form-row">
+          <div><div class="f-lbl">Agent 名称</div><input class="f-inp" id="regName" placeholder="CodePilot 研发副驾体" style="font-family:inherit;"></div>
+          <div><div class="f-lbl">部门</div><select class="f-sel" id="regDept"><option value="财务">财务</option><option value="人力">人力</option><option value="研发" selected>研发</option><option value="法务">法务</option><option value="销售">销售</option><option value="审计">审计</option><option value="高管">高管</option></select></div>
+        </div>
+        <div class="form-row">
+          <div><div class="f-lbl">安全等级</div><select class="f-sel" id="regClearance"><option value="1">L1 公开</option><option value="2">L2 内部</option><option value="3" selected>L3 机密</option><option value="4">L4 绝密</option><option value="5">L5 核心</option></select></div>
+          <div><div class="f-lbl">项目权限 (可选)</div><input class="f-inp" id="regProject" placeholder="留空 = 无项目绑定" style="font-family:inherit;"></div>
+        </div>
+        <div class="section-label">LLM 供应商 & API 接入</div>
+        <div class="form-row">
+          <div><div class="f-lbl">供应商</div><select class="f-sel" id="regProvider" onchange="onProvChange()"><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option><option value="qwen">通义千问</option><option value="claude">Claude</option><option value="glm">智谱 GLM</option><option value="moonshot">Moonshot</option><option value="custom">自定义</option></select></div>
+          <div><div class="f-lbl">模型</div><select class="f-sel" id="regModel"></select></div>
+        </div>
+        <div class="form-row">
+          <div style="flex:2;"><div class="f-lbl">API Base URL</div><input class="f-inp" id="regApiBase" value="https://api.deepseek.com/v1" style="font-family:inherit;"></div>
+          <div><div class="f-lbl">API Key</div><input class="f-inp" type="password" id="regApiKey" placeholder="sk-..." style="font-family:inherit;"></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:4px;">
+          <button class="btn btn-primary" onclick="doRegister()">注册 Agent · 签发凭证</button>
+          <button class="btn btn-outline" onclick="toggleRegister()">取消</button>
+        </div>
+        <div id="regResult"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ INTERCEPTION CONSOLE ═══════════ -->
+<div class="page" id="tab-console">
+  <div style="text-align:center;padding:24px 0 16px;">
+    <h1 style="font-size:22px;font-weight:800;margin-bottom:4px;">越权拦截台 <span style="color:var(--role);">/ ACCESS GATE</span></h1>
+    <p style="font-size:14px;color:var(--t2);">Agent × 资产组合 → 密码学裁决</p>
+  </div>
+
+  <div class="pipeline" id="pipelineBar">
+    <div class="ps active" data-ps="1"><div class="ps-num">1</div><div class="ps-label">身份验证</div></div>
+    <div class="arrow">▸</div>
+    <div class="ps" data-ps="2"><div class="ps-num">2</div><div class="ps-label">策略求值</div></div>
+    <div class="arrow">▸</div>
+    <div class="ps" data-ps="3"><div class="ps-num">3</div><div class="ps-label">密态检索</div></div>
+    <div class="arrow">▸</div>
+    <div class="ps" data-ps="4"><div class="ps-num">4</div><div class="ps-label">裁决/应答</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">① 选择目标知识资产</div>
+    <div class="asset-grid collapsed" id="consoleAssets"></div>
+    <div class="expand-wrap">
+      <button class="expand-btn" id="expandAssetsBtn" onclick="toggleAssetsExpand()">
+        <span id="expandAssetsLabel">展开全部资产 (共 <b id="expandAssetsCount">384</b> 项)</span>
+        <span class="expand-arrow">▼</span>
+      </button>
+    </div>
+
+    <div class="section-label">② 自然语言查询</div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <textarea class="f-inp" id="consoleQuery" rows="2" style="flex:1;resize:vertical;font-family:inherit;"></textarea>
+      <button class="btn btn-primary" onclick="runConsole()" style="align-self:flex-end;white-space:nowrap;">▶ 发起请求</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:6px;font-size:12px;">
+      <span style="color:var(--t3);">当前组合：</span><span id="selAgentChip" style="color:var(--role);font-weight:600;"></span><span>→</span><span id="selAssetChip" style="color:var(--warning);font-weight:600;"></span>
+    </div>
+  </div>
+
+  <div id="consoleResult"></div>
+
+  <!-- 命中/缺失可视化 -->
+  <div class="card">
+    <div class="ct">属性匹配 · 命中/缺失</div>
+    <div id="credMatch"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">本会话访问记录</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;" id="sessionLogTable">
+      <thead><tr style="text-align:left;font-size:10px;color:var(--t3);border-bottom:2px solid var(--b1);"><th style="padding:8px 10px;">时间</th><th style="padding:8px 10px;">Agent</th><th style="padding:8px 10px;">资产</th><th style="padding:8px 10px;">裁决</th></tr></thead>
+      <tbody id="sessionLog"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ FULL CHAT VIEW (DeepSeek-style) ═══════════ -->
+<div class="chat-full" id="chatFullView">
+  <div class="chat-full-header">
+    <button class="cf-back" onclick="closeChatView()" title="返回越权拦截台">← 返回控制台</button>
+    <div class="cf-title">
+      <div class="cf-agent-icon" id="cfAgentIcon">🤖</div>
+      <span id="cfAgentName">Agent</span>
+    </div>
+    <span class="cf-asset-tag" id="cfAssetTag">📄 资产</span>
+    <span class="cf-badge">🔓 已授权 · 加密对话</span>
+  </div>
+  <div class="chat-full-body" id="chatFullBody">
+    <!-- Messages rendered by JS -->
+  </div>
+  <div class="chat-full-input-wrap">
+    <div class="cf-input-row">
+      <textarea class="cf-input" id="cfInput" rows="1" placeholder="输入追问内容，基于已授权的加密知识库..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendFollowUp()}"></textarea>
+      <button class="cf-send" id="cfSendBtn" onclick="sendFollowUp()" title="发送">➤</button>
+    </div>
+    <div class="cf-hint">🔒 端侧加密 · 明文不出域 · 知识溯源可验证 · 按 Enter 发送，Shift+Enter 换行</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script src="../sentinel-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* XSS-safe HTML encoding */
+  function safeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ========== State ========== */
+  var selA = 0;
+  var selAst = 0;
+  var logged = false;
+  var currentAgent = null;
+  var loginA = 0;
+  var showReg = false;
+
+  /* ========== Provider data ========== */
+  var PROVIDER_MODELS = {
+    deepseek: [{ v: 'deepseek-v3', n: 'DeepSeek-V3' }, { v: 'deepseek-r1', n: 'DeepSeek-R1' }],
+    openai: [{ v: 'gpt-4o', n: 'GPT-4o' }, { v: 'gpt-4o-mini', n: 'GPT-4o-mini' }],
+    qwen: [{ v: 'qwen-max', n: 'Qwen-Max' }, { v: 'qwen-plus', n: 'Qwen-Plus' }],
+    claude: [{ v: 'claude-sonnet-4-6', n: 'Claude Sonnet 4.6' }, { v: 'claude-opus-4-8', n: 'Claude Opus 4.8' }],
+    glm: [{ v: 'glm-4-plus', n: 'GLM-4-Plus' }],
+    moonshot: [{ v: 'moonshot-v1-128k', n: 'Moonshot v1-128K' }],
+    custom: [{ v: 'custom', n: '自定义模型' }]
+  };
+  var PROVIDER_URLS = {
+    deepseek: 'https://api.deepseek.com/v1',
+    openai: 'https://api.openai.com/v1',
+    qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    claude: 'https://api.anthropic.com/v1',
+    glm: 'https://open.bigmodel.cn/api/paas/v4',
+    moonshot: 'https://api.moonshot.cn/v1',
+    custom: ''
+  };
+
+  function onProvChange() {
+    var p = document.getElementById('regProvider').value;
+    var models = PROVIDER_MODELS[p] || [];
+    var sel = document.getElementById('regModel');
+    var html = '';
+    for (var i = 0; i < models.length; i++) {
+      html += '<option value="' + models[i].v + '">' + models[i].n + '</option>';
+    }
+    sel.innerHTML = html;
+    document.getElementById('regApiBase').value = PROVIDER_URLS[p] || '';
+  }
+  window.onProvChange = onProvChange;
+
+  /* ========== Navigation ========== */
+  function showTab(t) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('on');
+    document.getElementById('tab-' + t).classList.add('on');
+    var btns = document.querySelectorAll('.nav button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('on', btns[j].textContent.indexOf(t === 'login' ? '登录' : '越权') !== -1);
+    }
+    if (t === "console" && currentAgent) initConsole();
+  }
+  window.showTab = showTab;
+
+  /* ========== Login Agents ========== */
+  function initLoginAgents() {
+    var grid = document.getElementById('loginAgentGrid');
+    if (!grid) return;
+    var agents = window.AGENTS;
+    var html = '';
+    for (var i = 0; i < agents.length; i++) {
+      var a = agents[i];
+      html += '<div class="agent-card' + (i === 0 ? ' sel' : '') + '" onclick="selectLoginAgent(' + i + ')">';
+      html += '<div class="ac-ic">' + a.ic + '</div>';
+      html += '<div class="ac-name">' + safeHtml(a.n) + '</div>';
+      html += '<div class="ac-meta">' + safeHtml(a.dept) + ' · L' + a.clr + (a.proj ? ' · ' + safeHtml(a.proj) : '') + '</div>';
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function selectLoginAgent(i) {
+    loginA = i;
+    var cards = document.querySelectorAll('#loginAgentGrid .agent-card');
+    for (var j = 0; j < cards.length; j++) cards[j].classList.toggle('sel', j === i);
+    document.getElementById('loginSecret').value = '';
+  }
+  window.selectLoginAgent = selectLoginAgent;
+
+  function doLogin() {
+    var agents = window.AGENTS;
+    var a = agents[loginA];
+    var secret = document.getElementById('loginSecret').value.trim();
+    if (!secret) { window.toast('请输入属性密钥', 'deny'); return; }
+
+    /* 本地回退 */
+    if (a.secret === secret) {
+      currentAgent = a;
+      sessionStorage.setItem('agent_fid', a.fid);
+      document.getElementById('topAgent').textContent = a.ic + ' ' + a.n + ' · L' + a.clr;
+      window.toast('验证通过 · 已接入 · 请点击「越权拦截台」进入', 'allow');
+      // 停留在登录页，用户手动点击「越权拦截台」进入
+      return;
+    }
+    window.toast('密钥验证失败', 'deny');
+  }
+  window.doLogin = doLogin;
+
+  function handleLogout() {
+    currentAgent = null;
+    sessionStorage.clear();
+    document.getElementById('topAgent').textContent = '未登录';
+    showTab('login');
+    initLoginAgents();
+  }
+  window.handleLogout = handleLogout;
+
+  /* ========== Registration ========== */
+  function toggleRegister() {
+    showReg = !showReg;
+    document.getElementById('registerForm').style.display = showReg ? 'block' : 'none';
+    document.getElementById('loginForm').style.display = showReg ? 'none' : 'block';
+    document.getElementById('regToggleBtn').textContent = showReg ? '返回登录' : '+ 注册新 Agent';
+    if (showReg) onProvChange();
+  }
+  window.toggleRegister = toggleRegister;
+
+  function doRegister() {
+    var name = document.getElementById('regName').value.trim();
+    var dept = document.getElementById('regDept').value;
+    var clr = parseInt(document.getElementById('regClearance').value);
+    var proj = document.getElementById('regProject').value.trim() || null;
+    var provider = document.getElementById('regProvider').value;
+    var model = document.getElementById('regModel').value;
+    var apiBaseEl = document.getElementById('regApiBase');
+    var apiBase = apiBaseEl ? apiBaseEl.value.trim() : '';
+    var apiKeyEl = document.getElementById('regApiKey');
+    var apiKey = apiKeyEl ? apiKeyEl.value.trim() : '';
+    if (!name || !apiBase || !apiKey) { window.toast('请填写完整信息', 'deny'); return; }
+
+    var shortDept = { '财务': 'fin', '人力': 'hr', '研发': 'rd', '法务': 'law', '销售': 'sales', '审计': 'audit', '高管': 'exec' }[dept] || dept.toLowerCase();
+    var fid = '0x';
+    for (var i = 0; i < 4; i++) fid += Math.floor(Math.random() * 65536).toString(16);
+    fid = fid.substring(0, 10) + '...' + Math.floor(Math.random() * 65536).toString(16).substring(0, 4);
+
+    var abeKey = name.toLowerCase().replace(/\s+/g, '') + '@' + shortDept + '#' + (2024 + clr);
+
+    var provName = { deepseek: 'DeepSeek', openai: 'OpenAI', qwen: '通义千问', claude: 'Claude', glm: '智谱GLM', moonshot: 'Moonshot', custom: '自定义' }[provider] || provider;
+
+    var agent = { n: name, sub: dept + '·L' + clr + (proj ? '·' + proj : ''), ic: '🤖', dept: dept, role: '自定义', clr: clr, proj: proj, fid: fid, secret: abeKey, provider: provider, model: model, apiBase: apiBase, apiToken: 'vprag_' + Math.random().toString(36).substring(2, 34) };
+    window.AGENTS.push(agent);
+
+    var r = document.getElementById('regResult');
+    r.innerHTML = '<div class="key-card"><div class="key-label">Agent 注册完成 · 凭证已签发</div><div style="margin-top:6px;"><div style="font-size:10px;color:#8b8f9a;margin-bottom:3px;">CP-ABE 属性密钥</div><div class="key-value">' + safeHtml(abeKey) + '</div></div><div class="key-meta"><span>FID: ' + safeHtml(fid) + '</span><span>部门: ' + safeHtml(dept) + '</span><span>密级: L' + clr + '</span>' + (proj ? '<span>项目: ' + safeHtml(proj) + '</span>' : '') + '</div><div style="margin-top:10px;font-size:12px;color:#c9d1d9;">LLM: ' + safeHtml(provName) + ' / ' + safeHtml(model) + ' · API Key 已加密存储</div></div>';
+
+    initLoginAgents();
+    window.toast('Agent 已注册 · 密钥: ' + abeKey, 'allow');
+  }
+  window.doRegister = doRegister;
+
+  /* ========== Console ========== */
+  function initConsole() {
+    // Agent 已在登录时确定，不需要再选择
+    selAst = 0;
+    var assets = window.ASSETS;
+    var as2 = document.getElementById('consoleAssets');
+    var html2 = '';
+    for (var j = 0; j < assets.length; j++) {
+      var s = assets[j];
+      var clauseText = '';
+      for (var k = 0; k < s.clauses.length; k++) {
+        clauseText += (k > 0 ? ' ∧ ' : '') + s.clauses[k].t;
+      }
+      html2 += '<div class="asset-card' + (j === selAst ? ' sel' : '') + '" onclick="selAsset(' + j + ')"><div style="font-size:24px;margin-bottom:4px;">' + s.ic + '</div><div class="as-name">' + safeHtml(s.n) + '</div><div class="as-policy">' + safeHtml(clauseText) + '</div></div>';
+    }
+    as2.innerHTML = html2;
+    // 展开按钮计数保持固定值 384
+    // 保持折叠状态（默认显示前3个）
+    as2.classList.add('collapsed');
+    assetsExpanded = false;
+    var expandBtn = document.getElementById('expandAssetsBtn');
+    var expandLabel = document.getElementById('expandAssetsLabel');
+    if (expandBtn) expandBtn.classList.remove('expanded');
+    if (expandLabel) expandLabel.innerHTML = "展开全部资产 (共 <b>384</b> 项)";
+    // 不再自动填充默认查询，由用户自行输入
+    document.getElementById('consoleQuery').value = '';
+    syncChips();
+    renderCredMatch();
+  }
+
+  function selAgent(i) {
+    // Agent 已由登录确定，不再支持切换
+  }
+  window.selAgent = selAgent;
+
+  function selAsset(i) {
+    selAst = i;
+    var cards = document.querySelectorAll('#consoleAssets .asset-card');
+    for (var j = 0; j < cards.length; j++) cards[j].classList.toggle('sel', j === i);
+    // 切换资产不覆盖用户已输入的查询
+    syncChips();
+  }
+  window.selAsset = selAsset;
+
+  /* 资产展开/收起 */
+  var assetsExpanded = false;
+  function toggleAssetsExpand() {
+    assetsExpanded = !assetsExpanded;
+    var grid = document.getElementById('consoleAssets');
+    var btn = document.getElementById('expandAssetsBtn');
+    var label = document.getElementById('expandAssetsLabel');
+    if (assetsExpanded) {
+      grid.classList.remove('collapsed');
+      btn.classList.add('expanded');
+      label.innerHTML = "收起资产列表 (共 <b>384</b> 项)";
+    } else {
+      grid.classList.add('collapsed');
+      btn.classList.remove('expanded');
+      label.innerHTML = "展开全部资产 (共 <b>384</b> 项)";
+    }
+  }
+  window.toggleAssetsExpand = toggleAssetsExpand;
+
+  function preset(asi) {
+    selAst = asi;
+    var cardsS = document.querySelectorAll('#consoleAssets .asset-card');
+    for (var k = 0; k < cardsS.length; k++) cardsS[k].classList.toggle('sel', k === asi);
+    document.getElementById('consoleQuery').value = window.ASSETS[asi].q;
+    syncChips();
+  }
+  window.preset = preset;
+
+  function syncChips() {
+    var a = currentAgent || window.AGENTS[0];
+    var s = window.ASSETS[selAst];
+    var clauseText = '';
+    for (var i = 0; i < s.clauses.length; i++) {
+      clauseText += (i > 0 ? ' ∧ ' : '') + s.clauses[i].t;
+    }
+    document.getElementById('selAgentChip').textContent = a.ic + ' ' + a.n + ' · ' + a.dept + '/L' + a.clr + (a.proj ? '/' + a.proj : '');
+    document.getElementById('selAssetChip').textContent = s.ic + ' ' + s.n + ' · ' + clauseText;
+    renderCredMatch();
+  }
+
+  /* 命中/缺失可视化 */
+  function renderCredMatch() {
+    var creds = window.SENTINEL ? window.SENTINEL.agentCreds : null;
+    if (!creds) return;
+    var el = document.getElementById('credMatch');
+    if (!el) return;
+    var held = creds.held || [];
+    var required = creds.required || [];
+
+    var html = '';
+    for (var i = 0; i < required.length; i++) {
+      var req = required[i];
+      var matched = false;
+      for (var j = 0; j < held.length; j++) {
+        if (held[j] === req) { matched = true; break; }
+      }
+      html += '<span class="cred-tag ' + (matched ? 'cred-match' : 'cred-miss') + '">' + (matched ? '✓ ' : '✗ ') + safeHtml(req) + '</span>';
+    }
+    html += '<div style="margin-top:8px;font-size:12px;color:' + (html.indexOf('cred-miss') !== -1 ? 'var(--danger)' : 'var(--success)') + ';">' + (html.indexOf('cred-miss') !== -1 ? '存在属性缺失 → 密码学层面无法生成解密密钥' : '全部属性满足 → 可解密') + '</div>';
+    el.innerHTML = html;
+  }
+
+  /* ========== Pipeline ========== */
+  function resetPipeline(activeStep) {
+    var steps = document.querySelectorAll('#pipelineBar .ps');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.remove('active', 'done', 'fail');
+      if (i < activeStep - 1) steps[i].classList.add('done');
+      else if (i === activeStep - 1) steps[i].classList.add('active');
+    }
+  }
+
+  function advancePipeline(step, isFail) {
+    return new Promise(function (resolve) {
+      var ps = document.querySelector('#pipelineBar .ps[data-ps="' + step + '"]');
+      if (!ps) { resolve(); return; }
+      ps.classList.remove('active');
+      if (isFail) ps.classList.add('fail');
+      ps.classList.add('done');
+      var next = document.querySelector('#pipelineBar .ps[data-ps="' + (step + 1) + '"]');
+      if (next) next.classList.add('active');
+      setTimeout(resolve, 500 + Math.random() * 300);
+    });
+  }
+
+  function pipelineAllDone(isFail) {
+    var steps = document.querySelectorAll('#pipelineBar .ps');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.remove('active');
+      if (isFail && steps[i].getAttribute('data-ps') === '4') {
+        steps[i].classList.add('fail', 'done');
+      } else {
+        steps[i].classList.add('done');
+      }
+    }
+  }
+
+  function runConsole() {
+    if (!currentAgent) { window.toast('请先登录', 'deny'); showTab('login'); return; }
+    var a = currentAgent;
+    var s = window.ASSETS[selAst];
+
+    resetPipeline(1);
+    var out = document.getElementById('consoleResult');
+    out.innerHTML = '<div class="card" style="text-align:center;padding:28px;"><div class="spinner" style="width:28px;height:28px;border:3px solid var(--b1);border-top-color:var(--role);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px;"></div><div style="font-size:13px;color:var(--t2);">正在建立加密通道 · 生成查询陷门...</div></div>';
+
+    /* Step 1: 身份验证 + 陷门生成 */
+    advancePipeline(1).then(function () {
+      out.innerHTML = '<div class="card" style="text-align:center;padding:28px;"><div class="spinner" style="width:28px;height:28px;border:3px solid var(--b1);border-top-color:var(--role);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px;"></div><div style="font-size:13px;color:var(--t2);">陷门已派发至联盟链 · 等待智能合约策略求值...</div></div>';
+
+      /* 尝试调用后端 API */
+      return tryApiSimulate(a, s).then(function(apiResult) {
+        if (apiResult) {
+          /* 后端返回结果，直接使用 */
+          return finishWithApiResult(a, s, apiResult);
+        }
+        /* API 不可用 → 本地求值 */
+        return finishWithLocalResult(a, s);
+      });
+    });
+  }
+  window.runConsole = runConsole;
+
+  function tryApiSimulate(a, s) {
+    return new Promise(function(resolve) {
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'http://localhost:8000/api/console/simulate', true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.timeout = 4000;
+        xhr.onload = function() {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try { resolve(JSON.parse(xhr.responseText)); } catch(e) { resolve(null); }
+          } else { resolve(null); }
+        };
+        xhr.onerror = function() { resolve(null); };
+        xhr.ontimeout = function() { resolve(null); };
+        xhr.send(JSON.stringify({
+          agent_fid: a.fid,
+          asset_id: 'asset_' + String(selAst + 1).padStart(3, '0'),
+          query_text: document.getElementById('consoleQuery').value
+        }));
+      } catch(e) { resolve(null); }
+    });
+  }
+
+  function finishWithApiResult(a, s, resp) {
+    var allow = resp.verdict === 'ACCESS GRANTED';
+    var clauses = (resp.evaluation && resp.evaluation.clauses) ? resp.evaluation.clauses.map(function(c) {
+      return { t: c.expression || c.t || '', pass: c.pass !== undefined ? c.pass : c.passed, act: c.actual || c.act || '' };
+    }) : [];
+    var reason = (resp.evaluation && resp.evaluation.reason) ? resp.evaluation.reason : '';
+    var steps = resp.steps || [];
+    var tx = resp.tx_hash || ('0x' + window.rnd(4) + '...' + window.rnd(2));
+    var stepsCount = allow ? 4 : (looksLikeBreach(resp) ? 6 : 4);
+
+    return advancePipeline(2, !allow).then(function() {
+      if (allow) {
+        return advancePipeline(3).then(function() { return advancePipeline(4); });
+      } else {
+        return advancePipeline(3, true).then(function() { return advancePipeline(4, true); });
+      }
+    }).then(function() {
+      pipelineAllDone(!allow);
+      if (allow) {
+        renderVerdict(a, s, allow, clauses, reason);
+      } else {
+        renderVerdictDeniedFull(a, s, clauses, reason, tx, resp);
+      }
+      renderCredMatch();
+      logSession(a, s, allow, reason, tx);
+    });
+  }
+
+  function finishWithLocalResult(a, s) {
+    var clauses = [];
+    for (var i = 0; i < s.clauses.length; i++) {
+      var c = s.clauses[i];
+      clauses.push({ t: c.t, pass: c.ok(a), act: c.act(a) });
+    }
+    var allow = s.comb === 'AND';
+    for (var j = 0; j < clauses.length; j++) {
+      if (s.comb === 'AND' && !clauses[j].pass) allow = false;
+      if (s.comb === 'OR' && clauses[j].pass) allow = true;
+    }
+    var fail = null;
+    for (var k = 0; k < clauses.length; k++) {
+      if (!clauses[k].pass) { fail = clauses[k]; break; }
+    }
+    var reasonMap = {};
+    reasonMap['部门'] = '跨部门越权';
+    reasonMap['密级'] = '密级跃升越权';
+    reasonMap['项目'] = '项目范围越权';
+    var reason = '越权访问';
+    if (fail) {
+      var keys = Object.keys(reasonMap);
+      for (var m = 0; m < keys.length; m++) {
+        if (fail.t.indexOf(keys[m]) !== -1) { reason = reasonMap[keys[m]]; break; }
+      }
+    }
+    var tx = '0x' + window.rnd(4) + '...' + window.rnd(2);
+
+    return advancePipeline(2, !allow).then(function () {
+      if (allow) {
+        return advancePipeline(3).then(function() { return advancePipeline(4); });
+      } else {
+        return advancePipeline(3, true).then(function() { return advancePipeline(4, true); });
+      }
+    }).then(function () {
+      pipelineAllDone(!allow);
+      if (allow) {
+        renderVerdict(a, s, allow, clauses, reason);
+      } else {
+        renderVerdictDeniedFull(a, s, clauses, reason, tx, null);
+      }
+      renderCredMatch();
+      logSession(a, s, allow, reason, tx);
+    });
+  }
+
+  function looksLikeBreach(resp) {
+    var e = resp.evaluation;
+    return e && e.reason && (e.reason.indexOf('越权') !== -1 || e.reason.indexOf('密级') !== -1);
+  }
+
+  function logSession(a, s, allow, reason, tx) {
+    var tb3 = document.getElementById('sessionLog');
+    if (!logged) { tb3.innerHTML = ''; logged = true; }
+    var now = new Date();
+    var timeStr = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ':' + ('0' + now.getSeconds()).slice(-2);
+    var row = document.createElement('tr');
+    row.innerHTML = '<td style="padding:6px 10px;border-bottom:1px solid var(--b1);">' + timeStr + '</td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);"><b>' + safeHtml(a.n) + '</b></td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);">' + safeHtml(s.n) + '</td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);"><span style="display:inline-block;padding:1px 8px;border-radius:8px;font-size:10px;font-weight:700;background:' + (allow ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)') + ';color:' + (allow ? 'var(--success)' : 'var(--danger)') + ';">' + (allow ? 'ALLOW' : 'DENY') + '</span></td></tr>';
+    tb3.insertBefore(row, tb3.firstChild);
+  }
+
+  /* 完整的越权拦截渲染（含后端返回的区块链存证信息） */
+  function renderVerdictDeniedFull(a, s, clauses, reason, tx, apiResp) {
+    var out = document.getElementById('consoleResult');
+
+    /* 步骤流程图 */
+    var stepLabels = [
+      ['1', '陷门生成', 'TKattr / TKcluster', 'done'],
+      ['2', '查询上链', 'Ty 广播至联盟链', 'done'],
+      ['3', '策略求值', "P' xor P = FAIL", 'deny'],
+      ['×', '越权拦截', reason, 'deny'],
+      ['⛓', '链上存证', 'BreachRecord → Block', 'chain']
+    ];
+
+    var stepHtml = stepLabels.map(function(s2) {
+      var cls = s2[3] === 'deny' ? 'cs-deny' : (s2[3] === 'chain' ? 'cs-ok' : 'cs-ok');
+      var iconCls = s2[3] === 'deny' ? 'fail' : (s2[3] === 'chain' ? 'chain' : 'ok');
+      return '<div class="cstep ' + cls + '" style="min-width:90px"><div class="cstep-c">' + s2[0] + '</div><div class="cstep-t" style="font-weight:700">' + s2[1] + '</div><div class="cstep-s">' + safeHtml(s2[2]) + '</div></div>';
+    }).join('<div class="cstep-arr">→</div>');
+
+    /* 策略子句逐项评估 */
+    var clauseHtml = '';
+    for (var i = 0; i < clauses.length; i++) {
+      var c = clauses[i];
+      clauseHtml += '<div class="clause-row ' + (c.pass ? 'pass' : 'fail') + ' shown"><span class="clause-mark">' + (c.pass ? '✓' : '✗') + '</span><span class="clause-expr">' + safeHtml(c.t) + '</span><span class="clause-actual">实际：' + safeHtml(c.act) + ' · ' + (c.pass ? '满足' : '不满足') + '</span></div>';
+    }
+
+    /* 区块链存证信息 */
+    var blockHeight = (apiResp && apiResp.block_height) ? apiResp.block_height : Math.floor(182440 + Math.random() * 60);
+    var blockTime = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    var breachLabel = reason.indexOf('密级') !== -1 ? '密级跃升越权' : (reason.indexOf('跨部门') !== -1 ? '跨部门越权' : '越权访问');
+    var blockHash = '0x' + window.rnd(32);
+
+    var html = '';
+    /* 裁决横幅 */
+    html += '<div class="verdict-hero denied"><div class="v-icon">🚫</div><div><div class="v-title">ACCESS DENIED · 越权拦截</div><div class="v-sub">' + safeHtml(a.n) + ' 不满足「' + safeHtml(s.n) + '」访问策略: ' + safeHtml(reason) + '</div></div><div class="v-badge">DENIED</div></div>';
+
+    /* 流程卡片 */
+    html += '<div class="card" style="margin-bottom:14px;">';
+    html += '<div class="ct dng" style="margin:0 0 14px 0;">拦截流程 · ' + a.ic + ' ' + safeHtml(a.n) + ' → ' + s.ic + ' ' + safeHtml(s.n) + '</div>';
+    html += '<div class="csteps" style="flex-wrap:wrap;gap:2px;margin-bottom:16px;">' + stepHtml + '</div>';
+
+    /* 策略子句 */
+    html += '<div style="font-size:11px;color:var(--t3);margin-bottom:8px;font-weight:700;">🔍 智能合约策略逐项求值 (CP-ABE)</div>';
+    html += '<div class="clauses" style="margin-bottom:14px;">' + clauseHtml + '</div>';
+
+    /* 拦截详情 */
+    html += '<div class="card dng" style="border:2px dashed rgba(239,68,68,.35);background:rgba(239,68,68,.03);padding:18px;margin-bottom:12px;">';
+    html += '<div style="font-weight:700;font-size:14px;color:var(--danger);margin-bottom:8px;">⛔ 密码级阻断详情</div>';
+    html += '<div style="font-size:12px;color:var(--t2);line-height:1.9;">';
+    html += '<b>拒绝原因：</b>' + safeHtml(breachLabel) + '<br>';
+    html += '<b>失败子句：</b>';
+    for (var i2 = 0; i2 < clauses.length; i2++) {
+      if (!clauses[i2].pass) {
+        html += safeHtml(clauses[i2].t) + ' → Agent: ' + safeHtml(clauses[i2].act) + '<br>';
+      }
+    }
+    html += '<b>CP-ABE 判定：</b>属性集不满足策略 → DEK 不可解封 → <span style="color:var(--danger);font-weight:700;">Agent 无法解密任何明文</span><br>';
+    html += '<b>AES-GCM 密文状态：</b><br>';
+    html += '<span style="font-family:Cascadia Code,monospace;font-size:10.5px;color:var(--t3);">a3 f9 7c 2e b1 d4 88 0f 6a c9 5e 1b 3d 77 e2 ... 【256-bit AES-GCM · DEK UNREACHABLE】</span><br>';
+    html += '<b>对比普通 RAG：</b><span style="color:var(--danger);">普通RAG先召回 → 后置过滤 → 可能泄向量相似度</span><br>';
+    html += '<span style="color:var(--success);">PriRAG：入口判权 → 越权请求无检索能力 → 零泄露</span>';
+    html += '</div></div>';
+
+    /* 区块链存证卡片 */
+    html += '<div class="card gold" style="border:1px solid var(--c3);background:rgba(154,125,0,.03);padding:16px;">';
+    html += '<div style="font-weight:700;font-size:13px;color:var(--c3);margin-bottom:10px;">⛓ 联盟链越权存证</div>';
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;font-family:Cascadia Code,monospace;">';
+    html += '<div><span style="color:var(--t3)">交易类型:</span> 🔴 breach (越权存证)</div>';
+    html += '<div><span style="color:var(--t3)">越权类别:</span> <span style="color:var(--danger)">' + safeHtml(breachLabel) + '</span></div>';
+    html += '<div><span style="color:var(--t3)">交易哈希:</span> <span style="color:var(--c2);font-size:10px;">' + safeHtml(tx) + '</span></div>';
+    html += '<div><span style="color:var(--t3)">区块高度:</span> <b style="color:var(--c3)">#' + blockHeight + '</b></div>';
+    html += '<div><span style="color:var(--t3)">共识协议:</span> PBFT · 7 节点</div>';
+    html += '<div><span style="color:var(--t3)">时间戳:</span> ' + blockTime + '</div>';
+    html += '<div><span style="color:var(--t3)">发起方:</span> ' + safeHtml(a.fid) + '</div>';
+    html += '<div><span style="color:var(--t3)">状态:</span> <span style="color:var(--success)">✓ Confirmed · Immutable</span></div>';
+    html += '</div>';
+    html += '<div style="margin-top:10px;padding:8px 12px;background:rgba(154,125,0,.06);border-radius:6px;font-size:10.5px;color:var(--t2);">';
+    html += '⛓ 本次越权事件已通过 PBFT 共识写入区块 #' + blockHeight + '，不可篡改、不可抵赖。审计方可凭交易哈希 ' + safeHtml(tx.substring(0, 14)) + '... 在链上审计台中回溯完整访问链路。';
+    html += '</div></div>';
+
+    html += '</div>'; /* /card */
+
+    /* 密文摘要 */
+    html += '<div class="card dng" style="margin-top:12px;text-align:center;padding:20px;">';
+    html += '<div style="font-size:32px;margin-bottom:6px;">🔒</div>';
+    html += '<div style="font-size:13px;color:var(--danger);font-weight:700;">系统仅返回不可读的 AES-GCM 密文摘要</div>';
+    html += '<div style="font-size:11px;color:var(--t3);margin-top:4px;font-family:Cascadia Code,monospace;">';
+    html += 'Agent 收到的响应: { "status": 403, "ciphertext": "a3 f9 7c 2e b1 d4 ...", "decryptable": false }<br>';
+    html += '→ 越权 Agent 不只是看不到答案，而是从检索入口就无法获得有效解密能力';
+    html += '</div></div>';
+
+    out.innerHTML = html;
+  }
+
+  /* 对话历史存储 */
+  var chatHistory = [];
+  var chatCurrentAgent = null;
+  var chatCurrentAsset = null;
+
+  function renderVerdict(a, s, allow, clauses, reason) {
+    var tx = '0x' + window.rnd(4) + '...' + window.rnd(2);
+    var queryText = document.getElementById('consoleQuery').value;
+
+    if (allow) {
+      /* === 授权通过 -> 切换为全屏 AI 对话界面 === */
+      chatCurrentAgent = a;
+      chatCurrentAsset = s;
+      var now = new Date();
+      var timeStr = now.getFullYear() + '-' + ('0'+(now.getMonth()+1)).slice(-2) + '-' + ('0'+now.getDate()).slice(-2) + ' ' + ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2);
+
+      // 初始化对话历史 — 包含 thinking 和 chunks
+      chatHistory = [
+        { role: 'user', text: queryText, time: timeStr },
+        { role: 'agent', text: s.ans, time: timeStr,
+          thinking: s.thinking || [],
+          sources: s.sources || s.clauses.map(function(c){ return { ref: c.t, score: 1 }; }),
+          chunks: s.chunks || [],
+          isNew: true }
+      ];
+
+      // 更新全屏聊天头部
+      document.getElementById('cfAgentIcon').textContent = a.ic;
+      document.getElementById('cfAgentName').textContent = a.n + ' · AI 安全对话';
+      document.getElementById('cfAssetTag').textContent = s.ic + ' ' + s.n;
+
+      // 显示全屏聊天视图（先显示骨架，再打字机展开）
+      document.getElementById('chatFullView').classList.add('on');
+      renderChatMessages();
+      document.getElementById('cfInput').value = '';
+      setTimeout(function(){ document.getElementById('cfInput').focus(); }, 500);
+
+      /* 策略子句展示在 consoleResult */
+      var clauseHtml = '';
+      for (var i = 0; i < clauses.length; i++) {
+        var c = clauses[i];
+        clauseHtml += '<div class="clause-row ' + (c.pass ? 'pass' : 'fail') + ' shown"><span class="clause-mark">' + (c.pass ? '✓' : '✗') + '</span><span class="clause-expr">' + safeHtml(c.t) + '</span><span class="clause-actual">实际：' + safeHtml(c.act) + ' · ' + (c.pass ? '满足' : '不满足') + '</span></div>';
+      }
+      document.getElementById('consoleResult').innerHTML = '<div class="verdict-hero granted"><div class="v-icon">✅</div><div><div class="v-title">ACCESS GRANTED · 授权放行</div><div class="v-sub">' + safeHtml(a.n) + ' 满足「' + safeHtml(s.n) + '」访问策略</div></div><div class="v-badge">放行</div></div><div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:14px;">裁决详情 · ' + a.ic + ' ' + safeHtml(a.n) + ' → ' + s.ic + ' ' + safeHtml(s.n) + '</div><div style="font-size:11px;color:var(--t3);margin-bottom:8px;">策略子句逐项评估</div>' + clauseHtml + '</div>';
+    } else {
+      /* === Access Denied === */
+      var out = document.getElementById('consoleResult');
+      var clauseHtml2 = '';
+      for (var j = 0; j < clauses.length; j++) {
+        var c2 = clauses[j];
+        clauseHtml2 += '<div class="clause-row ' + (c2.pass ? 'pass' : 'fail') + '" data-d="' + j + '"><span class="clause-mark">' + (c2.pass ? 'Y' : 'N') + '</span><span class="clause-expr">' + safeHtml(c2.t) + '</span><span class="clause-actual">Actual: ' + safeHtml(c2.act) + ' . ' + (c2.pass ? 'OK' : 'FAIL') + '</span></div>';
+      }
+
+      var verdictHtml2 = '<div class="verdict-hero denied"><div class="v-icon">X</div><div><div class="v-title">ACCESS DENIED</div><div class="v-sub">' + safeHtml(a.n) + ' denied for ' + safeHtml(s.n) + ': ' + safeHtml(reason) + '</div></div><div class="v-badge">DENIED</div></div>';
+
+      var contentHtml2 = '<div class="chat-container" style="border-color:rgba(239,68,68,.3)">';
+      contentHtml2 += '<div class="chat-header" style="background:rgba(239,68,68,.06);border-bottom-color:rgba(239,68,68,.15)"><div class="ch-icon">X</div><div class="ch-title" style="color:var(--danger);">Access Denied</div><div class="ch-badge" style="background:rgba(239,68,68,.15);color:var(--danger);">Blocked</div></div>';
+      contentHtml2 += '<div class="chat-messages">';
+      contentHtml2 += '<div class="chat-msg user"><div class="chat-avatar">User</div><div class="chat-bubble">' + safeHtml(queryText) + '</div></div>';
+      contentHtml2 += '<div class="chat-msg agent"><div class="chat-avatar">X</div><div class="chat-bubble" style="border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.03)"><b>ACCESS DENIED</b><br><br>Reason: ' + safeHtml(reason) + '<br><br>CP-ABE policy not satisfied. Decryption key cannot be derived.</div></div>';
+      contentHtml2 += '</div>';
+      contentHtml2 += '<div class="chat-deny"><div class="cd-icon">LOCKED</div><div class="cd-title">Session Terminated</div><div class="cd-msg">Breach event ' + tx + ' recorded on-chain</div></div>';
+      contentHtml2 += '</div>';
+
+      out.innerHTML = verdictHtml2 + '<div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:14px;">Verdict: ' + a.ic + ' ' + safeHtml(a.n) + ' -> ' + s.ic + ' ' + safeHtml(s.n) + '</div><div style="font-size:11px;color:var(--t3);margin-bottom:8px;">Clause Evaluation</div>' + clauseHtml2 + contentHtml2 + '</div>';
+
+      /* Animate */
+      setTimeout(function () {
+        var rows2 = out.querySelectorAll('.clause-row');
+        for (var ri = 0; ri < rows2.length; ri++) {
+          (function (r) { setTimeout(function () { r.classList.add('shown'); }, ri * 200); })(rows2[ri]);
+        }
+      }, 100);
+    }
+
+    /* Session log */
+    var tb3 = document.getElementById('sessionLog');
+    if (!logged) { tb3.innerHTML = ''; logged = true; }
+    var now2 = new Date();
+    var timeStr2 = ('0' + now2.getHours()).slice(-2) + ':' + ('0' + now2.getMinutes()).slice(-2) + ':' + ('0' + now2.getSeconds()).slice(-2);
+    var row2 = document.createElement('tr');
+    row2.innerHTML = '<td style="padding:6px 10px;border-bottom:1px solid var(--b1);">' + timeStr2 + '</td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);"><b>' + safeHtml(a.n) + '</b></td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);">' + safeHtml(s.n) + '</td><td style="padding:6px 10px;border-bottom:1px solid var(--b1);"><span style="display:inline-block;padding:1px 8px;border-radius:8px;font-size:10px;font-weight:700;background:' + (allow ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)') + ';color:' + (allow ? 'var(--success)' : 'var(--danger)') + ';">' + (allow ? 'ALLOW' : 'DENY') + '</span></td></tr>';
+    tb3.insertBefore(row2, tb3.firstChild);
+
+    window.toast(allow ? 'OK: AI Secure Chat' : 'DENIED: ' + reason, allow ? 'allow' : 'deny');
+  }
+
+  /* Render chat messages — 思考过程 + 打字机 + 引用溯源 */
+  function renderChatMessages() {
+    var body = document.getElementById('chatFullBody');
+    if (!body) return;
+    var html = '<div class="cf-date-divider">🔐 ' + (chatHistory[0] ? chatHistory[0].time : '') + ' · CP-ABE 加密安全通道已建立</div>';
+    for (var i = 0; i < chatHistory.length; i++) {
+      var msg = chatHistory[i];
+      if (msg.role === 'user') {
+        html += '<div class="cf-msg user"><div class="cf-avatar">👤</div><div class="cf-bubble">' + safeHtml(msg.text) + '<div class="cf-time">' + safeHtml(msg.time || '') + '</div></div></div>';
+      } else {
+        var msgId = 'cf-msg-' + i;
+        html += '<div class="cf-msg agent" id="' + msgId + '"><div class="cf-avatar">' + (chatCurrentAgent ? chatCurrentAgent.ic : '🤖') + '</div><div class="cf-bubble">';
+        // 思考过程 (DeepSeek 风格)
+        if (msg.thinking && msg.thinking.length) {
+          html += '<div class="cf-thinking' + (msg.isNew ? '' : ' open') + '">';
+          html += '<div class="cf-thinking-toggle" onclick="var p=this.parentElement;p.classList.toggle(\'open\')">';
+          html += '<span class="cf-think-icon">🧠</span>';
+          html += '<span class="cf-think-label">思考过程 · ' + msg.thinking.length + ' 步</span>';
+          html += '<span class="cf-think-arrow">▼</span></div>';
+          html += '<div class="cf-thinking-content">';
+          for (var t = 0; t < msg.thinking.length; t++) {
+            html += '<div class="cf-think-line' + (t === msg.thinking.length - 1 ? ' cur' : ' done') + '">' + safeHtml(msg.thinking[t]) + '</div>';
+          }
+          html += '</div></div>';
+        }
+        // 正文
+        if (msg.answerHtml) {
+          html += msg.answerHtml;
+        } else if (msg.isNew) {
+          // 打字机占位
+          html += '<div class="cf-typing-wrap" id="' + msgId + '-text">' + safeHtml(msg.text.substring(0, 2)) + '<span class="cf-typing-cursor"></span></div>';
+        } else {
+          // 已完成的回答（从追问来的）
+          html += '<div>' + safeHtml(msg.text) + '</div>';
+        }
+        // 知识块溯源
+        if (msg.chunks && msg.chunks.length) {
+          html += '<div class="cf-sources" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--b1);">';
+          html += '<div style="font-size:10px;color:var(--t3);margin-bottom:6px;font-weight:600;">📚 引用知识块</div>';
+          for (var ch = 0; ch < msg.chunks.length; ch++) {
+            var chunk = msg.chunks[ch];
+            html += '<div class="cf-src-tag" style="display:block;padding:6px 10px;margin-bottom:4px;cursor:default;text-align:left;font-size:11px;line-height:1.5;max-width:100%;white-space:normal;" title="相关性: ' + (chunk.score * 100).toFixed(1) + '%">';
+            html += '<span style="color:var(--success)">' + (chunk.id || ('[chunk_' + ch + ']')) + '</span> · ' + safeHtml(chunk.text.substring(0, 120)) + (chunk.text.length > 120 ? '...' : '');
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+        // 来源标注
+        if (msg.sources && msg.sources.length) {
+          html += '<div style="margin-top:10px;font-size:10px;color:var(--t3);">📎 以上内容引自：';
+          for (var sr = 0; sr < msg.sources.length; sr++) {
+            html += '<span class="cf-answer-ref">' + safeHtml(msg.sources[sr].ref) + '</span> ';
+          }
+          html += '</div>';
+        }
+        html += '<div class="cf-time" style="margin-top:6px;">' + safeHtml(msg.time || '') + '</div>';
+        html += '</div></div>';
+      }
+    }
+    body.innerHTML = html;
+    setTimeout(function(){ body.scrollTop = body.scrollHeight; }, 50);
+
+    // 打字机动画：逐个展开最新 agent 消息的文本
+    for (var mi = 0; mi < chatHistory.length; mi++) {
+      if (chatHistory[mi].role === 'agent' && chatHistory[mi].isNew) {
+        startTypewriter(mi, chatHistory[mi].text);
+        chatHistory[mi].isNew = false;
+      }
+    }
+  }
+
+  /* 打字机动画 */
+  function startTypewriter(msgIndex, fullText) {
+    var targetId = 'cf-msg-' + msgIndex + '-text';
+    var el = document.getElementById(targetId);
+    if (!el || !fullText) return;
+    var pos = 1;
+    var speed = 18 + Math.random() * 14; // 18-32ms per char, natural paced
+    var body = document.getElementById('chatFullBody');
+
+    function tick() {
+      if (pos >= fullText.length) {
+        el.innerHTML = safeHtml(fullText);
+        if (body) body.scrollTop = body.scrollHeight;
+        return;
+      }
+      pos += Math.floor(Math.random() * 3) + 1; // variable chunk 1-3 chars
+      if (pos > fullText.length) pos = fullText.length;
+      var partial = fullText.substring(0, pos);
+      // 关键词加粗
+      partial = partial.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      el.innerHTML = safeHtml(partial).replace(/&lt;b&gt;(.+?)&lt;\/b&gt;/g, '<b>$1</b>') + '<span class="cf-typing-cursor"></span>';
+      if (body) body.scrollTop = body.scrollHeight;
+      var delay = speed * (0.7 + Math.random() * 0.6); // slight jitter
+      setTimeout(tick, delay);
+    }
+    tick();
+  }
+
+  /* Follow-up question */
+  function sendFollowUp() {
+    var input = document.getElementById('cfInput');
+    var btn = document.getElementById('cfSendBtn');
+    var text = (input.value || '').trim();
+    if (!text) return;
+
+    btn.disabled = true;
+    input.disabled = true;
+
+    var now = new Date();
+    var timeStr = ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2);
+
+    chatHistory.push({ role: 'user', text: text, time: timeStr });
+    renderChatMessages();
+    input.value = '';
+    document.getElementById('chatFullBody').scrollTop = document.getElementById('chatFullBody').scrollHeight;
+
+    // 思考延迟 → 生成回复
+    var thinkDelay = 600 + Math.random() * 900;
+    setTimeout(function () {
+      var asset = chatCurrentAsset;
+      var a = chatCurrentAgent;
+      var thinkSteps, answer, chunks, sources;
+
+      if (asset && asset.chunks && asset.chunks.length) {
+        // 基于知识块生成追问回复
+        thinkSteps = [
+          '收到追问: "' + text.substring(0, 50) + (text.length > 50 ? '...' : '') + '"',
+          '在已授权的 ' + (asset ? asset.n : '') + ' 知识块中二次检索',
+          '上次检索命中 ' + asset.chunks.length + ' 个知识块，在其中匹配追问关键词',
+          '匹配到 chunk_' + (Math.floor(Math.random() * 900) + 100) + ' 的关联内容',
+          '端侧 Cross-Encoder 重排序完成',
+          '合成回答，标注引用来源',
+        ];
+        var chunk = asset.chunks[Math.floor(Math.random() * asset.chunks.length)];
+        answer = '关于「' + text + '」，我在已授权的「' + (asset ? asset.n : '') + '」加密知识库中进行了二次检索。\n\n根据' + (chunk ? chunk.id : '已有知识') + '中的信息：**' + (chunk ? chunk.text.substring(0, 180) + '...' : '相关内容已在上轮回答中覆盖。') + '**\n\n综上所述，' + (asset ? asset.ans.substring(0, 120) : '') + '...等关键信息均可支撑您追问的解答。如需查询其他资产，请返回越权拦截台重新发起请求。';
+        chunks = asset.chunks.slice(0, 2);
+        sources = asset.sources ? asset.sources.slice(0, 2) : [];
+      } else {
+        thinkSteps = ['检索已授权知识库...', '未找到更多匹配块，基于已有知识回答'];
+        answer = '关于「' + text + '」，我已在当前授权范围内检索。目前的知识库中未包含完全匹配的更多细节。您可以尝试在越权拦截台中选择其他相关资产进行查询。';
+        chunks = [];
+        sources = [];
+      }
+
+      var replyTime = ('0'+new Date().getHours()).slice(-2) + ':' + ('0'+new Date().getMinutes()).slice(-2);
+      chatHistory.push({ role: 'agent', text: answer, time: replyTime,
+        thinking: thinkSteps,
+        sources: sources, chunks: chunks, isNew: true });
+      renderChatMessages();
+      document.getElementById('chatFullBody').scrollTop = document.getElementById('chatFullBody').scrollHeight;
+      btn.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }, thinkDelay);
+  }
+  window.sendFollowUp = sendFollowUp;
+
+  function closeChatView() {
+    document.getElementById('chatFullView').classList.remove('on');
+    chatHistory = [];
+    chatCurrentAgent = null;
+    chatCurrentAsset = null;
+    window.toast('Returned to console', 'allow');
+  }
+  window.closeChatView = closeChatView;
+
+  /* ========== Init ========== */
+  function init() {
+    initLoginAgents();
+    onProvChange();
+    // 检查是否需要自动登录（由父框架 PriRAG.html 触发）
+    checkAutoLogin();
+    // 监听父框架的 postMessage 登录通知
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'vprag_agent_login' && e.data.data) {
+        applyAutoLogin(e.data.data);
+      }
+    });
+  }
+
+  /* ========== Auto-Login from Parent Frame ========== */
+  function checkAutoLogin() {
+    if (sessionStorage.getItem('agent_auto_login') === '1') {
+      var agentData = {
+        fid: sessionStorage.getItem('agent_fid'),
+        name: sessionStorage.getItem('agent_name'),
+        dept: sessionStorage.getItem('agent_dept'),
+        clr: sessionStorage.getItem('agent_clr'),
+        proj: sessionStorage.getItem('agent_proj'),
+        ic: sessionStorage.getItem('agent_ic'),
+        secret: sessionStorage.getItem('agent_secret')
+      };
+      applyAutoLogin(agentData);
+    }
+  }
+
+  function applyAutoLogin(data) {
+    if (!data || !data.fid) return;
+    // 在 AGENTS 列表中查找匹配的 Agent
+    var agents = window.AGENTS;
+    var found = false;
+    for (var i = 0; i < agents.length; i++) {
+      if (agents[i].fid === data.fid || agents[i].secret === data.secret) {
+        currentAgent = agents[i];
+        loginA = i;
+        found = true;
+        break;
+      }
+    }
+    if (!found && data.name) {
+      // 如果本地 AGENTS 列表中找不到，用 session 数据构造临时 Agent 对象
+      currentAgent = {
+        n: data.name,
+        sub: (data.dept || '') + '·L' + (data.clr || '1') + (data.proj ? '·' + data.proj : ''),
+        ic: data.ic || '🤖',
+        dept: data.dept || '',
+        clr: parseInt(data.clr) || 1,
+        proj: data.proj || null,
+        fid: data.fid,
+        secret: data.secret || ''
+      };
+      loginA = 0;
+    }
+    if (currentAgent) {
+      sessionStorage.setItem('agent_fid', currentAgent.fid);
+      document.getElementById('topAgent').textContent = (currentAgent.ic || '🤖') + ' ' + currentAgent.n + ' · L' + (currentAgent.clr || '');
+      // 自动登录仅记忆身份，不自动跳转控制台
+      showTab('login');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+attack,queries,top_k,replace_ratio,slots,injected,slot_detection_rate,response_rejection_rate,false_rejection_rate,false_response_rejection_rate,mean_kept_results,merkle_enabled,injected_reasons
+e,1000,30,0.01,30000,1000,1.0,1.0,0.0,0.0,29.0,1,"{""merkle:stale-root"": 1000}"

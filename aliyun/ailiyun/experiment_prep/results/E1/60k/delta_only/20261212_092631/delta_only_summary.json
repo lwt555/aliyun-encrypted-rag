@@ -1,0 +1,29 @@
+{
+  "queries": 78,
+  "unique_gold": 79,
+  "total_gold_rels": 79,
+  "updated_records": 79,
+  "update_s": 1.534,
+  "delta_records": 79,
+  "delta_ratio_actual": 0.001317,
+  "delta_candidates_cfg": 200,
+  "baseline_recall@30": 0.839744,
+  "baseline_recall_std": 0.362449,
+  "delta_only_recall@30": 0.942308,
+  "delta_only_recall_std": 0.226183,
+  "paired_diff": 0.102564,
+  "paired_ci95": [
+    0.038462,
+    0.179487
+  ],
+  "n_queries_worse": 0,
+  "n_queries_better": 8,
+  "n_queries_same": 70,
+  "gold_hits_from_delta": 74,
+  "gold_hits_from_main": 0,
+  "stale_main_hits": 0,
+  "baseline_latency_ms_mean": 12178.571,
+  "baseline_latency_ms_median": 11795.671,
+  "delta_latency_ms_mean": 12710.488,
+  "delta_latency_ms_median": 12727.594
+}

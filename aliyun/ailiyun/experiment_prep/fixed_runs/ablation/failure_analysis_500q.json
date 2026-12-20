@@ -1,0 +1,65 @@
+{
+  "n_queries": 500,
+  "cluster_size_min": 871,
+  "cluster_size_max": 3177,
+  "cluster_size_mean": 1428.5714285714287,
+  "failure_categories": {
+    "hit30": 445,
+    "coarse_cluster_miss": 38,
+    "in_selected_cluster_but_not_top200": 7,
+    "retrieved_in_top200_but_not_top30": 10
+  },
+  "paired_complete_minus_baseline": {
+    "hit@30": {
+      "complete_mean": 0.89,
+      "baseline_mean": 0.958,
+      "diff": -0.068,
+      "ci95": [
+        -0.092,
+        -0.046
+      ]
+    },
+    "recall@30": {
+      "complete_mean": 0.874,
+      "baseline_mean": 0.9493333333333333,
+      "diff": -0.07533333333333335,
+      "ci95": [
+        -0.09966666666666667,
+        -0.053
+      ]
+    },
+    "recall@200": {
+      "complete_mean": 0.8966666666666666,
+      "baseline_mean": 0.979,
+      "diff": -0.08233333333333334,
+      "ci95": [
+        -0.10933333333333334,
+        -0.05666666666666667
+      ]
+    },
+    "ndcg@50": {
+      "complete_mean": 0.8167212457310147,
+      "baseline_mean": 0.8848737833102581,
+      "diff": -0.06815253757924329,
+      "ci95": [
+        -0.09075308838924719,
+        -0.04701989769500358
+      ]
+    },
+    "map@200": {
+      "complete_mean": 0.7903288021481146,
+      "baseline_mean": 0.856048036706933,
+      "diff": -0.06571923455881835,
+      "ci95": [
+        -0.0883368535755653,
+        -0.04450452849932751
+      ]
+    }
+  },
+  "hit_cross_tab_complete_baseline": {
+    "both_hit": 443,
+    "complete_only": 2,
+    "baseline_only": 36,
+    "both_miss": 19
+  }
+}

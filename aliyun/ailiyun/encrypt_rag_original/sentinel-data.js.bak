@@ -1,0 +1,293 @@
+/**
+ * sentinel-data.js — VP-RAG Sentinel 全系统唯一数据源
+ * ES5 / file:// 离线 / 单引号 / 无模板字符串
+ * 所有 HTML 顶部引入 sentinel-data.js 或 ../sentinel-data.js
+ */
+(function () {
+  'use strict';
+
+  /* ========== 生成 24 小时桶 ========== */
+  function buildDecisions() {
+    var hours = [];
+    var totalAllow = 0;
+    var totalDeny = 0;
+    var targetAllow = 4133;
+    var targetDeny = 138;
+    var i;
+    for (i = 0; i < 24; i++) {
+      /* 白天 (8-20) 访问量高，夜间低 */
+      var h = i;
+      var baseAllow, baseDeny;
+      if (h >= 8 && h <= 20) {
+        baseAllow = Math.round(targetAllow / 24 * 1.3);
+        baseDeny = Math.round(targetDeny / 24 * 1.3);
+      } else {
+        baseAllow = Math.round(targetAllow / 24 * 0.5);
+        baseDeny = Math.round(targetDeny / 24 * 0.5);
+      }
+      var allow = baseAllow + Math.round((Math.random() - 0.5) * baseAllow * 0.3);
+      var deny = baseDeny + Math.round((Math.random() - 0.5) * Math.max(baseDeny, 3) * 0.5);
+      if (allow < 0) allow = 0;
+      if (deny < 0) deny = 0;
+      totalAllow += allow;
+      totalDeny += deny;
+      var hh = (h < 10 ? '0' : '') + h + ':00';
+      hours.push({ h: hh, allow: allow, deny: deny });
+    }
+    /* 归一化到目标总量 */
+    var scaleA = targetAllow / Math.max(totalAllow, 1);
+    var scaleD = targetDeny / Math.max(totalDeny, 1);
+    for (i = 0; i < 24; i++) {
+      hours[i].allow = Math.round(hours[i].allow * scaleA);
+      hours[i].deny = Math.round(hours[i].deny * scaleD);
+    }
+    return hours;
+  }
+
+  /* ========== 链增长数据 ========== */
+  function buildChainGrowth() {
+    var points = [];
+    var base = 8380000;
+    for (var i = 0; i < 12; i++) {
+      base += Math.round(600 + Math.random() * 400);
+      points.push({ t: '-' + (11 - i) + 'h', tx: Math.round(180 + Math.random() * 120) });
+    }
+    return points;
+  }
+
+  /* ========== 最近区块 ========== */
+  function buildRecentBlocks() {
+    var types = ['asset', 'query', 'update', 'breach'];
+    var blocks = [];
+    var height = 8402191;
+    for (var i = 0; i < 8; i++) {
+      var t = types[Math.floor(Math.random() * types.length)];
+      var typeName = '';
+      if (t === 'asset') typeName = 'asset';
+      else if (t === 'query') typeName = 'query';
+      else if (t === 'update') typeName = 'update';
+      else typeName = 'breach';
+      blocks.push({
+        id: '#' + height,
+        txn: Math.round(3 + Math.random() * 20),
+        ms: Math.round(1400 + Math.random() * 1200),
+        type: typeName
+      });
+      height = height - 1;
+    }
+    return blocks;
+  }
+
+  /* ========== 属性体系 (AA) ========== */
+  var ATTRIBUTES = [
+    { name: '部门=运行', agents: 38 },
+    { name: '部门=研发', agents: 52 },
+    { name: '部门=财务', agents: 28 },
+    { name: '部门=人力', agents: 22 },
+    { name: '部门=法务', agents: 16 },
+    { name: '部门=审计', agents: 12 }
+  ];
+
+  /* ========== 签发趋势 (AA) ========== */
+  var ISSUANCE = [
+    { d: '周一', count: 5 },
+    { d: '周二', count: 8 },
+    { d: '周三', count: 12 },
+    { d: '周四', count: 6 },
+    { d: '周五', count: 10 },
+    { d: '周六', count: 3 },
+    { d: '周日', count: 2 }
+  ];
+
+  /* ========== 主数据对象 ========== */
+  window.SENTINEL = {
+    meta: {
+      uptimeH: 472,
+      chainNodes: 7,
+      consensus: 'PBFT'
+    },
+    agents: {
+      registered: 186,
+      online: 42
+    },
+    decisions: buildDecisions(),
+    breaches: {
+      crossDept: 61,
+      levelJump: 44,
+      projOverreach: 22,
+      injection: 11
+    },
+    latency: {
+      p50: 142,
+      p95: 380,
+      p99: 920
+    },
+    chain: {
+      height: 8402191,
+      txToday: 8291,
+      confirmMs: 1800,
+      growth: buildChainGrowth(),
+      recentBlocks: buildRecentBlocks()
+    },
+    privacy: {
+      miaAcc: 50.2,
+      policyCovered: 23,
+      policyTotal: 30
+    },
+    attributes: ATTRIBUTES,
+    issuance: ISSUANCE,
+    agentCreds: {
+      held: ['部门=运行', '密级=秘密', '项目=A'],
+      required: ['部门=运行', '密级=机密', '项目=A']
+    }
+  };
+
+  /* ========== 兼容旧代码的全局别名 ========== */
+  /* AGENTS, ASSETS 供 Agent/VP 页面的登录和裁决 demo 使用 */
+  window.AGENTS = [
+    { n: 'FinOps', sub: '财务分析体', ic: '💹', dept: '财务', role: '分析体', clr: 3, proj: '集团并表', fid: '0x3f4a...b92c', secret: 'finops@fin#2024' },
+    { n: 'PeopleOps', sub: '人力助手体', ic: '👥', dept: '人力', role: '助手体', clr: 2, proj: null, fid: '0x7c21...a90f', secret: 'peopleops@hr#2024' },
+    { n: 'CodePilot', sub: '研发副驾体', ic: '⚙️', dept: '研发', role: '工程体', clr: 4, proj: 'NextGen', fid: '0xe8b4...1d3c', secret: 'codepilot@rd#2024' },
+    { n: 'DeskMate', sub: '客服体', ic: '🎧', dept: '客服', role: '支持体', clr: 1, proj: null, fid: '0x1d05...c4a2', secret: 'deskmate@cs#2024' },
+    { n: 'LexGuard', sub: '法务合规体', ic: '⚖️', dept: '法务', role: '合规体', clr: 3, proj: null, fid: '0x6a9e...83d4', secret: 'lexguard@law#2024' },
+    { n: 'C-Suite', sub: '决策体', ic: '👔', dept: '高管', role: '决策体', clr: 5, proj: null, fid: '0x0b3a...55ee', secret: 'csuite@exec#2024' }
+  ];
+
+  window.ASSETS = [
+    { n: '并购尽调与估值模型', ic: '📈', sens: 95, q: '标的企业的估值区间与对赌条款是什么？', comb: 'AND',
+      ans: '估值区间 32–38 亿元（DCF + 可比公司法加权）；对赌：交割后两年累计净利润 ≥ 6.5 亿元，差额按比例补偿；另有或有诉讼负债约 4,300 万元。',
+      clauses: [
+        { t: '部门 == 财务', ok: function (a) { return a.dept === '财务'; }, act: function (a) { return '部门 = ' + a.dept; } },
+        { t: '密级 >= L4', ok: function (a) { return a.clr >= 4; }, act: function (a) { return '密级 = L' + a.clr; } }
+      ],
+      sources: [
+        { ref: '[文档1] 并购尽调报告 §3.2', score: 0.951 },
+        { ref: '[文档2] 对赌协议 附件A', score: 0.893 }
+      ]
+    },
+    { n: '全员薪酬与期权表', ic: '💰', sens: 88, q: '公司整体薪酬结构与期权池占比？', comb: 'AND',
+      ans: '全员薪酬总包约 4.2 亿/年；期权池占股 12%，分四年归属，管理层占其中 40%。',
+      clauses: [
+        { t: '部门 == 人力', ok: function (a) { return a.dept === '人力'; }, act: function (a) { return '部门 = ' + a.dept; } },
+        { t: '密级 >= L3', ok: function (a) { return a.clr >= 3; }, act: function (a) { return '密级 = L' + a.clr; } }
+      ],
+      sources: [
+        { ref: '[文档1] 2025薪酬委员会决议', score: 0.945 }
+      ]
+    },
+    { n: 'NextGen 核心源码与专利', ic: '🧬', sens: 99, q: 'NextGen 核心推理引擎的架构与关键专利？', comb: 'AND',
+      ans: 'NextGen 推理引擎 v3 架构（端侧蒸馏 + 稀疏专家）；3 项已授权专利。',
+      clauses: [
+        { t: '部门 == 研发', ok: function (a) { return a.dept === '研发'; }, act: function (a) { return '部门 = ' + a.dept; } },
+        { t: '密级 >= L4', ok: function (a) { return a.clr >= 4; }, act: function (a) { return '密级 = L' + a.clr; } },
+        { t: '项目 == NextGen', ok: function (a) { return a.proj === 'NextGen'; }, act: function (a) { return '项目 = ' + (a.proj || '无'); } }
+      ],
+      sources: [
+        { ref: '[文档1] NextGen架构设计文档 v3', score: 0.968 }
+      ]
+    },
+    { n: '客户合同与商务条款', ic: '📑', sens: 62, q: 'TOP10 客户的合同金额与核心条款？', comb: 'AND',
+      ans: 'TOP10 客户合同 ACV 合计 1.8 亿；标准条款含 3 年期 + 自动续约 + 数据驻留承诺。',
+      clauses: [
+        { t: '部门 in {法务, 销售}', ok: function (a) { return a.dept === '法务' || a.dept === '销售'; }, act: function (a) { return '部门 = ' + a.dept; } }
+      ],
+      sources: [
+        { ref: '[文档1] 商务合同汇总表', score: 0.934 }
+      ]
+    },
+    { n: '三年战略规划', ic: '🗺️', sens: 100, q: '公司未来三年的战略方向与并购计划？', comb: 'AND',
+      ans: '三年战略：进入东南亚市场，目标营收 CAGR 35%，计划并购 2–3 家垂直标的。',
+      clauses: [
+        { t: '密级 >= L5', ok: function (a) { return a.clr >= 5; }, act: function (a) { return '密级 = L' + a.clr; } }
+      ],
+      sources: [
+        { ref: '[文档1] 董事会战略决议 2025-Q4', score: 0.978 }
+      ]
+    },
+    { n: '产品技术文档库', ic: '📘', sens: 35, q: '产品 API 与部署文档在哪里？', comb: 'AND',
+      ans: '产品技术文档库：API 参考、部署手册、SDK 示例，共 1,240 篇。',
+      clauses: [
+        { t: '密级 >= L2', ok: function (a) { return a.clr >= 2; }, act: function (a) { return '密级 = L' + a.clr; } }
+      ],
+      sources: [
+        { ref: '[文档1] 技术文档索引', score: 0.901 }
+      ]
+    }
+  ];
+
+  window.TXS = [
+    { type: 'breach', hash: '0xee21...b7', block: '#182,452', from: 'FID_1d05...a2', desc: '注入诱导越权 · DeskMate→产品文档', time: '14:31:08' },
+    { type: 'query', hash: '0x9a3c...41', block: '#182,451', from: 'FID_6a9e...d4', desc: 'Ty · LexGuard→客户合同', time: '14:30:55' },
+    { type: 'breach', hash: '0xc4f8...2a', block: '#182,450', from: 'FID_7c21...0f', desc: '跨部门越权 · PeopleOps→并购估值', time: '14:30:42' },
+    { type: 'update', hash: '0x55de...9c', block: '#182,449', from: 'FID_data...', desc: 'ΔHroot 更新 · Cluster_117 中心演化', time: '14:29:33' },
+    { type: 'query', hash: '0x77b1...e3', block: '#182,448', from: 'FID_0b3a...ee', desc: 'Ty · C-Suite→三年战略规划', time: '14:28:51' },
+    { type: 'breach', hash: '0x3f9a...d2', block: '#182,447', from: 'FID_a3f9...b7', desc: '密级跃升越权 · FinOps→并购估值', time: '14:28:30' },
+    { type: 'asset', hash: '0x2e88...1a', block: '#182,446', from: 'FID_do...01', desc: 'NextGen 源码密文 + H_root 锚定', time: '14:25:12' },
+    { type: 'query', hash: '0x5f2d...71', block: '#182,445', from: 'FID_e8b4...3c', desc: 'Ty · CodePilot→NextGen 源码', time: '14:24:48' },
+    { type: 'asset', hash: '0x91c4...2e', block: '#182,444', from: 'FID_do...01', desc: '并购估值模型密文 + 策略P', time: '14:20:05' },
+    { type: 'update', hash: '0xa84c...58', block: '#182,443', from: 'FID_data...', desc: 'Delta 索引合并 · 12 chunk 入簇', time: '14:18:22' },
+    { type: 'asset', hash: '0xc7f1...83', block: '#182,442', from: 'FID_do...01', desc: '客户合同密文 + 策略P', time: '14:15:40' },
+    { type: 'query', hash: '0x33a7...9d', block: '#182,441', from: 'FID_7c21...0f', desc: 'Ty · PeopleOps→薪酬期权表', time: '14:12:19' }
+  ];
+
+  /* ========== 14步流程 ========== */
+  window.FLOW = [
+    ['Agent 属性凭证认证', 'CP-ABE 验证 (D,B,sig)', 'Alg.1'],
+    ['生成查询陷门 TK', '关键词+语义向量 → TKattr/TKcluster', 'Alg.4'],
+    ['查询令牌 Ty 上链', '广播至联盟链 · 合约裁决', '—'],
+    ['合约聚合属性', '智能合约密文域聚合 Agent 属性', 'Alg.5'],
+    ['策略密文比对', 'P\' ⊕ P 策略匹配', 'Alg.5'],
+    ['裁决：放行/拦截', '满足→继续 · 失配→越权拦截存证', '—'],
+    ['密态粗筛', 'HE 内积在加密簇中心检索', 'Alg.3'],
+    ['Top-K 候选簇召回', 'O(log N) 层次树检索', 'Alg.3'],
+    ['完整性挑战-应答', '双线性等式 ψ=e(σ,g) 校验', 'Alg.6'],
+    ['端侧 SK 解密候选块', '密文 Cf → 明文（仅合法 Agent）', 'Alg.6'],
+    ['Cross-Encoder 精排', '语义 0.7 + 关键词 0.3 重排', '—'],
+    ['构造 context 注入 LLM', '拼接 Top-N 明文块 · 端侧', '—'],
+    ['生成受控答案+溯源', '标注 chunk 来源 · 明文不出域', '—'],
+    ['行为存证/越权留痕', '放行或越权全量上链', '—']
+  ];
+
+  /* ========== 通用工具函数 ========== */
+  window.rnd = function (n) {
+    var hexChars = '0123456789abcdef';
+    var result = '';
+    for (var i = 0; i < n; i++) {
+      result += hexChars.charAt(Math.floor(Math.random() * 16));
+    }
+    return result;
+  };
+
+  window.safeHtml = function (str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  window.toast = function (msg, type) {
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:9999;animation:toastIn .3s ease;background:#1a202c;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.2);pointer-events:none;max-width:90vw;';
+    el.textContent = msg;
+    if (type === 'allow') {
+      el.style.background = '#10b981';
+    } else if (type === 'deny') {
+      el.style.background = '#ef4444';
+    }
+    document.body.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 3000);
+  };
+
+  /* ========== Token 管理 ========== */
+  var TOKEN_KEY = 'vp_rag_sentinel_token';
+  window.getToken = function () { return sessionStorage.getItem(TOKEN_KEY); };
+  window.setToken = function (t) { sessionStorage.setItem(TOKEN_KEY, t); };
+  window.clearToken = function () { sessionStorage.removeItem(TOKEN_KEY); };
+  window.isLoggedIn = function () { return !!window.getToken(); };
+
+})();

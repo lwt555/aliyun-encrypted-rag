@@ -1,0 +1,79 @@
+query_id,system,query,answer,llm_relevance,second_relevance,llm_faithfulness,second_faithfulness,llm_completeness,second_completeness,llm_fluency,second_fluency,llm_helpfulness,second_helpfulness,llm_overall,second_overall
+test1487,local_rag,what happens to the rbc in acute hemolytic reaction,"根据参考文档，急性溶血性输血反应中红细胞（RBC）发生以下变化：
+
+1. **快速破坏**：供者红细胞被宿主抗体（IgG、IgM）迅速破坏（文档1）。
+2. **补体结合**：Properdin 与供者血液中的补体 C3 结合，通过旁路途径级联促进反应（文档1）。
+3. **被巨噬细胞清除**：供者细胞被 IgG 包被，随后被网状内皮系统（RES）中的巨噬细胞清除（文档1）。
+4. **可能引发黄疸和弥散性血管内凝血（DIC）**（文档1）。
+
+此外，文档4提到溶血可导致正细胞性贫血，因为骨髓尚未以细胞体积变化作出反应。",1.0000,0.9000,1.0000,1.0000,0.9000,0.9000,0.9000,1.0000,0.9000,0.9000,0.9550,0.9350
+test2798,local_rag,dogs name in the grinch who stole christmas,"根据参考文档，格林奇（Grinch）的狗的名字是 **Max**。文档 1 中明确提到：“His only companion is his unloved, but loyal dog, Max.”",1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+test845,local_rag,what is the purpose of the terra satelite,根据参考文档，Terra 卫星携带五个遥感传感器，用于监测地球环境状态及其气候系统的持续变化（文档 1）。,0.9000,1.0000,1.0000,1.0000,0.9000,1.0000,0.9000,1.0000,0.9000,1.0000,0.9250,1.0000
+test3439,local_rag,difference between an australian cattle dog and a blue heeler,"根据参考文档，**澳大利亚牧牛犬（Australian Cattle Dog）和蓝赫勒犬（Blue Heeler）实际上是同一种犬**，并不是两个不同的品种。
+
+文档 1 明确指出：澳大利亚牧牛犬根据其毛色和驱赶牛只时咬牛脚跟的习惯，被昵称为“Red Heeler”（红赫勒）或“Blue Heeler”（蓝赫勒）。也就是说，“Blue Heeler”只是澳大利亚牧牛犬的一个昵称，特指蓝色毛色的个体。
+
+此外，文档 1 还提到，“Queensland Heelers”这个昵称最初用于区分在昆士兰繁育的血系与新南威尔士繁育的血系，如今偶尔也会用来泛指任何澳大利亚牧牛犬。
+
+因此，两者之间没有品种上的差异——Blue Heeler 就是蓝色毛色的澳大利亚牧牛犬。",1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9800,1.0000
+test1073,local_rag,who played the face in the a team,根据参考文档，**Dirk Benedict** 在电视剧《The A-Team》中饰演了 Lieutenant Templeton “Faceman” Peck（即“Face”）。文档 2 明确说明了他因在《The A-Team》电视系列中扮演该角色而最为人熟知。,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+test80,local_rag,which best describes timbuktu under the mali empire,"根据参考文档，**马里帝国统治下的通布图（Timbuktu）** 最准确的描述是：
+
+**它是一个贸易、娱乐和教育的中心，其供水是贸易成功的主要原因之一；曼萨·穆萨对通过通布图的所有物品征收重税。**（文档2）
+
+文档2明确指出：“Timbuktu was a place of trade, entertainment, and education. The city’s water supply was a leading cause to its successes in trade. Mansa Musa placed a heavy tax on all objects that went through Timbuktu.”
+
+其他文档没有提供关于通布图在马里帝国时期的具体描述。",1.0000,1.0000,1.0000,1.0000,0.9000,0.9000,0.9000,1.0000,0.9000,1.0000,0.9550,0.9800
+test1278,local_rag,what is the definition of the word hosanna,"根据参考文档，**hosanna** 一词源自希伯来语 **הושיעה־נא / הושיעה נא (hôšîʿâ-nā)**，并与阿拉姆语 **אושענא (ʾōshaʿnā)** 相关，意思是 **“save, rescue, savior”**（拯救、解救、救主）。",1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9800
+test3340,local_rag,what does zonia receive from reuben in the play,根据参考文档1，Zonia从Reuben那里得到的是一个吻——Reuben问她能否吻她的嘴唇，她同意了。文档中没有提到其他物品。,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,0.9900,0.9750
+test2402,local_rag,what is the order of the netflix marvel shows,"根据参考文档，Netflix 的漫威剧集上线顺序如下：
+
+1. **Marvel's Daredevil** — 2015 年
+2. **Marvel's Jessica Jones** — 2015 年
+3. **Marvel's Luke Cage** — 2016 年
+4. **Marvel's Iron Fist** — 2017 年
+5. **Marvel's The Defenders**（ crossover miniseries）— 2017 年
+6. **Marvel's The Punisher** — 2017 年
+
+文档 1 明确说明 Netflix 的漫威系列始于 2015 年的《Daredevil》和《Jessica Jones》，随后是 2016 年的《Luke Cage》，2017 年则推出了《Iron Fist》《The Defenders》和《The Punisher》。",1.0000,1.0000,1.0000,0.8000,0.9000,1.0000,0.9000,1.0000,0.9000,0.9000,0.9550,0.9350
+test3053,local_rag,resistance to airflow in respiratory passageways is influenced by,"根据参考文档，呼吸道中气流阻力受以下因素影响：
+
+1. **气道直径的变化**：文档1明确指出，气道阻力受气道直径变化的显著影响，因此影响呼吸道的疾病可增加气道阻力。
+
+2. **疾病状态（如哮喘发作）**：文档1提到，哮喘发作时气道收缩，导致气道阻力增加。
+
+3. **呼吸时相（吸气与呼气）**：文档1指出，气道阻力在吸气和呼气之间也可能不同。例如，肺气肿时肺弹性组织被破坏，呼气时（尤其是用力呼气时）小气道可能塌陷，导致气道阻力增加。
+
+文档2、3、4、5未直接提供关于气流阻力影响因素的相关信息。",1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9800
+test845,vp_rag,what is the purpose of the terra satelite,"根据提供的参考文档，无法回答“Terra 卫星（terra satelite）的目的是什么”这一问题。
+
+文档 1 仅提到 Terra 搭载了五台遥感器，用于监测地球环境状态和气候系统的持续变化，但并未具体说明其目的。文档 5 中提到的“Ciudad Satélite”是墨西哥城西北部的一个中上层阶级住宅和商业区，与卫星（satellite）无关。其余文档分别涉及 Nok 陶土雕塑、超高压变质地体、整地作业和墨西哥城北部区域，均与 Terra 卫星无关。
+
+因此，参考文档中没有相关信息可以回答该问题。",0.8000,0.8000,1.0000,0.3000,0.9000,0.4000,0.9000,0.9000,0.7000,0.2000,0.8650,0.5150
+test3341,vp_rag,dynamin is associated with which type of vesicle,根据参考文档，dynamin 与 **clathrin-coated vesicles（网格蛋白包被囊泡）** 相关。文档2明确指出：“An example of this process is clathrin-mediated endocytosis”，即在网格蛋白介导的内吞作用中，dynamin 在囊泡颈部聚合、收缩并促进膜裂变，使囊泡从母膜上脱落。文档1也提到 dynamin 参与细胞表面（尤其是 caveolae 内化）以及高尔基体处的囊泡断裂，但参考文档中唯一明确提到的具体囊泡类型是 **clathrin-coated vesicles**。,1.0000,0.9000,0.9000,0.6000,0.9000,0.8000,0.9000,0.9000,0.9000,0.8000,0.9300,0.7900
+test2597,vp_rag,who sang the them song for as told by ginger,根据参考文档，*As Told by Ginger* 的主题曲《I'm in Between》有多个演唱版本：最初由 **Melissa Disney**（以 Ginger 的角色演唱）录制，但在北美播出前被替换为 **Cree Summer** 演唱的版本，用于第一季前半部分；之后又换成了由 R&B 歌手 **Macy Gray** 演唱的第三版，用于该剧剩余部分。,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+test14,vp_rag,who has been chosen as the brand ambassador of the campaign 'beti bachao-beti padhao,根据参考文档，Sakshi Malik 被选为“Beti Bachao-Beti Padhao”（BBBP）活动的品牌大使。文档 1 提到：“2016 年 8 月 26 日，2016 年奥运会铜牌得主 Sakshi Malik 被任命为 BBBP 的品牌大使。”,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,0.9900,1.0000
+test2644,vp_rag,in which city are the wimbledon game held,"根据参考文档，Wimbledon（温布尔登网球锦标赛）在伦敦的 Wimbledon 举行。文档 1 明确指出：“It has been held at the All England Club in Wimbledon, London, since 1877”。",1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,0.9900,1.0000
+test3007,vp_rag,where do most star formation occur in the milky way today,"根据参考文档，银河系中大多数恒星形成活动发生在被称为“5-kpc环”的区域周围。文档 2 提到：“The bar may be surrounded by a ring called the '5-kpc ring' that contains a large fraction of the molecular hydrogen present in the Milky Way, as well as most of the Milky Way's star formation activity.”（该棒可能被一个称为“5-kpc环”的环所环绕，该环包含银河系中很大一部分分子氢，以及银河系大多数的恒星形成活动。）",1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,0.9900,1.0000
+test3195,vp_rag,is the united states a country or nation,"根据参考文档，**美国是一个国家（country），同时也可以被描述为一个联邦共和国**。
+
+文档1明确指出：“The United States of America (USA)... is a federal republic composed of 50 states, a federal district, five major self-governing territories, and various possessions.” 这说明美国是一个由50个州、一个联邦区、五个主要自治领地和若干属地组成的联邦共和国。
+
+文档2提到美国在种族和民族上是多元的（“a diverse country, racially, and ethnically”），这里直接使用了“country”一词来描述美国。
+
+文档4则从语言用法角度说明：“United States”最初是复数形式，指代一组独立州的集合；内战结束后单数形式（“the United States is”）变得流行并成为标准用法，体现了从“州的集合”到“一个单元”的转变。
+
+**关于“nation”**：参考文档中没有直接使用“nation”一词来定义美国。文档3提到联合国成员国是“193 sovereign states”（193个主权国家），但并未将美国单独列为“nation”的例证。因此，根据提供的文档，可以确认美国是一个**country**（国家/联邦共和国），但文档中缺乏将美国明确称为“nation”的直接表述。",0.9000,0.9000,1.0000,1.0000,0.8000,0.8000,0.9000,0.9000,0.8000,0.9000,0.8900,0.9050
+test3053,vp_rag,resistance to airflow in respiratory passageways is influenced by,"根据参考文档，呼吸道中气流阻力受以下因素影响：
+
+1. **气道直径的变化**：文档1明确指出，气道阻力受气道直径变化的影响显著，因此影响呼吸道的疾病可增加气道阻力。
+
+2. **哮喘发作时的气道收缩**：文档1举例说明，哮喘发作期间气道收缩，导致气道阻力增加。
+
+3. **肺气肿中弹性组织的破坏**：文档1指出，肺气肿时肺的弹性组织被破坏，这些组织有助于保持小气道开放，因此在呼气时（尤其是用力呼气时）这些气道可能塌陷，导致气道阻力增加。
+
+4. **吸气与呼气的差异**：文档1提到，气道阻力在吸气和呼气之间也可能不同。
+
+文档2、3、4、5未直接涉及气流阻力的影响因素（文档2讨论闭塞性细支气管炎综合征，文档3讨论黏液，文档4讨论血压与血流，文档5讨论呼气时肌肉的作用）。",1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.9000,1.0000,1.0000,1.0000,0.9900,1.0000
+test870,vp_rag,who does the voice of marceline on adventure time,根据参考文档，Marceline 的配音演员是 **Olivia Olson**（大多数出场），童年时期由 **Ava Acres** 配音，老年时期由 **Cloris Leachman** 配音。,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+test3206,vp_rag,when is the new season of chicago pd,根据参考文档，**Chicago P.D.** 第五季于 **2017年9月27日** 首播（文档1）。不过，参考文档中没有提供比第五季更新的季数首播时间信息，因此无法确认“最新一季”的具体日期。,0.7000,0.9000,0.9000,0.9000,0.6000,0.8000,0.9000,1.0000,0.6000,0.8000,0.7350,0.8750

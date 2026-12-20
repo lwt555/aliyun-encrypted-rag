@@ -1,0 +1,115 @@
+{
+  "variant": "baseline",
+  "config": {
+    "variant": "baseline",
+    "data_dir": "../datasets_fixed/nq_full",
+    "vec_dir": "temp_experiment_data_full",
+    "corpus_file": "corpus_30k.json",
+    "queries_file": "queries_3452.json",
+    "qrels_file": "qrels/test_3452.tsv",
+    "vectors_file": "corpus_vectors_30k.npy",
+    "ids_file": "chunk_ids_30k.npy",
+    "query_vectors_file": "query_vectors_3452.npy",
+    "out_dir": "../experiment_prep/fixed_runs/ablation/baseline_3452q",
+    "limit": 0,
+    "topk": 200,
+    "coarse": 5,
+    "max_cluster_size": 5000,
+    "depth": 4,
+    "branch": 5,
+    "seed": 20261008,
+    "warmup": 2
+  },
+  "n_queries": 3452,
+  "n_corpus": 30000,
+  "prep": {
+    "topk": 200
+  },
+  "metrics": {
+    "hit@30": {
+      "mean": 0.9608922363847046,
+      "std": 0.19385135140180385,
+      "median": 1.0
+    },
+    "recall@30": {
+      "mean": 0.9515981073773657,
+      "std": 0.20357372289429243,
+      "median": 1.0
+    },
+    "recall@200": {
+      "mean": 0.9789011201235998,
+      "std": 0.13843788184669292,
+      "median": 1.0
+    },
+    "ndcg@50": {
+      "mean": 0.8719114194229557,
+      "std": 0.25981928308549734,
+      "median": 1.0
+    },
+    "map@30": {
+      "mean": 0.8378878418981701,
+      "std": 0.3086994018540107,
+      "median": 1.0
+    },
+    "map@200": {
+      "mean": 0.8384639099918333,
+      "std": 0.307424595788251,
+      "median": 1.0
+    },
+    "retrieval_time_s": {
+      "mean": 0.18748474404267612,
+      "std": 0.03064800116419578,
+      "median": 0.18319153785705566
+    },
+    "coarse_time_s": {
+      "mean": 0.0008577985531485371,
+      "std": 0.0005029545619132137,
+      "median": 0.0010068416595458984
+    },
+    "rerank_time_s": {
+      "mean": 0.1866269454895276,
+      "std": 0.030628947699852242,
+      "median": 0.18224728107452393
+    }
+  },
+  "ci95": {
+    "hit@30": [
+      0.9542294322132098,
+      0.9672653534183082
+    ],
+    "recall@30": [
+      0.944717434337582,
+      0.958309192738509
+    ],
+    "recall@200": [
+      0.9741695635380455,
+      0.9833912707609115
+    ],
+    "ndcg@50": [
+      0.8633258471456154,
+      0.8805695617433852
+    ],
+    "map@30": [
+      0.8277536191379163,
+      0.8482603844420201
+    ],
+    "map@200": [
+      0.8284134433472953,
+      0.8487818211029242
+    ],
+    "retrieval_time_s": [
+      0.18645859891127875,
+      0.1884957620245971
+    ],
+    "coarse_time_s": [
+      0.0008410806399645976,
+      0.0008745760847906111
+    ],
+    "rerank_time_s": [
+      0.1856015611202526,
+      0.18764189901316014
+    ]
+  },
+  "E_1_over_R": 0.8996234067207416,
+  "criterion1_upper_points": 10.03765932792584
+}

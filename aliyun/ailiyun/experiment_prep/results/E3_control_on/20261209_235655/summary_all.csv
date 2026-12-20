@@ -1,0 +1,7 @@
+attack,queries,top_k,replace_ratio,slots,injected,slot_detection_rate,response_rejection_rate,false_rejection_rate,mean_kept_results,merkle_enabled,injected_reasons
+clean,200,30,0.0,6000,0,,0.0,0.0,30.0,1,{}
+c1,200,30,0.1,6000,600,1.0,1.0,0.0,27.0,1,"{""decrypt:PermissionError"": 600}"
+c2,200,30,0.1,6000,600,1.0,1.0,0.0,27.0,1,"{""merkle:mismatch"": 600}"
+c3,200,30,0.1,6000,600,1.0,1.0,0.0,27.0,1,"{""merkle:mismatch"": 600}"
+f1,200,30,0.1,6000,600,1.0,1.0,0.0,27.0,1,"{""decrypt:PermissionError"": 600}"
+f2,200,30,0.1,6000,600,1.0,1.0,0.0,27.0,1,"{""decrypt:PermissionError"": 600}"

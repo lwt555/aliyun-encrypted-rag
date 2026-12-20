@@ -1,0 +1,74 @@
+{
+  "n_queries": 3452,
+  "cluster_structure": {
+    "n_leaves": 17,
+    "size_min": 1095,
+    "size_max": 4963,
+    "size_mean": 1764.7058823529412,
+    "size_median": 1556.0
+  },
+  "failure_categories": {
+    "hit30": 3137,
+    "retrieved_in_top200_but_not_top30": 83,
+    "coarse_cluster_miss": 193,
+    "in_selected_cluster_but_not_top200": 39
+  },
+  "failure_rates": {
+    "hit30": 0.9087,
+    "retrieved_in_top200_but_not_top30": 0.024,
+    "coarse_cluster_miss": 0.0559,
+    "in_selected_cluster_but_not_top200": 0.0113
+  },
+  "candidate_pool_size": {
+    "min": 6480,
+    "p10": 7100.0,
+    "median": 10794.5,
+    "mean": 9803.33922363847,
+    "p90": 11822.0,
+    "max": 12407
+  },
+  "mean_candidate_recall_all_gold": 0.9360274237157203,
+  "queries_candidate_recall_zero": 193,
+  "by_n_rel": {
+    "1": {
+      "n_queries": 2786,
+      "hit@30": 0.8980617372577172,
+      "recall@30": 0.8980617372577172,
+      "recall@200": 0.9242641780330223,
+      "ndcg@50": 0.821527959237996,
+      "map@200": 0.7967471792520084,
+      "coarse_cluster_miss": 176,
+      "mean_candidate_recall_all_gold": 0.9368269921033741
+    },
+    "2": {
+      "n_queries": 587,
+      "hit@30": 0.9505962521294719,
+      "recall@30": 0.8705281090289608,
+      "recall@200": 0.9088586030664395,
+      "ndcg@50": 0.8220213639002636,
+      "map@200": 0.7631683911545197,
+      "coarse_cluster_miss": 15,
+      "mean_candidate_recall_all_gold": 0.9352640545144804
+    },
+    "3": {
+      "n_queries": 75,
+      "hit@30": 0.9733333333333334,
+      "recall@30": 0.8533333333333333,
+      "recall@200": 0.88,
+      "ndcg@50": 0.814647030882071,
+      "map@200": 0.7307674426351178,
+      "coarse_cluster_miss": 2,
+      "mean_candidate_recall_all_gold": 0.9155555555555555
+    },
+    "4": {
+      "n_queries": 4,
+      "hit@30": 1.0,
+      "recall@30": 0.75,
+      "recall@200": 0.875,
+      "ndcg@50": 0.8160410500079874,
+      "map@200": 0.6668650793650793,
+      "coarse_cluster_miss": 0,
+      "mean_candidate_recall_all_gold": 0.875
+    }
+  }
+}

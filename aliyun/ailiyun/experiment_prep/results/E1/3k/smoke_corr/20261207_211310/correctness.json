@@ -1,0 +1,15 @@
+{
+  "insert_hit": true,
+  "insert_source_delta": true,
+  "update_deduped": true,
+  "update_latest_content": true,
+  "delete_absent": true,
+  "delete_status": true,
+  "policy_old_user_denied": true,
+  "policy_new_user_allowed": true,
+  "policy_version": true,
+  "state_verify": true,
+  "state_verify_after_reload": true,
+  "no_duplicate_version": true,
+  "all_passed": true
+}

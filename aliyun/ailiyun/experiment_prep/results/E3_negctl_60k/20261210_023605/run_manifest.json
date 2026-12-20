@@ -1,0 +1,47 @@
+{
+  "experiment": "E3_negctl_60k",
+  "run_id": "20261210_023605",
+  "scale": "60k",
+  "corpus_size": 60000,
+  "queries": 100,
+  "top_k": 30,
+  "replace_ratio": 0.1,
+  "replace_ratios": [
+    0.1
+  ],
+  "attacks": [
+    "clean",
+    "a",
+    "b",
+    "c1",
+    "c2",
+    "c3",
+    "d",
+    "e",
+    "f1",
+    "f2"
+  ],
+  "policy_public": "dept:IT",
+  "policy_sensitive": "dept:IT AND clearance:secret",
+  "user_attrs": "dept:IT,role:user",
+  "seed": 20261008,
+  "merkle_enabled": false,
+  "epoch": {
+    "current": 2,
+    "old": 1,
+    "current_root": "b6a19322a8351870efd0de5cf83f6513619b6a028a83f0873eb18fa79925b641",
+    "old_root": "629bed8b7a26c2e093ac13ae0c93307e3f220e7d5939e967e8db377fbcba2a54"
+  },
+  "pool": {
+    "public": 3000,
+    "sensitive": 500,
+    "updated": 50,
+    "deleted": 50
+  },
+  "timing_s": {
+    "abe_encrypt": 0.151,
+    "merkle_build": 0.489,
+    "total": 36.226
+  },
+  "note": "响应层注入模拟；Merkle 锚点覆盖全语料，密文只加密抽取的 pool。记录叶子含 version/status；d 为快照级攻击（整条响应来自旧 epoch），a 的注入槽位 version 回退到旧值，b 的槽位 status=deleted。不使用检索/GPU；真实检索与 Recall@30 下降需在 GPU 空闲时另跑。"
+}

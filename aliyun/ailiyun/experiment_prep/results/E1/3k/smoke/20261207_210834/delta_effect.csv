@@ -1,0 +1,7 @@
+delta_ratio_requested,delta_ratio_actual,delta_records,query_id,latency_ms,recall@30,num_chunks_reranked
+0.0,0.0,0,test102,2421.018,1.0,30
+0.0,0.0,0,test638,3852.248,1.0,30
+0.0,0.0,0,test2691,3535.673,1.0,30
+0.05,0.032258,100,test102,7361.841,1.0,30
+0.05,0.032258,100,test638,7961.895,1.0,30
+0.05,0.032258,100,test2691,7990.75,1.0,30

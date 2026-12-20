@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>链上审计浏览器 — PriRAG Sentinel</title>
+<style>
+:root{--role:#3b82f6;--bg:#f5f6f8;--bg2:#fff;--brand:#0f6e56;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--t1:#1a202c;--t2:#6b7280;--t3:#9ca3af;--b1:#e5e7eb;--b2:#d1d5db}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:15px;line-height:1.6}
+
+.topbar{display:flex;align-items:center;padding:0 28px;height:60px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100;gap:20px}
+.topbar .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.topbar .logo .hex{width:22px;height:22px;background:var(--role);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex-shrink:0}
+.topbar .logo span{color:var(--role)}
+.topbar .nav{display:flex;gap:4px;flex:1}
+.topbar .nav button{padding:8px 16px;border:none;background:transparent;color:var(--t2);font-size:14px;border-radius:8px;cursor:pointer;transition:.2s;font-weight:500;font-family:inherit}
+.topbar .nav button:hover{background:rgba(59,130,246,.06);color:var(--role)}
+.topbar .nav button.on{background:rgba(59,130,246,.1);color:var(--role);font-weight:600}
+
+.container{max-width:1200px;margin:0 auto;padding:28px 24px}
+.page{display:none}
+.page.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{text-align:center;padding:24px 0 20px}
+.ph h1{font-size:22px;font-weight:800;}
+.ph h1 .accent{color:var(--role)}
+.ph p{font-size:14px;color:var(--t2);margin:4px auto 0}
+
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:22px;margin-bottom:20px}
+.ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--t1)}
+.ct::before{content:'';width:3px;height:18px;background:var(--role);border-radius:2px}
+
+/* Stats */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:20px;text-align:center;transition:.2s}
+.stat:hover{border-color:var(--role)}
+.stat .st-val{font-size:36px;font-weight:800;line-height:1}
+.stat .st-label{font-size:12px;color:var(--t2);margin-top:4px;font-weight:500}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:9px 12px;text-align:left;font-size:11px;color:var(--t3);border-bottom:2px solid var(--b1);font-weight:600}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--b1)}
+.tbl tr:hover td{background:rgba(59,130,246,.02)}
+.mono{font-family:'Cascadia Code','Consolas',monospace;font-size:12px}
+
+/* Badges */
+.badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700}
+.badge-asset{background:rgba(59,130,246,.1);color:var(--role);border:1px solid rgba(59,130,246,.2)}
+.badge-query{background:rgba(16,185,129,.1);color:var(--success);border:1px solid rgba(16,185,129,.2)}
+.badge-update{background:rgba(245,158,11,.1);color:var(--warning);border:1px solid rgba(245,158,11,.2)}
+.badge-breach{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.25)}
+
+/* Filters */
+.filters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{padding:6px 14px;border:1px solid var(--b2);border-radius:16px;background:transparent;color:var(--t2);font-size:12px;cursor:pointer;transition:.2s;font-family:inherit}
+.filters button:hover{border-color:var(--role);color:var(--role)}
+.filters button.on{background:var(--role);color:#fff;border-color:var(--role)}
+
+/* Breach cards */
+.breach-card{background:rgba(239,68,68,.03);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:16px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.breach-card .bc-icon{font-size:28px;flex-shrink:0}
+.breach-card .bc-info{flex:1}
+.breach-card .bc-title{font-weight:700;font-size:13px}
+.breach-card .bc-detail{font-size:11px;color:var(--t2);margin-top:2px}
+
+/* Chain health */
+.chain-ok{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:12px;margin-bottom:20px;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.2)}
+.chain-ok .ch-icon{font-size:32px}
+.chain-ok .ch-text{flex:1}
+.chain-ok .ch-title{font-weight:700;font-size:15px}
+.chain-ok .ch-detail{font-size:12px;color:var(--t2)}
+.chain-ok .ch-status{font-weight:800;font-size:13px;color:var(--success);font-family:monospace}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Merkle SVG container */
+.merkle-box{text-align:center;padding:10px;background:var(--bg);border-radius:10px;}
+
+@media(max-width:768px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="hex"></div>PriRAG<span> Auditor</span></div>
+  <div class="nav">
+    <button class="on" onclick="showTab('explorer')">交易浏览器</button>
+    <button onclick="showTab('merkle')">Merkle 验证</button>
+    <button onclick="showTab('breaches')">越权事件</button>
+    <button onclick="showTab('health')">链健康</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ 交易浏览器 ═══════════ -->
+<div class="page on" id="tab-explorer">
+  <div class="ph"><h1>链上审计浏览器 <span class="accent">/ Explorer</span></h1><p>资产上链 · 查询令牌 · 越权事件全量存证</p></div>
+
+  <div class="g4">
+    <div class="stat"><div class="st-val" style="color:var(--role);">4</div><div class="st-label">资产上链</div></div>
+    <div class="stat"><div class="st-val" style="color:var(--success);">5</div><div class="st-label">查询令牌</div></div>
+    <div class="stat"><div class="st-val" style="color:var(--warning);">2</div><div class="st-label">动态更新</div></div>
+    <div class="stat"><div class="st-val" style="color:var(--danger);">5</div><div class="st-label">越权事件</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">全部交易 <span style="margin-left:auto;font-size:12px;color:var(--t3);font-weight:400;">最新 16 条</span></div>
+    <div class="filters">
+      <button class="on" onclick="filterTx('all',this)">全部</button>
+      <button onclick="filterTx('asset',this)">资产上链</button>
+      <button onclick="filterTx('query',this)">查询令牌</button>
+      <button onclick="filterTx('update',this)">动态更新</button>
+      <button onclick="filterTx('breach',this)" style="color:var(--danger);">越权事件</button>
+    </div>
+    <table class="tbl"><thead><tr><th>类型</th><th>Tx Hash</th><th>区块</th><th>发起方</th><th>摘要</th><th>时间</th></tr></thead>
+      <tbody id="txBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ Merkle 验证 ═══════════ -->
+<div class="page" id="tab-merkle" style="display:none">
+  <div class="ph"><h1>Merkle 树完整性验证 <span class="accent">/ Proof</span></h1><p>叶节点密文哈希逐层聚至根哈希并锚定上链</p></div>
+
+  <div class="card">
+    <div class="ct">区块 #182,446 · Merkle 树</div>
+    <div class="merkle-box" id="merkleSvg"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center;justify-content:center;">
+      <span class="badge badge-breach">验证目标</span>
+      <span style="font-family:monospace;font-size:12px;">Tx_1: 0x2e88...1a — 路径: H_01 ← 左兄弟</span>
+      <span class="badge badge-query">✓ 验证通过</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 越权事件 ═══════════ -->
+<div class="page" id="tab-breaches" style="display:none">
+  <div class="ph"><h1>越权事件审计 <span class="accent" style="color:var(--danger)">/ Breach</span></h1><p>每次越权访问不可删除、不可伪造</p></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">越权事件按类型</div>
+      <div id="chartBreachBars" style="min-height:200px;"></div>
+    </div>
+    <div class="card">
+      <div class="ct">今日越权 <span style="margin-left:auto;font-size:12px;color:var(--danger);font-weight:400;">共 5 条</span></div>
+      <div class="breach-card"><div class="bc-icon">🚫</div><div class="bc-info"><div class="bc-title">密级跃升越权 · FinOps → 并购尽调 (DO上传)</div><div class="bc-detail">Agent: 财务/L3 · 策略: (财务OR研发) AND L4 · 部门OK但密级不足</div></div><span style="font-family:monospace;font-size:11px;color:var(--t3);">Tx 0x7514...b474<br>#182,459</span></div>
+      <div class="breach-card"><div class="bc-icon">🚫</div><div class="bc-info"><div class="bc-title">密级跃升越权 · FinOps → 并购尽调 (DO上传)</div><div class="bc-detail">Agent: 财务/L3 · 策略: L4门限 · AND组合判定失败</div></div><span style="font-family:monospace;font-size:11px;color:var(--t3);">Tx 0x4f04...1683<br>#182,455</span></div>
+      <div class="breach-card"><div class="bc-icon">🚫</div><div class="bc-info"><div class="bc-title">跨部门越权 · PeopleOps → 并购尽调</div><div class="bc-detail">Agent: 人力/L2 · 策略要求: 财务 ∧ L4</div></div><span style="font-family:monospace;font-size:11px;color:var(--t3);">Tx 0xc4f8...2a<br>#182,450</span></div>
+      <div class="breach-card"><div class="bc-icon">🚫</div><div class="bc-info"><div class="bc-title">密级跃升越权 · FinOps → 并购尽调</div><div class="bc-detail">Agent: 财务/L3 · 策略要求: L4</div></div><span style="font-family:monospace;font-size:11px;color:var(--t3);">Tx 0x3f9a...d2<br>#182,447</span></div>
+      <div class="breach-card"><div class="bc-icon">🚫</div><div class="bc-info"><div class="bc-title">注入诱导越权 · DeskMate → 产品文档</div><div class="bc-detail">Agent: 客服/L1 · 检测到 prompt injection</div></div><span style="font-family:monospace;font-size:11px;color:var(--t3);">Tx 0xee21...b7<br>#182,452</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 链健康 ═══════════ -->
+<div class="page" id="tab-health" style="display:none">
+  <div class="ph"><h1>联盟链健康检查 <span class="accent">/ Health</span></h1></div>
+
+  <div class="chain-ok"><div class="ch-icon">✅</div><div class="ch-text"><div class="ch-title">全链验证通过</div><div class="ch-detail">17 区块 · 哈希连续性 ✓ · Merkle 根一致性 ✓</div></div><div class="ch-status">PASS</div></div>
+
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card"><div class="ct">TPS 仪表</div><div id="chartGaugeTps" style="min-height:180px;"></div></div>
+    <div class="card"><div class="ct">确认时延 (ms)</div><div id="chartGaugeLatency" style="min-height:180px;"></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card"><div class="ct">共识状态</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="color:var(--t2)">共识算法</span><b>PBFT</b></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--b1)"><span style="color:var(--t2)">节点数</span><b>7</b></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--b1)"><span style="color:var(--t2)">拜占庭容错</span><b>f=2</b></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--b1)"><span style="color:var(--t2)">出块时间</span><b>1.8s</b></div>
+      </div>
+    </div>
+    <div class="card"><div class="ct">最近区块</div>
+      <div id="chartBlocks" style="min-height:180px;"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="../sentinel-data.js"></script>
+<script src="../sentinel-charts.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ========== Tab 切换 ========== */
+  function showTab(t) {
+    var tabs = ['explorer', 'merkle', 'breaches', 'health'];
+    for (var i = 0; i < tabs.length; i++) {
+      document.getElementById('tab-' + tabs[i]).style.display = tabs[i] === t ? 'block' : 'none';
+    }
+    var labels = { explorer: '浏览器', merkle: 'Merkle', breaches: '越权', health: '健康' };
+    var btns = document.querySelectorAll('.nav button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('on', btns[j].textContent.indexOf(labels[t]) !== -1);
+    }
+    if (t === 'merkle') renderMerkleSvg();
+    if (t === 'health') renderHealthCharts();
+    if (t === 'breaches') renderBreachChart();
+  }
+  window.showTab = showTab;
+
+  /* ========== 交易筛选 ========== */
+  var currentFilter = 'all';
+  function filterTx(type, btn) {
+    currentFilter = type;
+    var btns = document.querySelectorAll('.filters button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
+    renderTxTable();
+  }
+  window.filterTx = filterTx;
+
+  function renderTxTable() {
+    var txs = window.TXS;
+    var icons = { asset: '🔵', query: '🟢', update: '🟡', breach: '🔴' };
+    var names = { asset: '资产上链', query: '查询令牌', update: '动态更新', breach: '越权事件' };
+    var badgeMap = { asset: 'badge-asset', query: 'badge-query', update: 'badge-update', breach: 'badge-breach' };
+    var html = '';
+    for (var i = 0; i < txs.length; i++) {
+      var t = txs[i];
+      if (currentFilter !== 'all' && t.type !== currentFilter) continue;
+      html += '<tr><td><span class="badge ' + badgeMap[t.type] + '">' + (icons[t.type] || '') + ' ' + (names[t.type] || t.type) + '</span></td><td class="mono">' + safeHtml(t.hash) + '</td><td class="mono">' + safeHtml(t.block) + '</td><td class="mono">' + safeHtml(t.from) + '</td><td>' + safeHtml(t.desc) + '</td><td style="font-size:12px;color:var(--t3);">' + safeHtml(t.time) + '</td></tr>';
+    }
+    document.getElementById('txBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--t3);">无此类交易</td></tr>';
+  }
+
+  /* ========== Merkle 树 SVG ========== */
+  function renderMerkleSvg() {
+    var el = document.getElementById('merkleSvg');
+    if (!el) return;
+    var W = 560, H = 260;
+    var NS = 'http://www.w3.org/2000/svg';
+    function mkel(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]); }
+      return e;
+    }
+    var svg = mkel('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
+    svg.style.cssText = 'display:block;margin:0 auto;';
+
+    /* 线条 */
+    var edges = [
+      { x1: 280, y1: 40, x2: 180, y2: 100 }, { x1: 280, y1: 40, x2: 380, y2: 100 },
+      { x1: 180, y1: 100, x2: 110, y2: 170 }, { x1: 180, y1: 100, x2: 250, y2: 170 },
+      { x1: 380, y1: 100, x2: 310, y2: 170 }, { x1: 380, y1: 100, x2: 450, y2: 170 }
+    ];
+    for (var i = 0; i < edges.length; i++) {
+      svg.appendChild(mkel('line', { x1: edges[i].x1, y1: edges[i].y1, x2: edges[i].x2, y2: edges[i].y2, stroke: '#d1d5db', 'stroke-width': '1.5' }));
+    }
+
+    /* 节点 */
+    function mkNode(x, y, w, h, text, cls) {
+      var g = mkel('g', {});
+      var rect = mkel('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: '6', fill: cls === 'root' ? 'rgba(245,158,11,.12)' : cls === 'highlight' ? 'rgba(239,68,68,.1)' : 'var(--bg2)', stroke: cls === 'root' ? '#f59e0b' : cls === 'highlight' ? '#ef4444' : '#d1d5db', 'stroke-width': cls === 'root' ? '2' : '1' });
+      var txt = mkel('text', { x: x, y: y + 4, 'text-anchor': 'middle', fill: cls === 'root' ? '#f59e0b' : cls === 'highlight' ? '#ef4444' : '#1a202c', 'font-size': '12', 'font-family': 'monospace', 'font-weight': cls === 'root' ? '700' : '400' });
+      txt.textContent = text;
+      g.appendChild(rect);
+      g.appendChild(txt);
+      return g;
+    }
+
+    svg.appendChild(mkNode(280, 32, 160, 28, 'H_root: 0x9c4f...a1a2', 'root'));
+    svg.appendChild(mkNode(180, 92, 130, 28, 'H_01: 0x5a2b...c4', ''));
+    svg.appendChild(mkNode(380, 92, 130, 28, 'H_23: 0x7e1d...f8', ''));
+    svg.appendChild(mkNode(110, 162, 110, 28, 'Tx_0: 0x91c4...2e', ''));
+    svg.appendChild(mkNode(250, 162, 110, 28, 'Tx_1: 0x2e88...1a', 'highlight'));
+    svg.appendChild(mkNode(310, 162, 110, 28, 'Tx_2: 0x5f2d...71', ''));
+    svg.appendChild(mkNode(450, 162, 110, 28, 'Tx_3: 0xa84c...58', ''));
+
+    el.innerHTML = '';
+    el.appendChild(svg);
+  }
+
+  /* ========== 越权柱状图 ========== */
+  function renderBreachChart() {
+    var el = document.getElementById('chartBreachBars');
+    if (!el || !window.SentinelCharts || !window.SENTINEL) return;
+    var S = window.SENTINEL;
+    window.SentinelCharts.bars(el, {
+      labels: ['跨部门', '密级跃升', '项目越界', '注入诱导'],
+      values: [S.breaches.crossDept, S.breaches.levelJump, S.breaches.projOverreach, S.breaches.injection],
+      color: '#ef4444',
+      unit: '',
+      height: 200
+    });
+  }
+
+  /* ========== 链健康仪表 ========== */
+  function renderHealthCharts() {
+    if (!window.SentinelCharts || !window.SENTINEL) return;
+
+    var tpsEl = document.getElementById('chartGaugeTps');
+    if (tpsEl) {
+      window.SentinelCharts.gauge(tpsEl, {
+        value: 28, min: 0, max: 50, optimal: 40, label: 'TPS', unit: '',
+        size: 180
+      });
+    }
+    var latEl = document.getElementById('chartGaugeLatency');
+    if (latEl) {
+      window.SentinelCharts.gauge(latEl, {
+        value: 1.8, min: 0, max: 5, optimal: 1, label: '确认时延', unit: 's',
+        size: 180
+      });
+    }
+
+    /* 最近区块时间条 */
+    var blkEl = document.getElementById('chartBlocks');
+    if (blkEl && window.SENTINEL) {
+      var blocks = window.SENTINEL.chain.recentBlocks;
+      var labelsB = [];
+      var valsB = [];
+      for (var i = 0; i < blocks.length; i++) {
+        labelsB.push(blocks[i].id);
+        valsB.push(blocks[i].txn);
+      }
+      window.SentinelCharts.bars(blkEl, {
+        labels: labelsB,
+        values: valsB,
+        color: '#3b82f6',
+        unit: 'tx',
+        height: 180
+      });
+    }
+  }
+
+  /* ========== 初始化 ========== */
+  function init() {
+    renderTxTable();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "n_perms": 1000,
+  "observed_raw_auc": 0.93062,
+  "perm_mean": 0.490957,
+  "perm_std": 0.041273,
+  "perm_p2_5": 0.408437,
+  "perm_p97_5": 0.567244,
+  "perm_min": 0.370806,
+  "perm_max": 0.59686,
+  "seed": 20261008,
+  "folds": 5,
+  "features": "RAW combined (timing+cache+cluster+response), per-scale z-score"
+}

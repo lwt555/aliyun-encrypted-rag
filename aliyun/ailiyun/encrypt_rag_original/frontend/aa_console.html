@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AA 策略授权中心 — PriRAG Sentinel</title>
+<style>
+:root{--role:#f59e0b;--bg:#f5f6f8;--bg2:#fff;--brand:#0f6e56;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--t1:#1a202c;--t2:#6b7280;--t3:#9ca3af;--b1:#e5e7eb;--b2:#d1d5db}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:15px;line-height:1.6}
+
+.topbar{display:flex;align-items:center;padding:0 28px;height:60px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100;gap:20px}
+.topbar .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--t1)}
+.topbar .logo .hex{width:22px;height:22px;background:var(--role);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex-shrink:0}
+.topbar .logo span{color:var(--role)}
+.topbar .nav{display:flex;gap:4px;flex:1}
+.topbar .nav button{padding:8px 16px;border:none;background:transparent;color:var(--t2);font-size:14px;border-radius:8px;cursor:pointer;transition:.2s;font-weight:500;font-family:inherit}
+.topbar .nav button:hover{background:rgba(245,158,11,.08);color:var(--role)}
+.topbar .nav button.on{background:rgba(245,158,11,.12);color:var(--role);font-weight:600}
+
+.container{max-width:1160px;margin:0 auto;padding:28px 24px}
+.page{display:none}
+.page.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{text-align:center;padding:24px 0 20px}
+.ph h1{font-size:22px;font-weight:800;}
+.ph h1 .gold{color:var(--role)}
+.ph p{font-size:14px;color:var(--t2);margin:4px auto 0}
+
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:22px;margin-bottom:20px}
+.ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--t1)}
+.ct::before{content:'';width:3px;height:18px;background:var(--role);border-radius:2px}
+
+/* Stats */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:20px;text-align:center;transition:.2s}
+.stat:hover{border-color:var(--role)}
+.stat .st-val{font-size:36px;font-weight:800;color:var(--t1);line-height:1}
+.stat .st-label{font-size:12px;color:var(--t2);margin-top:4px;font-weight:500}
+
+/* Approval */
+.approval-row{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg);border:1px solid var(--b1);border-radius:10px;margin-bottom:8px}
+.approval-row .ar-agent{flex:1;min-width:0}
+.approval-row .ar-name{font-weight:700;font-size:14px}
+.approval-row .ar-attrs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;font-family:'Cascadia Code','Consolas',monospace}
+.badge-grant{background:rgba(16,185,129,.12);color:var(--success);border:1px solid rgba(16,185,129,.25)}
+.badge-pend{background:rgba(245,158,11,.12);color:var(--role);border:1px solid rgba(245,158,11,.25)}
+.badge-revoked{background:rgba(239,68,68,.1);color:var(--danger);border:1px solid rgba(239,68,68,.2)}
+.badge-blue{background:rgba(59,130,246,.1);color:var(--info);border:1px solid rgba(59,130,246,.2)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:9px 12px;text-align:left;font-size:11px;color:var(--t3);border-bottom:2px solid var(--b1);font-weight:600}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--b1)}
+.tbl tr:hover td{background:rgba(245,158,11,.02)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:inherit}
+.btn-primary{background:var(--role);color:#fff;}
+.btn-primary:hover{background:#d97706;}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-danger{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:var(--danger)}
+
+/* KPI */
+.kpi-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13px}
+.kpi-row+.kpi-row{border-top:1px solid var(--b1)}
+.kpi-row .kpi-key{color:var(--t2)}
+.kpi-row .kpi-val{font-weight:700;font-family:'Cascadia Code','Consolas',monospace;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+@media(max-width:768px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="hex"></div>PriRAG<span> Policy Authority</span></div>
+  <div class="nav">
+    <button class="on" onclick="showTab('overview')">总览</button>
+    <button onclick="showTab('approval')">Agent 审批</button>
+    <button onclick="showTab('keys')">密钥台账</button>
+    <button onclick="showTab('attributes')">属性体系</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ 总览 ═══════════ -->
+<div class="page on" id="tab-overview">
+  <div class="ph"><h1>策略授权中心 <span class="gold">/ AA</span></h1><p>属性凭证签发 · Agent 注册审批</p></div>
+
+  <div class="g4">
+    <div class="stat"><div class="st-val" style="color:var(--info);">256-bit</div><div class="st-label">双线性群阶 p</div></div>
+    <div class="stat"><div class="st-val" style="color:var(--success);">HSM</div><div class="st-label">MSK 托管</div></div>
+    <div class="stat"><div class="st-val" id="totalAgents">6</div><div class="st-label">已注册 Agent</div></div>
+    <div class="stat"><div class="st-val" style="color:var(--role);" id="pendingCount">3</div><div class="st-label">待审批</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">系统参数</div>
+      <div class="kpi-row"><span class="kpi-key">映射 e</span><span class="kpi-val">e: G1 x G1 → G_T</span></div>
+      <div class="kpi-row"><span class="kpi-key">群阶 p</span><span class="kpi-val">0x8f3a...d21b</span></div>
+      <div class="kpi-row"><span class="kpi-key">PK 哈希</span><span class="kpi-val" style="color:var(--success);">0x77c1...e3</span></div>
+      <div class="kpi-row"><span class="kpi-key">共识</span><span class="kpi-val" id="consensusInfo">PBFT · 7节点</span></div>
+    </div>
+    <div class="card">
+      <div class="ct">签发趋势 (本周)</div>
+      <div id="chartIssuance" style="min-height:180px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Agent 审批 ═══════════ -->
+<div class="page" id="tab-approval" style="display:none">
+  <div class="ph"><h1>Agent 注册审批 <span class="gold">/ Registration</span></h1><p>审批通过后签发 CP-ABE 属性私钥</p></div>
+
+  <div class="card">
+    <div class="ct">待审批队列 <span style="margin-left:auto;font-size:12px;color:var(--t3);font-weight:400;">共 3 项</span></div>
+    <div id="approvalList">
+      <div class="approval-row">
+        <div class="ar-agent"><div class="ar-name">🤖 DataMiner 分析体</div><div style="font-size:11px;color:var(--t3);font-family:monospace;">TID_9F2A</div><div class="ar-attrs"><span class="badge badge-pend">部门: 数据</span><span class="badge badge-pend">密级: L3</span><span class="badge badge-pend">LLM: DeepSeek-V3</span></div></div>
+        <div><button class="btn btn-primary btn-sm" onclick="approve(this)">签发凭证</button><button class="btn btn-danger btn-sm" onclick="reject(this)">驳回</button></div>
+      </div>
+      <div class="approval-row">
+        <div class="ar-agent"><div class="ar-name">🤖 ProcureBot 采购体</div><div style="font-size:11px;color:var(--t3);font-family:monospace;">TID_3C71</div><div class="ar-attrs"><span class="badge badge-pend">部门: 采购</span><span class="badge badge-pend">密级: L2</span><span class="badge badge-pend">LLM: Qwen-Plus</span></div></div>
+        <div><button class="btn btn-primary btn-sm" onclick="approve(this)">签发凭证</button><button class="btn btn-danger btn-sm" onclick="reject(this)">驳回</button></div>
+      </div>
+      <div class="approval-row">
+        <div class="ar-agent"><div class="ar-name">🤖 AuditAgent 审计体</div><div style="font-size:11px;color:var(--t3);font-family:monospace;">TID_B0E4</div><div class="ar-attrs"><span class="badge badge-pend">部门: 审计</span><span class="badge badge-pend">密级: L4</span><span class="badge badge-pend">LLM: Claude-Sonnet</span></div></div>
+        <div><button class="btn btn-primary btn-sm" onclick="approve(this)">签发凭证</button><button class="btn btn-danger btn-sm" onclick="reject(this)">驳回</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">KeyGen 签发流程</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
+      <div style="padding:14px 8px;background:var(--bg);border-radius:8px;"><div style="font-size:20px;font-weight:800;color:var(--role);margin-bottom:4px;">①</div><div style="font-weight:600;font-size:12px;">属性指纹绑定</div></div>
+      <div style="padding:14px 8px;background:var(--bg);border-radius:8px;"><div style="font-size:20px;font-weight:800;color:var(--role);margin-bottom:4px;">②</div><div style="font-weight:600;font-size:12px;">私钥分量生成</div></div>
+      <div style="padding:14px 8px;background:var(--bg);border-radius:8px;"><div style="font-size:20px;font-weight:800;color:var(--role);margin-bottom:4px;">③</div><div style="font-weight:600;font-size:12px;">PK 哈希上链</div></div>
+      <div style="padding:14px 8px;background:var(--bg);border-radius:8px;"><div style="font-size:20px;font-weight:800;color:var(--role);margin-bottom:4px;">④</div><div style="font-weight:600;font-size:12px;">密钥安全分发</div></div>
+    </div>
+    <div id="keygenResult" style="margin-top:12px;padding:12px 16px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:8px;display:none;"><span class="badge badge-grant">签发完成</span><span style="font-size:13px;margin-left:10px;">SK_attr 已生成 · PK 哈希已上链</span></div>
+  </div>
+</div>
+
+<!-- ═══════════ 密钥台账 ═══════════ -->
+<div class="page" id="tab-keys" style="display:none">
+  <div class="ph"><h1>密钥分发台账 <span class="gold">/ Ledger</span></h1><p>已签发 CP-ABE 属性密钥记录</p></div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Agent (FID)</th><th>属性集</th><th>PK 哈希</th><th>签发时间</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><b>💹 FinOps</b><br><span style="font-family:monospace;font-size:11px;color:var(--t3);">FID 0x3f4a...b92c</span></td><td><span class="badge badge-grant">财务</span><span class="badge badge-grant">L3</span></td><td style="font-family:monospace;font-size:12px;">0x91c4...2e</td><td>2026-06-01 09:14</td><td><span class="badge badge-grant">已登记</span></td></tr>
+        <tr><td><b>👥 PeopleOps</b><br><span style="font-family:monospace;font-size:11px;color:var(--t3);">FID 0x7c21...a90f</span></td><td><span class="badge badge-grant">人力</span><span class="badge badge-grant">L2</span></td><td style="font-family:monospace;font-size:12px;">0x33a7...9d</td><td>2026-06-01 09:16</td><td><span class="badge badge-grant">已登记</span></td></tr>
+        <tr><td><b>⚙️ CodePilot</b><br><span style="font-family:monospace;font-size:11px;color:var(--t3);">FID 0xe8b4...1d3c</span></td><td><span class="badge badge-grant">研发</span><span class="badge badge-grant">L4</span><span class="badge badge-grant">NextGen</span></td><td style="font-family:monospace;font-size:12px;">0x5f2d...71</td><td>2026-06-01 09:21</td><td><span class="badge badge-grant">已登记</span></td></tr>
+        <tr><td><b>⚖️ LexGuard</b><br><span style="font-family:monospace;font-size:11px;color:var(--t3);">FID 0x6a9e...83d4</span></td><td><span class="badge badge-grant">法务</span><span class="badge badge-grant">L3</span></td><td style="font-family:monospace;font-size:12px;">0xc7f1...83</td><td>2026-06-01 09:30</td><td><span class="badge badge-grant">已登记</span></td></tr>
+        <tr><td><b>👔 C-Suite</b><br><span style="font-family:monospace;font-size:11px;color:var(--t3);">FID 0x0b3a...55ee</span></td><td><span class="badge badge-grant">高管</span><span class="badge badge-grant">L5</span></td><td style="font-family:monospace;font-size:12px;">0x2e88...1a</td><td>2026-06-01 09:33</td><td><span class="badge badge-grant">已登记</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ 属性体系 ═══════════ -->
+<div class="page" id="tab-attributes" style="display:none">
+  <div class="ph"><h1>企业属性体系 <span class="gold">/ Taxonomy</span></h1><p>CP-ABE 策略原子条件分类</p></div>
+
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card"><div class="ct">部门</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge badge-grant">财务</span><span class="badge badge-grant">人力</span><span class="badge badge-grant">研发</span><span class="badge badge-grant">法务</span><span class="badge badge-grant">销售</span><span class="badge badge-grant">审计</span><span class="badge badge-grant">高管</span><span class="badge badge-grant">数据</span><span class="badge badge-grant">采购</span>
+      </div>
+    </div>
+    <div class="card"><div class="ct">角色</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge badge-pend">分析体</span><span class="badge badge-pend">助手体</span><span class="badge badge-pend">工程体</span><span class="badge badge-pend">合规体</span><span class="badge badge-pend">决策体</span><span class="badge badge-pend">审计体</span><span class="badge badge-pend">执行体</span>
+      </div>
+    </div>
+    <div class="card"><div class="ct">密级</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge badge-grant">L1 公开</span><span class="badge badge-grant">L2 内部</span><span class="badge badge-pend">L3 机密</span><span class="badge badge-revoked">L4 绝密</span><span class="badge badge-revoked">L5 核心</span>
+      </div>
+    </div>
+    <div class="card"><div class="ct">项目</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge badge-grant">集团并表</span><span class="badge badge-grant">NextGen</span><span class="badge badge-pend">Alpha</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 属性→Agent 映射热力图 -->
+  <div class="card">
+    <div class="ct">属性 → Agent 覆盖度矩阵 (%)</div>
+    <div id="chartMatrix" style="min-height:200px;overflow-x:auto;"></div>
+  </div>
+</div>
+
+</div>
+
+<script src="../sentinel-data.js"></script>
+<script src="../sentinel-charts.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function showTab(t) {
+    var tabs = ['overview', 'approval', 'keys', 'attributes'];
+    for (var i = 0; i < tabs.length; i++) {
+      document.getElementById('tab-' + tabs[i]).style.display = tabs[i] === t ? 'block' : 'none';
+    }
+    var labels = { overview: '总览', approval: '审批', keys: '密钥', attributes: '属性' };
+    var btns = document.querySelectorAll('.nav button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('on', btns[j].textContent.indexOf(labels[t]) !== -1);
+    }
+    if (t === 'attributes') renderAttrMatrix();
+  }
+  window.showTab = showTab;
+
+  function approve(btn) {
+    btn.textContent = '✓ 已签发';
+    btn.disabled = true;
+    btn.style.background = 'var(--success)';
+    var r = document.getElementById('keygenResult');
+    if (r) r.style.display = 'block';
+    window.toast('凭证已签发 · PK 哈希已上链', 'allow');
+  }
+  window.approve = approve;
+
+  function reject(btn) {
+    var row = btn.closest('.approval-row');
+    row.style.opacity = '0.4';
+    btn.textContent = '已驳回';
+    btn.disabled = true;
+    window.toast('申请已驳回', 'deny');
+  }
+  window.reject = reject;
+
+  /* 属性→Agent 映射热力图 */
+  function renderAttrMatrix() {
+    var el = document.getElementById('chartMatrix');
+    if (!el || !window.SentinelCharts || !window.SENTINEL) return;
+    var attrs = window.SENTINEL.attributes;
+    var rowLabels = [];
+    var values = [];
+    var colLabels = ['L1', 'L2', 'L3', 'L4', 'L5'];
+    for (var i = 0; i < attrs.length; i++) {
+      rowLabels.push(attrs[i].name);
+      var row = [];
+      var base = attrs[i].agents;
+      for (var j = 0; j < 5; j++) {
+        /* 模拟分布: 部门 Agent 数 × 密级权重 */
+        row.push(Math.min(1, (base / 52) * (0.3 + 0.15 * j) + Math.random() * 0.05));
+      }
+      values.push(row);
+    }
+    window.SentinelCharts.matrix(el, {
+      rowLabels: rowLabels,
+      colLabels: colLabels,
+      values: values,
+      color: '#f59e0b'
+    });
+  }
+
+  /* 签发趋势柱状图 */
+  function renderIssuanceChart() {
+    var el = document.getElementById('chartIssuance');
+    if (!el || !window.SentinelCharts || !window.SENTINEL) return;
+    var iss = window.SENTINEL.issuance;
+    var labels = [];
+    var vals = [];
+    for (var i = 0; i < iss.length; i++) {
+      labels.push(iss[i].d);
+      vals.push(iss[i].count);
+    }
+    window.SentinelCharts.bars(el, {
+      labels: labels,
+      values: vals,
+      color: '#f59e0b',
+      unit: '',
+      height: 170
+    });
+  }
+
+  /* 初始化 */
+  function init() {
+    renderIssuanceChart();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

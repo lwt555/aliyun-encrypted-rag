@@ -1,0 +1,15 @@
+{
+  "name": "hotpotqa",
+  "queries_path": "D:\\test-aliyun\\aliyun\\ailiyun\\datasets\\hotpotqa\\queries.jsonl",
+  "qrels_path": "D:\\test-aliyun\\aliyun\\ailiyun\\datasets\\hotpotqa\\qrels\\test.tsv",
+  "total_queries_with_qrels": 7405,
+  "sampled": 500,
+  "qrels_rows": 1000,
+  "unique_gold_docs": 995,
+  "E_1_over_R": 0.5,
+  "criterion1_upper_points": 50.0,
+  "seed": 20261008,
+  "qrel_subsets": [
+    "test.tsv"
+  ]
+}

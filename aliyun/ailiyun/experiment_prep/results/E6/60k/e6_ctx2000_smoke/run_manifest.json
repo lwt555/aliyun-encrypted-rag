@@ -1,0 +1,18 @@
+{
+  "experiment": "E6",
+  "run_id": "e6_ctx2000_smoke",
+  "scale": "60k",
+  "queries": 50,
+  "systems": "vp_rag,local_rag",
+  "top_k": 30,
+  "candidate_k": 200,
+  "context_docs": 5,
+  "context_chars": 2000,
+  "coarse_n": 5,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "seed": 20261008,
+  "stage": "evaluate",
+  "rubric": "custom five-dimension (relevance/faithfulness/completeness/fluency/helpfulness); NOT RAGAS/ARES",
+  "note": "judge 与生成器为同一模型时存在自我偏好，论文需说明并做人工抽检"
+}

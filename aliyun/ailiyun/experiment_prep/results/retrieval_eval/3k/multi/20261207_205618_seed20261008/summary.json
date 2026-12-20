@@ -1,0 +1,124 @@
+{
+  "experiment": "retrieval_eval",
+  "variant": "multi",
+  "scale": "3k",
+  "query_source": "scale",
+  "num_queries": 3,
+  "repeats": 1,
+  "seed": 20261008,
+  "B": 200,
+  "k": 30,
+  "cutoffs": [
+    30,
+    50,
+    200
+  ],
+  "N": 2,
+  "aggregate": {
+    "recall@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "precision@30": {
+      "mean": 0.03333333333333333,
+      "std": 0.0
+    },
+    "f1@30": {
+      "mean": 0.06451612903225806,
+      "std": 0.0
+    },
+    "ndcg@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "map@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "recall@50": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "precision@50": {
+      "mean": 0.02,
+      "std": 0.0
+    },
+    "f1@50": {
+      "mean": 0.0392156862745098,
+      "std": 0.0
+    },
+    "ndcg@50": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "map@50": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "recall@200": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "precision@200": {
+      "mean": 0.005,
+      "std": 0.0
+    },
+    "f1@200": {
+      "mean": 0.009950248756218907,
+      "std": 0.0
+    },
+    "ndcg@200": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "map@200": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "time_avg": {
+      "mean": 4.176049566672494,
+      "std": 0.0
+    }
+  },
+  "per_run": [
+    {
+      "run": 0,
+      "queries": 3,
+      "recall": 1.0,
+      "precision": 0.03333333333333333,
+      "f1": 0.06451612903225806,
+      "ndcg": 1.0,
+      "map": 1.0,
+      "recall@30": 1.0,
+      "precision@30": 0.03333333333333333,
+      "f1@30": 0.06451612903225806,
+      "ndcg@30": 1.0,
+      "map@30": 1.0,
+      "recall@50": 1.0,
+      "precision@50": 0.02,
+      "f1@50": 0.0392156862745098,
+      "ndcg@50": 1.0,
+      "map@50": 1.0,
+      "recall@200": 1.0,
+      "precision@200": 0.005,
+      "f1@200": 0.009950248756218907,
+      "ndcg@200": 1.0,
+      "map@200": 1.0,
+      "time_avg": 4.176049566672494,
+      "time_total": 12.528148700017482
+    }
+  ],
+  "timings": {
+    "aes_init_s": 0.011644601821899414,
+    "he_init_s": 0.2200477123260498,
+    "public_context_s": 0.4315154552459717,
+    "aes_encrypt_docs_s": 0.0262453556060791,
+    "cluster_s": 0.005125761032104492,
+    "index_build_s": 0.002966642379760742,
+    "he_encrypt_centroids_s": 0.008580923080444336,
+    "aes_encrypt_contents_s": 0.07865762710571289,
+    "he_encrypt_queries_s": 0.013544082641601562,
+    "warmup_s": 4.104045867919922
+  },
+  "qrels_docs_missing_from_corpus": 0
+}

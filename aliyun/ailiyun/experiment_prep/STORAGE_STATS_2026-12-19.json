@@ -1,0 +1,105 @@
+{
+  "cluster_structure": {
+    "n_leaf_clusters": 21,
+    "n_nodes": 26,
+    "n_leaf_nodes": 21,
+    "n_internal_nodes": 5,
+    "n_cluster_centers": 21,
+    "cluster_sizes": {
+      "1": 1021,
+      "2": 1288,
+      "3": 1345,
+      "4": 1711,
+      "5": 1095,
+      "6": 3177,
+      "8": 1385,
+      "9": 1564,
+      "10": 1402,
+      "11": 871,
+      "12": 1396,
+      "14": 1302,
+      "15": 1512,
+      "16": 968,
+      "17": 1234,
+      "18": 1244,
+      "20": 1296,
+      "21": 1520,
+      "22": 1284,
+      "23": 1939,
+      "24": 1446
+    },
+    "size_min": 871,
+    "size_max": 3177,
+    "size_mean": 1428.5714285714287,
+    "size_median": 1345.0
+  },
+  "ckks": {
+    "poly_modulus_degree": 8192,
+    "coeff_mod_bit_sizes": [
+      60,
+      40,
+      40,
+      60
+    ],
+    "global_scale": 1099511627776,
+    "plaintext_dim": 1024,
+    "encrypted_vector_bytes": 334353,
+    "encrypted_vector_KB": 326.52,
+    "encrypted_score_bytes": 235357,
+    "encrypted_score_KB": 229.84,
+    "encrypt_vector_s": 0.0048,
+    "encrypted_dot_s": 0.0102,
+    "decrypted_dot_example": -0.03973463576367573
+  },
+  "aes": {
+    "vector_ciphertext_bytes": 4260,
+    "tag_bytes": 16,
+    "total_bytes": 4276
+  },
+  "representatives_30k": {
+    "n_leaf_clusters": 21,
+    "n_internal_nodes": 5,
+    "n_total_nodes_including_root": 26,
+    "n_encrypted_centroids_in_original_impl": 21,
+    "note": "original run_qrels encrypts only cluster.cluster_centers (leaf centroids); internal node centers are not encrypted/sent",
+    "leaf_centroid_storage_bytes": 7021413,
+    "leaf_centroid_storage_MB": 7.021,
+    "if_leaf_plus_internal_all_encrypted_bytes": 8693178,
+    "if_leaf_plus_internal_all_encrypted_MB": 8.693
+  },
+  "merkle_proof": {
+    "30000": {
+      "depth": 15,
+      "raw_sibling_bytes": 480,
+      "json_list_approx_bytes": 1125
+    },
+    "180000": {
+      "depth": 18,
+      "raw_sibling_bytes": 576,
+      "json_list_approx_bytes": 1350
+    }
+  },
+  "existing_store_snapshots": {
+    "source": "experiment_prep/CHECKLIST_V2_GAP_REPORT.md",
+    "12k": {
+      "records": 16000,
+      "store_write_MB": 20.1,
+      "per_record_bytes": 1318,
+      "content_cipher_mean_bytes": 488
+    },
+    "60k": {
+      "records": 64000,
+      "store_write_MB": 83.8,
+      "per_record_bytes": 1345,
+      "content_cipher_mean_bytes": 469
+    },
+    "120k": {
+      "records": 124000,
+      "store_write_MB": 163.2,
+      "per_record_bytes": 1351,
+      "content_cipher_mean_bytes": 469
+    },
+    "180k": "not measured",
+    "note": "store_write.json is metadata + text content_cipher; he_vector is null; not the 1024-d vector ciphertext accounting"
+  }
+}

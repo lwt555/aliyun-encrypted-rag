@@ -1,0 +1,5 @@
+{
+  "n_queries": 500,
+  "exact_top5_match_rate": 1.0,
+  "mean_overlap_5": 1.0
+}

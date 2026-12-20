@@ -1,0 +1,92 @@
+{
+  "experiment": "E2",
+  "run_id": "20261210_201730",
+  "seed": 20261008,
+  "args": {
+    "scales": "60k,180k",
+    "data_root": null,
+    "cache_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag\\temp_experiment_data",
+    "output_root": "D:\\test-aliyun\\aliyun\\ailiyun\\experiment_prep\\results",
+    "experiment": "E2",
+    "query_source": "full",
+    "queries": 500,
+    "repeats": 1,
+    "seed": 20261008,
+    "top_k": 30,
+    "coarse_n": 5,
+    "batch": 16,
+    "verify_modes": "defensed,verification_off",
+    "padding_buckets": "0,4096",
+    "delta_ratio": 0.0,
+    "max_delta_records": 500,
+    "max_cluster_size": 5000,
+    "tree_depth": 4,
+    "branching_factor": 5,
+    "dry_run": false,
+    "current_scale": "180k",
+    "current_run_id": "20261210_201730"
+  },
+  "config_hash": "b2935e6c8906218a",
+  "git_commit": "2b1dca8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.16 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:36:16) [MSC v.1942 64 bit (AMD64)]",
+  "queries": 500,
+  "capability_fetch": {
+    "crypto_init_s": 0.7604,
+    "public_context_bytes": 35476976,
+    "abe_keygen": 1
+  },
+  "scales": {
+    "60k": {
+      "r0_defensed_pad0": {
+        "anchor_build_s": 0.169,
+        "rows": 500
+      },
+      "r0_defensed_pad4096": {
+        "anchor_build_s": 0.169,
+        "rows": 500
+      },
+      "r0_verification_off_pad0": {
+        "anchor_build_s": 0.169,
+        "rows": 500
+      },
+      "r0_verification_off_pad4096": {
+        "anchor_build_s": 0.169,
+        "rows": 500
+      },
+      "corpus": 60000,
+      "queries": 500,
+      "leaf_clusters": 25,
+      "delta_records": 0,
+      "cluster_build_s": 45.237,
+      "encrypt_s": 1.623,
+      "content_cipher_bytes": 65931626
+    },
+    "180k": {
+      "r0_defensed_pad0": {
+        "anchor_build_s": 0.443,
+        "rows": 500
+      },
+      "r0_defensed_pad4096": {
+        "anchor_build_s": 0.443,
+        "rows": 500
+      },
+      "r0_verification_off_pad0": {
+        "anchor_build_s": 0.443,
+        "rows": 500
+      },
+      "r0_verification_off_pad4096": {
+        "anchor_build_s": 0.443,
+        "rows": 500
+      },
+      "corpus": 180000,
+      "queries": 500,
+      "leaf_clusters": 109,
+      "delta_records": 0,
+      "cluster_build_s": 103.728,
+      "encrypt_s": 4.011,
+      "content_cipher_bytes": 197543809
+    }
+  }
+}

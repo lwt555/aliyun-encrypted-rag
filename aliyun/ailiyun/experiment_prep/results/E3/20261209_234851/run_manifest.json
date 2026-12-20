@@ -1,0 +1,31 @@
+{
+  "experiment": "E3",
+  "run_id": "20261209_234851",
+  "scale": "3k",
+  "corpus_size": 3000,
+  "queries": 1000,
+  "top_k": 30,
+  "replace_ratio": 0.1,
+  "attacks": [
+    "clean",
+    "c1",
+    "c2",
+    "c3",
+    "f1",
+    "f2"
+  ],
+  "policy_public": "dept:IT",
+  "policy_sensitive": "dept:IT AND clearance:secret",
+  "user_attrs": "dept:IT,role:user",
+  "seed": 20261008,
+  "pool": {
+    "public": 2500,
+    "sensitive": 500
+  },
+  "timing_s": {
+    "abe_encrypt": 0.079,
+    "merkle_build": 0.008,
+    "total": 9.114
+  },
+  "note": "响应层注入模拟；不使用检索/GPU。真实检索与 Recall 下降需在 GPU 空闲时另跑。"
+}

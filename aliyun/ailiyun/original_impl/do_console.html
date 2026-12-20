@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DO 数据治理方 — PriRAG Sentinel</title>
+<style>
+:root{--role:#10b981;--brand:#0f6e56;--bg:#f5f6f8;--bg2:#fff;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--t1:#1a202c;--t2:#6b7280;--t3:#9ca3af;--b1:#e5e7eb;--b2:#d1d5db}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:15px;line-height:1.6}
+
+.topbar{display:flex;align-items:center;padding:0 28px;height:60px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100;gap:20px}
+.topbar .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--t1)}
+.topbar .logo .hex{width:22px;height:22px;background:var(--role);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex-shrink:0}
+.topbar .logo span{color:var(--role)}
+.topbar .nav{display:flex;gap:4px;flex:1}
+.topbar .nav button{padding:8px 16px;border:none;background:transparent;color:var(--t2);font-size:14px;border-radius:8px;cursor:pointer;transition:.2s;font-weight:500;font-family:inherit}
+.topbar .nav button:hover{background:rgba(16,185,129,.08);color:var(--role)}
+.topbar .nav button.on{background:rgba(16,185,129,.12);color:var(--role);font-weight:600}
+
+.container{max-width:1100px;margin:0 auto;padding:28px 24px}
+.page{display:none}
+.page.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{text-align:center;padding:24px 0 20px}
+.ph h1{font-size:22px;font-weight:800;}
+.ph h1 .em{color:var(--role)}
+.ph p{font-size:14px;color:var(--t2);margin:4px auto 0}
+
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:22px;margin-bottom:20px}
+.ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--t1)}
+.ct::before{content:'';width:3px;height:18px;background:var(--role);border-radius:2px}
+
+/* Upload */
+.upload-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.upload-zone{border:2px dashed var(--b2);border-radius:14px;padding:36px 24px;text-align:center;transition:.3s;cursor:pointer;background:var(--bg);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.upload-zone:hover,.upload-zone.has-file{border-color:var(--role);background:rgba(16,185,129,.04)}
+.upload-zone .uz-icon{font-size:42px;margin-bottom:8px;transition:.3s}
+.upload-zone .uz-name{font-size:14px;font-weight:600;color:var(--t1);margin-top:4px;word-break:break-all;display:none}
+.upload-zone .uz-size{font-size:11px;color:var(--t3);margin-top:2px;display:none}
+.upload-zone .uz-hint{font-size:13px;color:var(--t3);line-height:1.5}
+.upload-zone .uz-reselect{font-size:12px;color:var(--role);cursor:pointer;margin-top:8px;text-decoration:underline;display:none}
+
+/* Form */
+.f-lbl{font-size:11px;color:var(--t3);margin-bottom:4px;font-weight:600}
+.f-inp,.f-sel{padding:10px 14px;border:1px solid var(--b1);border-radius:9px;background:var(--bg);color:var(--t1);font-size:14px;outline:none;width:100%;transition:.2s}
+.f-inp:focus,.f-sel:focus{border-color:var(--role)}
+.f-sel{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:34px;font-family:inherit}
+.form-group{margin-bottom:12px}
+
+/* Attribute chips */
+.attr-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.attr-chip{padding:5px 12px;border:1px solid var(--b2);border-radius:18px;font-size:11px;cursor:pointer;transition:.2s;background:var(--bg);color:var(--t2);user-select:none}
+.attr-chip:hover{border-color:var(--role);color:var(--role)}
+.attr-chip.on{background:rgba(16,185,129,.12);color:var(--role);border-color:var(--role);font-weight:600}
+
+/* Processing pipeline */
+.processing-panel{background:var(--bg2);border:1px solid var(--b1);border-radius:14px;padding:24px;margin-top:20px;display:none}
+.proc-step{display:flex;align-items:flex-start;gap:14px;padding:16px 0;position:relative;opacity:.3;transition:.4s}
+.proc-step+.proc-step{border-top:1px solid var(--b1)}
+.proc-step.active{opacity:1}
+.proc-step.done{opacity:.85}
+.proc-step .ps-icon-wrap{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:.4s;background:var(--bg);border:2px solid var(--b1)}
+.proc-step.active .ps-icon-wrap{border-color:var(--role);background:rgba(16,185,129,.08)}
+.proc-step.done .ps-icon-wrap{background:var(--role);border-color:var(--role)}
+.proc-step .ps-body{flex:1;min-width:0}
+.proc-step .ps-title{font-weight:700;font-size:13px;margin-bottom:2px}
+.proc-step.done .ps-title{color:var(--role)}
+.proc-step .ps-detail{font-size:11px;color:var(--t3);font-family:'Cascadia Code','Consolas',monospace}
+.ps-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px}
+.ps-status.pending{background:rgba(245,158,11,.1);color:var(--warning)}
+.ps-status.running{background:rgba(59,130,246,.1);color:var(--info);animation:blink 1s infinite}
+.ps-status.done{background:rgba(16,185,129,.12);color:var(--role)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* Enc pipeline */
+.enc-pipe{display:flex;align-items:stretch;gap:0;margin-top:16px;overflow-x:auto}
+.enc-step{flex:1;min-width:120px;border:1px solid var(--b1);border-radius:10px;padding:16px 12px;text-align:center;transition:all .5s;opacity:.3;background:var(--bg2)}
+.enc-step:hover{border-color:var(--role)}
+.enc-step.done{border-color:var(--role);background:rgba(16,185,129,.04);opacity:1}
+.enc-step .es-icon{font-size:30px;margin-bottom:6px}
+.enc-step .es-title{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.enc-step.done .es-title{color:var(--role)}
+.enc-arrow{align-self:center;font-size:20px;color:var(--b2);flex-shrink:0;margin:0 -4px}
+.enc-step.done+.enc-arrow{color:var(--role)}
+
+/* Result card */
+.result-card{background:rgba(16,185,129,.05);border:2px solid var(--role);border-radius:14px;padding:24px;margin-top:20px;display:none}
+.result-card .rc-header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.result-card .rc-icon{font-size:36px}
+.result-card .rc-title{font-weight:800;font-size:18px;color:var(--role)}
+.result-card .rc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result-card .rc-item{background:var(--bg2);border:1px solid var(--b1);border-radius:9px;padding:12px;text-align:center}
+.result-card .rc-val{font-weight:800;font-size:18px;color:var(--t1)}
+.result-card .rc-label{font-size:10px;color:var(--t3);margin-top:2px}
+.result-card .rc-policy{font-family:'Cascadia Code','Consolas',monospace;font-size:11px;color:var(--warning);background:rgba(245,158,11,.05);padding:9px 12px;border-radius:7px;margin-top:12px}
+
+/* Asset row */
+.asset-row{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg);border:1px solid var(--b1);border-radius:10px;margin-bottom:7px;transition:.2s}
+.asset-row:hover{border-color:var(--role)}
+.asset-row .ar-icon{font-size:26px;flex-shrink:0}
+.asset-row .ar-info{flex:1;min-width:0}
+.asset-row .ar-name{font-weight:700;font-size:14px}
+.asset-row .ar-meta{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;font-family:'Cascadia Code','Consolas',monospace}
+.badge-green{background:rgba(16,185,129,.12);color:var(--role);border:1px solid rgba(16,185,129,.25)}
+.badge-gold{background:rgba(245,158,11,.12);color:var(--warning);border:1px solid rgba(245,158,11,.25)}
+.badge-avail{background:rgba(16,185,129,.12);color:#067a4a;border:1px solid var(--role);padding:4px 10px;font-size:12px;font-weight:700;border-radius:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:inherit}
+.btn-primary{background:var(--role);color:#fff;}
+.btn-primary:hover{background:#059669;}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-outline{background:transparent;border:1px solid var(--b2);color:var(--t2)}
+.btn-outline:hover{border-color:var(--role);color:var(--role)}
+
+/* Cluster canvas */
+.cluster-visual{background:var(--bg);border:1px solid var(--b1);border-radius:12px;padding:20px;text-align:center}
+.cluster-visual canvas{max-width:100%}
+
+/* Two col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* Chart boxes */
+.cht-box{min-height:160px;}
+
+@media(max-width:768px){.upload-layout,.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="hex"></div>PriRAG<span> Data Owner</span></div>
+  <div class="nav">
+    <button class="on" onclick="showTab('upload')">资产入库</button>
+    <button onclick="showTab('encrypt')">加密管线</button>
+    <button onclick="showTab('cluster')">密态聚类</button>
+    <button onclick="showTab('policy')">策略编排</button>
+    <button onclick="showTab('assets')">资产管理</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ 资产入库 ═══════════ -->
+<div class="page on" id="tab-upload">
+  <div class="ph"><h1>资产入库 <span class="em">/ Asset Onboarding</span></h1><p>选择企业知识文档，完成加密处理与链上锚定</p></div>
+
+  <div class="card" id="uploadFormSection">
+    <div class="ct">Step 1 · 选择文件并配置资产属性</div>
+    <div class="upload-layout">
+      <div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+          <div class="uz-icon" id="uzIcon">📁</div>
+          <div class="uz-hint" id="uzHint">点击选择企业知识文档<br>PDF · Word · Markdown · TXT · CSV</div>
+          <div class="uz-name" id="uzName"></div>
+          <div class="uz-size" id="uzSize"></div>
+          <div class="uz-reselect" id="uzReselect" onclick="event.stopPropagation();clearFile()">重新选择</div>
+          <input type="file" id="fileInput" style="display:none" onchange="handleFile(this)" accept=".pdf,.doc,.docx,.md,.txt,.csv,.json,.xml">
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <div class="f-lbl">资产名称 <span style="color:var(--danger)">*</span></div>
+          <input class="f-inp" id="assetName" placeholder="例如：并购尽调与估值模型" style="font-family:inherit;">
+        </div>
+        <div class="form-group">
+          <div class="f-lbl">业务类别 <span style="color:var(--danger)">*</span></div>
+          <select class="f-sel" id="bizCategory">
+            <option value="">请选择</option>
+            <option value="财务">财务</option><option value="人力">人力</option><option value="研发">研发</option>
+            <option value="法务">法务</option><option value="销售">销售</option><option value="审计">审计</option>
+            <option value="高管">高管</option><option value="数据">数据</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="f-lbl">数据密级 <span style="color:var(--danger)">*</span></div>
+          <select class="f-sel" id="clearance">
+            <option value="1">L1 · 公开</option><option value="2">L2 · 内部</option>
+            <option value="3">L3 · 机密</option><option value="4" selected>L4 · 绝密</option>
+            <option value="5">L5 · 核心</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="f-lbl">访问策略属性 (复选)</div>
+          <div class="attr-chips" id="attrChips">
+            <span class="attr-chip on" data-attr="部门=财务" onclick="toggleChip(this)">部门 = 财务</span>
+            <span class="attr-chip on" data-attr="部门=研发" onclick="toggleChip(this)">部门 = 研发</span>
+            <span class="attr-chip" data-attr="部门=法务" onclick="toggleChip(this)">部门 = 法务</span>
+            <span class="attr-chip" data-attr="部门=人力" onclick="toggleChip(this)">部门 = 人力</span>
+            <span class="attr-chip on" data-attr="密级=L4" onclick="toggleChip(this)">密级 ≥ L4</span>
+            <span class="attr-chip" data-attr="项目=NextGen" onclick="toggleChip(this)">项目 = NextGen</span>
+            <span class="attr-chip" data-attr="项目=集团并表" onclick="toggleChip(this)">项目 = 集团并表</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-primary" id="submitBtn" onclick="submitAsset()" style="font-size:15px;padding:12px 32px;" disabled>▶ 上传并处理资产</button>
+      <div style="font-size:11px;color:var(--t3);margin-top:4px;">请先选择文件并填写资产名称和业务类别</div>
+    </div>
+  </div>
+
+  <!-- 处理进度 -->
+  <div id="processingPanel" class="processing-panel">
+    <div class="ct">Step 2 · 处理进度</div>
+    <div class="proc-step active" id="ps-parse">
+      <div class="ps-icon-wrap"><span class="ps-icon">📄</span></div>
+      <div class="ps-body"><div class="ps-title">文档解析</div><div class="ps-detail" id="psParseDetail">准备中...</div></div>
+      <div><span class="ps-status pending" id="psParseStatus">等待中</span></div>
+    </div>
+    <div class="proc-step" id="ps-chunk">
+      <div class="ps-icon-wrap"><span class="ps-icon">✂️</span></div>
+      <div class="ps-body"><div class="ps-title">文本分块</div><div class="ps-detail" id="psChunkDetail">chunk_size=400</div></div>
+      <div><span class="ps-status pending" id="psChunkStatus">等待中</span></div>
+    </div>
+    <div class="proc-step" id="ps-vector">
+      <div class="ps-icon-wrap"><span class="ps-icon">🧬</span></div>
+      <div class="ps-body"><div class="ps-title">向量生成</div><div class="ps-detail" id="psVectorDetail">BGE-M3 · dim=1024</div></div>
+      <div><span class="ps-status pending" id="psVectorStatus">等待中</span></div>
+    </div>
+    <div class="proc-step" id="ps-index">
+      <div class="ps-icon-wrap"><span class="ps-icon">🔐</span></div>
+      <div class="ps-body"><div class="ps-title">加密上链</div><div class="ps-detail" id="psIndexDetail">AES-GCM + CP-ABE + 上链</div></div>
+      <div><span class="ps-status pending" id="psIndexStatus">等待中</span></div>
+    </div>
+  </div>
+
+  <!-- 结果卡片 -->
+  <div id="resultCard" class="result-card"></div>
+
+  <!-- 已上传列表 -->
+  <div class="card" id="uploadedSection" style="display:none;">
+    <div class="ct">已注册企业资产</div>
+    <div id="uploadedAssets"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 加密管线 ═══════════ -->
+<div class="page" id="tab-encrypt" style="display:none">
+  <div class="ph"><h1>三层加密管线 <span class="em">/ Pipeline</span></h1><p>企业知识资产的密码学封装过程</p></div>
+  <div class="card">
+    <div class="ct">加密流水线</div>
+    <div class="enc-pipe" id="encPipeDemo">
+      <div class="enc-step"><div class="es-icon">📄</div><div class="es-title">明文资产</div></div><div class="enc-arrow">→</div>
+      <div class="enc-step"><div class="es-icon">🔒</div><div class="es-title">AES-256-GCM</div></div><div class="enc-arrow">→</div>
+      <div class="enc-step"><div class="es-icon">🧬</div><div class="es-title">HE-CKKS</div></div><div class="enc-arrow">→</div>
+      <div class="enc-step"><div class="es-icon">⚷</div><div class="es-title">CP-ABE</div></div><div class="enc-arrow">→</div>
+      <div class="enc-step"><div class="es-icon">⛓</div><div class="es-title">上链锚定</div></div>
+    </div>
+    <div style="text-align:center;margin-top:12px;"><button class="btn btn-primary" onclick="demoEncrypt()">▶ 演示加密流水线</button></div>
+  </div>
+
+  <!-- 资产密级分布 -->
+  <div class="card">
+    <div class="ct">资产密级分布</div>
+    <div class="cht-box" id="chartAssetLevel" style="text-align:center;"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 密态聚类 ═══════════ -->
+<div class="page" id="tab-cluster" style="display:none">
+  <div class="ph"><h1>密态向量聚类 <span class="em">/ HE Cluster</span></h1><p>CKKS 同态加密保护聚类中心点</p></div>
+  <div class="card">
+    <div class="ct">聚类结构可视化</div>
+    <div class="cluster-visual"><canvas id="clusterCanvas" width="700" height="420"></canvas></div>
+    <div style="font-size:11px;color:var(--t3);text-align:center;margin-top:6px;" id="clusterStatus">8 个聚类簇 · 中心经 CKKS 加密</div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn btn-outline btn-sm" onclick="runClusterSearch()">模拟密态检索</button>
+      <button class="btn btn-outline btn-sm" onclick="resetCluster()">重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 策略编排 ═══════════ -->
+<div class="page" id="tab-policy" style="display:none">
+  <div class="ph"><h1>访问策略编排 <span class="em">/ Policy Composer</span></h1><p>AND/OR 逻辑定义资产访问策略</p></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="ct">绑定策略到资产</div>
+      <div class="form-group"><div class="f-lbl">目标资产</div><select class="f-sel" id="policyAsset"><option value="asset_001">并购尽调与估值模型 (L4)</option><option value="asset_002">全员薪酬与期权表 (L3)</option><option value="asset_003">NextGen核心源码与专利 (L4)</option><option value="asset_004">客户合同与商务条款 (L3)</option></select></div>
+      <div class="form-group"><div class="f-lbl">要求部门</div><select class="f-sel" id="policyDept"><option value="">不限</option><option value="财务">财务</option><option value="人力">人力</option><option value="研发">研发</option><option value="法务">法务</option></select></div>
+      <div class="form-group"><div class="f-lbl">要求密级</div><select class="f-sel" id="policyClearance"><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4" selected>L4</option><option value="5">L5</option></select></div>
+      <div class="form-group"><div class="f-lbl">要求项目 (可选)</div><input class="f-inp" id="policyProject" placeholder="NextGen" style="font-family:inherit;"></div>
+      <button class="btn btn-primary" onclick="applyPolicy()">编译策略 P</button>
+    </div>
+    <div class="card">
+      <div class="ct">已绑定策略</div>
+      <div id="policyBindingList">
+        <div style="padding:12px;background:var(--bg);border-radius:8px;margin-bottom:6px;border:1px solid var(--b1);"><b>📈 并购尽调与估值模型</b><br><span style="font-family:monospace;font-size:11px;color:var(--warning);">策略: 部门==财务 ∧ 密级≥L4</span><br><span style="font-size:10px;color:var(--t3);">P = 0x6b1d...c204</span></div>
+        <div style="padding:12px;background:var(--bg);border-radius:8px;margin-bottom:6px;border:1px solid var(--b1);"><b>🧬 NextGen源码与专利</b><br><span style="font-family:monospace;font-size:11px;color:var(--warning);">策略: 部门==研发 ∧ 密级≥L4 ∧ 项目==NextGen</span><br><span style="font-size:10px;color:var(--t3);">P = 0x9a3c...41f2</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 资产管理 ═══════════ -->
+<div class="page" id="tab-assets" style="display:none">
+  <div class="ph"><h1>已注册企业资产 <span class="em">/ Asset Registry</span></h1></div>
+  <div class="card">
+    <div id="assetListFull">
+      <div class="asset-row"><div class="ar-icon">📈</div><div class="ar-info"><div class="ar-name">并购尽调与估值模型</div><div class="ar-meta">财务 · 密级 L4 · 4 分块 · 策略: 部门=财务 ∧ 密级≥L4</div></div><span class="badge badge-green">可用</span></div>
+      <div class="asset-row"><div class="ar-icon">💰</div><div class="ar-info"><div class="ar-name">全员薪酬与期权表</div><div class="ar-meta">人力 · 密级 L3 · 3 分块 · 策略: 部门=人力 ∧ 密级≥L3</div></div><span class="badge badge-green">可用</span></div>
+      <div class="asset-row"><div class="ar-icon">🧬</div><div class="ar-info"><div class="ar-name">NextGen 核心源码与专利</div><div class="ar-meta">研发 · 密级 L4 · 5 分块 · 策略: 部门=研发 ∧ 密级≥L4 ∧ 项目=NextGen</div></div><span class="badge badge-green">可用</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="../sentinel-data.js"></script>
+<script src="../sentinel-charts.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ========== Tab 切换 ========== */
+  function showTab(t) {
+    var tabs = ['upload', 'encrypt', 'cluster', 'policy', 'assets'];
+    for (var i = 0; i < tabs.length; i++) {
+      document.getElementById('tab-' + tabs[i]).style.display = tabs[i] === t ? 'block' : 'none';
+    }
+    var labels = { upload: '入库', encrypt: '加密', cluster: '聚类', policy: '策略', assets: '资产' };
+    var btns = document.querySelectorAll('.nav button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('on', btns[j].textContent.indexOf(labels[t]) !== -1);
+    }
+    if (t === 'cluster') drawCluster();
+    if (t === 'encrypt') renderAssetLevelChart();
+  }
+  window.showTab = showTab;
+
+  /* ========== File Handling ========== */
+  var selectedFile = null;
+
+  function handleFile(input) {
+    var f = input.files[0];
+    input.value = '';
+    if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { window.toast('文件过大，请选择小于 20MB 的文件', 'deny'); return; }
+    selectedFile = f;
+    var z = document.getElementById('uploadZone');
+    z.classList.add('has-file');
+    var ext = '';
+    if (f.name.indexOf('.pdf') !== -1) ext = '📕';
+    else if (f.name.indexOf('.doc') !== -1) ext = '📘';
+    else if (f.name.indexOf('.md') !== -1 || f.name.indexOf('.txt') !== -1) ext = '📝';
+    else if (f.name.indexOf('.csv') !== -1) ext = '📊';
+    else ext = '📄';
+    document.getElementById('uzIcon').textContent = ext;
+    document.getElementById('uzHint').style.display = 'none';
+    document.getElementById('uzName').style.display = 'block';
+    document.getElementById('uzName').textContent = f.name;
+    document.getElementById('uzSize').style.display = 'block';
+    document.getElementById('uzSize').textContent = (f.size / 1024).toFixed(1) + ' KB';
+    document.getElementById('uzReselect').style.display = 'block';
+    checkSubmitReady();
+  }
+  window.handleFile = handleFile;
+
+  function clearFile() {
+    selectedFile = null;
+    var z = document.getElementById('uploadZone');
+    z.classList.remove('has-file');
+    document.getElementById('uzIcon').textContent = '📁';
+    document.getElementById('uzHint').style.display = '';
+    document.getElementById('uzName').style.display = 'none';
+    document.getElementById('uzSize').style.display = 'none';
+    document.getElementById('uzReselect').style.display = 'none';
+    checkSubmitReady();
+  }
+  window.clearFile = clearFile;
+
+  function toggleChip(el) { el.classList.toggle('on'); checkSubmitReady(); }
+  window.toggleChip = toggleChip;
+
+  function checkSubmitReady() {
+    var name = document.getElementById('assetName').value.trim();
+    var cat = document.getElementById('bizCategory').value;
+    var hasFile = !!selectedFile;
+    document.getElementById('submitBtn').disabled = !(hasFile && name && cat);
+  }
+
+  document.getElementById('assetName').addEventListener('input', checkSubmitReady);
+  document.getElementById('bizCategory').addEventListener('change', checkSubmitReady);
+
+  /* ========== Submit Asset ========== */
+  function submitAsset() {
+    var name = document.getElementById('assetName').value.trim();
+    var cat = document.getElementById('bizCategory').value;
+    var clr = parseInt(document.getElementById('clearance').value);
+    var chips = document.querySelectorAll('#attrChips .attr-chip.on');
+    if (!name || !cat || !selectedFile) { window.toast('请填写完整信息并选择文件', 'deny'); return; }
+
+    document.getElementById('processingPanel').style.display = 'block';
+    document.getElementById('resultCard').style.display = 'none';
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').textContent = '处理中...';
+
+    /* 读取文件 */
+    var reader = new FileReader();
+    reader.onload = function () {
+      var content = reader.result;
+      if (!content || content.length < 5) { window.toast('文件内容为空', 'deny'); return; }
+
+      var chunkCount = Math.max(1, Math.floor(content.length / 400) + 1);
+      var attrs = [];
+      for (var ci = 0; ci < chips.length; ci++) attrs.push(chips[ci].getAttribute('data-attr'));
+
+      /* Step 1: 解析 */
+      runProcStep('ps-parse', 'psParseDetail', 'psParseStatus',
+        '解析中...' + selectedFile.name + ' · ' + (content.length / 1024).toFixed(1) + ' KB',
+        selectedFile.name.substring(0, 30) + ' · 解析完成', 800).then(function () {
+
+        /* Step 2: 分块 */
+        return runProcStep('ps-chunk', 'psChunkDetail', 'psChunkStatus',
+          '语义感知分块 · chunk_size=400',
+          '完成 ' + chunkCount + ' 个语义块', 1000);
+      }).then(function () {
+
+        /* Step 3: 向量 */
+        return runProcStep('ps-vector', 'psVectorDetail', 'psVectorStatus',
+          'BGE-M3 嵌入 · dim=1024 · ' + chunkCount + ' 文本块',
+          '生成 ' + chunkCount + ' 个向量 · L2 归一化', 1200);
+      }).then(function () {
+
+        /* Step 4: 加密上链 */
+        return runProcStep('ps-index', 'psIndexDetail', 'psIndexStatus',
+          'AES-GCM + CP-ABE + Merkle 上链...',
+          '向量索引就绪 · 加密完成 · 上链', 1300);
+      }).then(function () {
+
+        /* 显示结果 */
+        var policyExpr = attrs.join(' ∧ ') || ('密级≥L' + clr);
+        var policyHash = '0x';
+        for (var ph = 0; ph < 32; ph++) policyHash += Math.floor(Math.random() * 16).toString(16);
+        var txHash = '0x';
+        for (var th = 0; th < 8; th++) txHash += Math.floor(Math.random() * 256).toString(16);
+        var txHashFormatted = txHash.substring(0, 18);
+
+        var rc = document.getElementById('resultCard');
+        rc.style.display = 'block';
+        rc.innerHTML = '<div class="rc-header"><div class="rc-icon">🔐</div><div><div class="rc-title">资产处理完成</div><div style="font-size:12px;color:var(--t2);">' + safeHtml(name) + ' · 加密就绪</div></div><span class="badge-avail">● 可用</span></div><div class="rc-grid"><div class="rc-item"><div class="rc-val">' + chunkCount + '</div><div class="rc-label">语义分块</div></div><div class="rc-item"><div class="rc-val">' + chunkCount + '</div><div class="rc-label">向量维度=1024</div></div><div class="rc-item"><div class="rc-val">L' + clr + '</div><div class="rc-label">密级 · ' + safeHtml(cat) + '</div></div></div><div class="rc-policy"><div style="font-size:10px;color:var(--t3);margin-bottom:3px;">CP-ABE 策略密文 (已锚定上链)</div><div style="font-weight:700;">' + policyHash + '</div><div style="margin-top:3px;">策略: ' + safeHtml(policyExpr) + ' · Tx: ' + safeHtml(txHashFormatted) + '</div></div>';
+
+        addToUploadedList(name, cat, clr, chunkCount, policyExpr);
+        document.getElementById('uploadedSection').style.display = 'block';
+        document.getElementById('submitBtn').textContent = '▶ 上传并处理资产';
+        document.getElementById('submitBtn').disabled = false;
+        clearFile();
+        window.toast('资产「' + name + '」处理完成', 'allow');
+      });
+    };
+    reader.onerror = function () { window.toast('文件读取失败', 'deny'); };
+    if (selectedFile.type.indexOf('text/') === 0 || selectedFile.name.match(/\.(txt|md|csv|json|xml|log)$/i)) {
+      reader.readAsText(selectedFile, 'UTF-8');
+    } else {
+      reader.readAsDataURL(selectedFile);
+    }
+  }
+  window.submitAsset = submitAsset;
+
+  function runProcStep(stepId, detailId, statusId, runningMsg, doneMsg, delay) {
+    return new Promise(function (resolve) {
+      var step = document.getElementById(stepId);
+      var detail = document.getElementById(detailId);
+      var status = document.getElementById(statusId);
+      step.classList.remove('done');
+      step.classList.add('active');
+      detail.textContent = runningMsg;
+      status.textContent = '处理中';
+      status.className = 'ps-status running';
+      setTimeout(function () {
+        step.classList.remove('active');
+        step.classList.add('done');
+        detail.textContent = doneMsg;
+        status.textContent = '✓';
+        status.className = 'ps-status done';
+        resolve();
+      }, delay);
+    });
+  }
+
+  function addToUploadedList(name, cat, clr, chunks, policyExpr) {
+    var el = document.getElementById('uploadedAssets');
+    var d = document.createElement('div');
+    d.className = 'asset-row';
+    d.innerHTML = '<div class="ar-icon">🔐</div><div class="ar-info"><div class="ar-name">' + safeHtml(name) + '</div><div class="ar-meta">' + safeHtml(cat) + ' · 密级 L' + clr + ' · ' + chunks + ' 分块 · 策略: ' + safeHtml(policyExpr) + '</div></div><span class="badge badge-green">可用</span>';
+    el.insertBefore(d, el.firstChild);
+
+    var list = document.getElementById('assetListFull');
+    if (list) {
+      var d2 = document.createElement('div');
+      d2.className = 'asset-row';
+      d2.innerHTML = '<div class="ar-icon">🔐</div><div class="ar-info"><div class="ar-name">' + safeHtml(name) + '</div><div class="ar-meta">' + safeHtml(cat) + ' · 密级 L' + clr + ' · ' + chunks + ' 分块</div></div><span class="badge badge-green">可用</span>';
+      list.insertBefore(d2, list.firstChild);
+    }
+  }
+
+  /* ========== Encrypt Pipeline Demo ========== */
+  function demoEncrypt() {
+    var steps = document.querySelectorAll('#encPipeDemo .enc-step');
+    for (var i = 0; i < steps.length; i++) {
+      (function (idx) {
+        setTimeout(function () {
+          steps[idx].classList.add('done');
+        }, idx * 600);
+      })(i);
+    }
+    window.toast('加密流水线完成', 'allow');
+  }
+  window.demoEncrypt = demoEncrypt;
+
+  /* ========== Cluster Canvas ========== */
+  var CL_PAL = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#f97316', '#84cc16'];
+  var CL_PTS = [];
+  var CL_CEN = [];
+  var clusterReady = false;
+
+  function initCluster() {
+    var cv = document.getElementById('clusterCanvas');
+    if (!cv) return;
+    clusterReady = true;
+    var W = cv.width;
+    var H = cv.height;
+    CL_CEN = [];
+    CL_PTS = [];
+    var labels = ['财务/并购', '人力/薪酬', '研发/源码', '法务/合同', '战略/规划', '产品/文档', '客服/支持', '采购/合同'];
+    for (var k = 0; k < 8; k++) {
+      var cx = 80 + Math.random() * (W - 160);
+      var cy = 70 + Math.random() * (H - 140);
+      CL_CEN.push({ x: cx, y: cy, k: k, label: labels[k] });
+      var n = 28 + Math.floor(Math.random() * 14);
+      for (var j = 0; j < n; j++) {
+        var a = Math.random() * Math.PI * 2;
+        var r = Math.pow(Math.random(), 0.6) * 46;
+        CL_PTS.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, k: k });
+      }
+    }
+    drawCluster();
+  }
+
+  function drawCluster(hi, query) {
+    var cv = document.getElementById('clusterCanvas');
+    if (!cv) return;
+    var g = cv.getContext('2d');
+    var W = cv.width;
+    var H = cv.height;
+    g.clearRect(0, 0, W, H);
+
+    /* 背景网格 */
+    g.strokeStyle = 'rgba(0,0,0,.04)';
+    g.lineWidth = 1;
+    for (var x = 0; x < W; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (var y = 0; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+
+    /* 点 */
+    for (var pi = 0; pi < CL_PTS.length; pi++) {
+      var p = CL_PTS[pi];
+      var dim = hi && hi.indexOf(p.k) === -1;
+      g.globalAlpha = dim ? 0.12 : 0.8;
+      g.fillStyle = CL_PAL[p.k];
+      g.beginPath();
+      g.arc(p.x, p.y, 3, 0, 7);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+
+    /* 中心 */
+    for (var ci = 0; ci < CL_CEN.length; ci++) {
+      var c = CL_CEN[ci];
+      var on = hi && hi.indexOf(c.k) !== -1;
+      g.fillStyle = CL_PAL[c.k];
+      g.strokeStyle = on ? '#fff' : 'rgba(0,0,0,.5)';
+      g.lineWidth = on ? 2.5 : 1.2;
+      g.beginPath();
+      g.arc(c.x, c.y, on ? 9 : 6, 0, 7);
+      g.fill();
+      g.stroke();
+      if (on) {
+        g.strokeStyle = CL_PAL[c.k];
+        g.globalAlpha = 0.6;
+        g.beginPath(); g.arc(c.x, c.y, 17, 0, 7); g.stroke();
+        g.globalAlpha = 1;
+      }
+      g.fillStyle = on ? '#1a202c' : '#6b7280';
+      g.font = (on ? 'bold ' : '') + '11px "Microsoft YaHei","PingFang SC",sans-serif';
+      g.fillText(c.label, c.x + 11, c.y + 4);
+    }
+
+    /* 查询点 */
+    if (query) {
+      g.fillStyle = '#ef4444';
+      g.strokeStyle = '#fff';
+      g.lineWidth = 2;
+      g.beginPath();
+      for (var qi = 0; qi < 10; qi++) {
+        var qa = Math.PI / 5 * qi;
+        var qr = qi % 2 ? 4 : 9;
+        g.lineTo(query.x + Math.cos(qa) * qr, query.y + Math.sin(qa) * qr);
+      }
+      g.closePath();
+      g.fill();
+      g.stroke();
+      if (hi) {
+        for (var hk = 0; hk < hi.length; hk++) {
+          var hc = CL_CEN[hi[hk]];
+          g.strokeStyle = 'rgba(239,68,68,.5)';
+          g.setLineDash([4, 4]);
+          g.beginPath();
+          g.moveTo(query.x, query.y);
+          g.lineTo(hc.x, hc.y);
+          g.stroke();
+          g.setLineDash([]);
+        }
+      }
+    }
+  }
+
+  function runClusterSearch() {
+    if (!clusterReady) initCluster();
+    var q = CL_CEN[0] ? { x: CL_CEN[0].x + 30, y: CL_CEN[0].y - 25 } : { x: 120, y: 120 };
+    var dists = [];
+    for (var i = 0; i < CL_CEN.length; i++) {
+      dists.push({ k: CL_CEN[i].k, dist: Math.sqrt(Math.pow(CL_CEN[i].x - q.x, 2) + Math.pow(CL_CEN[i].y - q.y, 2)) });
+    }
+    dists.sort(function (a, b) { return a.dist - b.dist; });
+    var top = [dists[0].k, dists[1].k, dists[2].k];
+    drawCluster(top, q);
+    document.getElementById('clusterStatus').textContent = '密态内积检索完成 · 命中 Top-3 候选簇';
+    window.toast('密态粗筛完成 · Top-3 候选簇', 'allow');
+  }
+  window.runClusterSearch = runClusterSearch;
+
+  function resetCluster() { clusterReady = false; initCluster(); document.getElementById('clusterStatus').textContent = '8 个聚类簇 · 中心经 CKKS 加密'; }
+  window.resetCluster = resetCluster;
+
+  /* ========== Policy ========== */
+  function applyPolicy() {
+    var dept = document.getElementById('policyDept').value;
+    var clr = parseInt(document.getElementById('policyClearance').value);
+    var proj = document.getElementById('policyProject').value.trim();
+    var expr = '';
+    if (dept) expr += '部门==' + dept;
+    if (clr > 1) { if (expr) expr += ' ∧ '; expr += '密级≥L' + clr; }
+    if (proj) { if (expr) expr += ' ∧ '; expr += '项目==' + proj; }
+    var pHash = '0x';
+    for (var i = 0; i < 16; i++) pHash += Math.floor(Math.random() * 16).toString(16);
+
+    var list = document.getElementById('policyBindingList');
+    var d = document.createElement('div');
+    d.style.cssText = 'padding:12px;background:var(--bg);border-radius:8px;margin-bottom:6px;border:2px solid var(--warning);';
+    d.innerHTML = '<b>📄 新策略绑定</b><br><span style="font-family:monospace;font-size:11px;color:var(--warning);">策略: ' + safeHtml(expr) + '</span><br><span style="font-size:10px;color:var(--t3);">P = ' + pHash + ' · 就绪</span>';
+    list.insertBefore(d, list.firstChild);
+    window.toast('策略已编译 · P = ' + pHash, 'allow');
+  }
+  window.applyPolicy = applyPolicy;
+
+  /* ========== 资产密级分布图 ========== */
+  function renderAssetLevelChart() {
+    var el = document.getElementById('chartAssetLevel');
+    if (!el || !window.SentinelCharts) return;
+    window.SentinelCharts.donut(el, {
+      items: [
+        { label: 'L1-L2', value: 12, color: '#10b981' },
+        { label: 'L3', value: 8, color: '#f59e0b' },
+        { label: 'L4', value: 5, color: '#ef4444' },
+        { label: 'L5', value: 2, color: '#8b5cf6' }
+      ],
+      centerText: '27',
+      subText: '总资产数'
+    });
+  }
+
+  /* ========== Init ========== */
+  function init() {
+    /* Upload zone drag */
+    var uz = document.getElementById('uploadZone');
+    if (uz) {
+      uz.addEventListener('dragover', function (e) { e.preventDefault(); uz.classList.add('has-file'); });
+      uz.addEventListener('dragleave', function () { if (!selectedFile) uz.classList.remove('has-file'); });
+      uz.addEventListener('drop', function (e) {
+        e.preventDefault();
+        if (!selectedFile) uz.classList.remove('has-file');
+        var f = e.dataTransfer.files[0];
+        if (f) {
+          var input = document.getElementById('fileInput');
+          var dt = new DataTransfer();
+          dt.items.add(f);
+          input.files = dt.files;
+          handleFile(input);
+        }
+      });
+    }
+    checkSubmitReady();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

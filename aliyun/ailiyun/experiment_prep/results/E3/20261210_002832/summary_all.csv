@@ -1,0 +1,11 @@
+attack,queries,top_k,replace_ratio,slots,injected,slot_detection_rate,response_rejection_rate,false_rejection_rate,false_response_rejection_rate,mean_kept_results,merkle_enabled,injected_reasons
+clean,1000,30,0.0,30000,0,,0.0,0.0,0.0,30.0,1,{}
+a,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""merkle:mismatch"": 3000}"
+b,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""status:deleted"": 3000}"
+c1,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""decrypt:PermissionError"": 3000}"
+c2,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""merkle:mismatch"": 3000}"
+c3,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""merkle:mismatch"": 3000}"
+d,1000,30,0.0,30000,30000,1.0,1.0,0.0,0.0,0.0,1,"{""state:stale-epoch"": 30000}"
+e,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""merkle:stale-root"": 3000}"
+f1,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""decrypt:PermissionError"": 3000}"
+f2,1000,30,0.1,30000,3000,1.0,1.0,0.0,0.0,27.0,1,"{""decrypt:PermissionError"": 3000}"

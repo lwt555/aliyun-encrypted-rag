@@ -1,0 +1,35 @@
+INFO:     Started server process [14024]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('0.0.0.0', 8000): [winerror 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+成功导入SSEPy Pi2Lev模块
+[OK] 属性基加密管理器初始化完成 (CP-ABE, AES-256-GCM + HKDF-SHA256)
+[SETUP] 属性基加密系统初始化完成
+   方案: cp-abe
+   主密钥长度: 256 bits
+   公共参数长度: 21 bytes
+[OK] encryption module loaded
+[OK] he_manager module loaded
+[OK] hierarchical_cluster module loaded
+[OK] vector_cluster module loaded
+[OK] secure_retriever module loaded
+[OK] client_reranker module loaded
+[OK] key_manager module loaded
+[OK] attribute_based_encryption module loaded
+✅ 全局document_processor使用密钥管理器获取的默认密钥
+[OK] 属性基加密管理器初始化完成 (CP-ABE, AES-256-GCM + HKDF-SHA256)
+[SETUP] 属性基加密系统初始化完成
+   方案: cp-abe
+   主密钥长度: 256 bits
+   公共参数长度: 21 bytes
+[OK] document_processor module loaded
+成功导入SSEPy Pi2Lev模块
+[OK] 属性基加密管理器初始化完成 (CP-ABE, AES-256-GCM + HKDF-SHA256)
+[SETUP] 属性基加密系统初始化完成
+   方案: cp-abe
+   主密钥长度: 256 bits
+   公共参数长度: 21 bytes
+[OK] keyword_processor module loaded
+Starting server on http://localhost:8000 ...

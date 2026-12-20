@@ -1,0 +1,12 @@
+panel,scale,role,queries,clean_rej_n,clean_rej_rate,ci_low,ci_high,clean_slot_false_rej,attack_rej_min,recall_baseline,drop_accept_max,attack_accept,drop_kept_min,drop_kept_max,kept_attack_min,kept_attack_max
+response_layer,3k,main,1000,0,0.0,,,0.0,1.0,,,,,,,
+response_layer,60k,main,1000,0,0.0,,,0.0,1.0,,,,,,,
+response_layer,120k,main,1000,0,0.0,,,0.0,1.0,,,,,,,
+response_layer,180k,main,1000,0,0.0,,,0.0,1.0,,,,,,,
+real_retrieval,12k,sanity,14,1,0.071429,0.012722,0.314693,0.002381,1.0,1.0,0.071429,f2,0.0,0.285714,e,e
+real_retrieval,30k,sanity,47,2,0.042553,0.011748,0.142488,0.001418,1.0,0.93617,0.170213,f1,0.042553,0.170213,f1,f1
+real_retrieval,60k,main,78,1,0.012821,0.002267,0.06911,0.000427,1.0,0.839744,0.128205,a,0.038462,0.128205,a,a
+real_retrieval,120k,main,159,3,0.018868,0.006437,0.054,0.000629,1.0,0.720126,0.113208,a,0.044025,0.113208,a,a
+real_retrieval,180k,main,252,2,0.007937,0.002179,0.028471,0.000265,1.0,0.638889,0.081349,f2,0.041667,0.081349,f2,f2
+real_retrieval,240k,main,347,3,0.008646,0.002944,0.025107,0.000288,1.0,0.670029,0.095101,f1,0.063401,0.095101,f1,f1
+real_retrieval,300k,main,440,2,0.004545,0.001247,0.01642,0.000152,1.0,0.657955,0.077273,c3,0.040909,0.095455,c2,c2

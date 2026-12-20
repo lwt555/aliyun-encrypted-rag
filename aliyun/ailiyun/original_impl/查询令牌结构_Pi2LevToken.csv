@@ -1,0 +1,29 @@
+﻿场景编号,关键词,字段,值,用途说明
+Q1,营业收入,Token.K1,9b3eeee0a92cd2ebe25ee4a05b3d732c1546e4acc2f3d1ad46202bbeb681badb,"PRF_f(MSK, 0x01||keyword) — 标签派生用，生成陷门标签 l=PRF(K1,0x00)"
+Q1,营业收入,Token.K2,3bb761a7eb2fcabfd66c9913e23fe1c7935700aed8f608e7f384c7eac935e86d,"PRF_f(MSK, 0x02||keyword) — AES-CBC解密块内容"
+Q1,营业收入,Token.K1_len,32,K1 长度 (bytes)
+Q1,营业收入,Token.K2_len,32,K2 长度 (bytes)
+Q1,营业收入,陷门标签(l),eefbc642,"l = Server_PRF(PRF_f(K1, 0x00)) — 查询字典 D[l]"
+Q1,营业收入,匹配块数,1,倒排命中: chunk_003
+
+Q2,AI中台,Token.K1,1860db05c96e98238f89d98ee23975063f421ce052d3020a97b167e6072304c5,"PRF_f(MSK, 0x01||keyword) — 标签派生用，生成陷门标签 l=PRF(K1,0x00)"
+Q2,AI中台,Token.K2,09d6222f1f5e34f7575d4ea8a24c950e607e31271c09b258683f1b28eb962eb9,"PRF_f(MSK, 0x02||keyword) — AES-CBC解密块内容"
+Q2,AI中台,Token.K1_len,32,K1 长度 (bytes)
+Q2,AI中台,Token.K2_len,32,K2 长度 (bytes)
+Q2,AI中台,陷门标签(l),9986c1ed,"l = Server_PRF(PRF_f(K1, 0x00)) — 查询字典 D[l]"
+Q2,AI中台,匹配块数,2,"倒排命中: chunk_001, chunk_002"
+
+Q3,新加坡,Token.K1,7717b02ae2438be306766cc792e032b25ac5122fe3c3a06247e98fb0eec28e4c,"PRF_f(MSK, 0x01||keyword) — 标签派生用，生成陷门标签 l=PRF(K1,0x00)"
+Q3,新加坡,Token.K2,33cedb05c0110e558680db2275b354309136602d50d529e57eabe4dbd5707af2,"PRF_f(MSK, 0x02||keyword) — AES-CBC解密块内容"
+Q3,新加坡,Token.K1_len,32,K1 长度 (bytes)
+Q3,新加坡,Token.K2_len,32,K2 长度 (bytes)
+Q3,新加坡,陷门标签(l),60c29079,"l = Server_PRF(PRF_f(K1, 0x00)) — 查询字典 D[l]"
+Q3,新加坡,匹配块数,1,倒排命中: chunk_006
+
+Q4,薪酬,Token.K1,038211e67796f7f7e5cb995ab9def1adee18d8ca256008a336722d979fa28e74,"PRF_f(MSK, 0x01||keyword) — 标签派生用，生成陷门标签 l=PRF(K1,0x00)"
+Q4,薪酬,Token.K2,737f8f969190967a9f1dabab141cc99cd0d6ea5cbb752731380fc5754916a0f7,"PRF_f(MSK, 0x02||keyword) — AES-CBC解密块内容"
+Q4,薪酬,Token.K1_len,32,K1 长度 (bytes)
+Q4,薪酬,Token.K2_len,32,K2 长度 (bytes)
+Q4,薪酬,陷门标签(l),29e5ca3c,"l = Server_PRF(PRF_f(K1, 0x00)) — 查询字典 D[l]"
+Q4,薪酬,匹配块数,1,倒排命中: chunk_004
+

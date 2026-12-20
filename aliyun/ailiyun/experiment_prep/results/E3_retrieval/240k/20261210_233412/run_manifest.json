@@ -1,0 +1,41 @@
+{
+  "experiment": "E3_retrieval",
+  "run_id": "20261210_233412",
+  "scale": "240k",
+  "corpus_size": 240000,
+  "queries": 347,
+  "top_k": 30,
+  "replace_ratio": 0.1,
+  "attacks": [
+    "clean",
+    "a",
+    "b",
+    "c1",
+    "c2",
+    "c3",
+    "d",
+    "e",
+    "f1",
+    "f2"
+  ],
+  "seed": 20261008,
+  "policy_public": "default",
+  "policy_sensitive": "dept:IT AND clearance:secret",
+  "user_attrs": "default",
+  "epoch": {
+    "current": 2,
+    "old": 1,
+    "current_root": "5909eb8407e689af4be7f391d422e92debfa4ceacbc88f85c6a5a49c3f6fe875",
+    "old_root": "8c62fc3032fee898b4057e400c4c6203cfd11340f93080b6d643d7f385c7e1d6"
+  },
+  "pools": {
+    "updated": 50,
+    "deleted": 50,
+    "sensitive": 500
+  },
+  "timing_s": {
+    "scale_total": 5080.045,
+    "total": 5080.305
+  },
+  "note": "query-source=scale（全部含 gold）；槽位为真实检索 top-k。recall_accept 假设客户端不验证直接采信；recall_kept 丢弃被检出槽位；recall_rejected 为整条响应拒绝（E3 默认策略）后的可用召回。d 为快照级攻击，injected=top_k。"
+}

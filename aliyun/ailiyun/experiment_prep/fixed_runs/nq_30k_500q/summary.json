@@ -1,0 +1,117 @@
+{
+  "config": {
+    "data_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag_original\\..\\datasets_fixed\\nq",
+    "vec_dir": "D:\\test-aliyun\\aliyun\\ailiyun\\encrypt_rag_original\\temp_experiment_data_500q",
+    "corpus_file": "corpus_30k.json",
+    "queries_file": "queries_500q.json",
+    "qrels_file": "qrels\\test_500q.tsv",
+    "vectors_file": "corpus_vectors_30k.npy",
+    "ids_file": "chunk_ids_30k.npy",
+    "query_vectors_file": "query_vectors_500q.npy",
+    "out_dir": "../experiment_prep/fixed_runs/nq_30k_500q",
+    "limit": 0,
+    "topk": 200,
+    "coarse": 5,
+    "max_cluster_size": 5000,
+    "depth": 4,
+    "branch": 5,
+    "seed": 20261008,
+    "warmup": 0
+  },
+  "n_queries": 500,
+  "n_corpus": 30000,
+  "n_centroids": 21,
+  "n_leaves": 21,
+  "keygen_s": 0.5822162628173828,
+  "cluster_s": 10.406906366348267,
+  "index_s": 0.02522754669189453,
+  "centroid_he_s": 0.10687708854675293,
+  "prep_s": 0.32210469245910645,
+  "metrics": {
+    "hit@30": {
+      "mean": 0.89,
+      "std": 0.31288975694324034,
+      "median": 1.0
+    },
+    "recall@30": {
+      "mean": 0.874,
+      "std": 0.3199159611870315,
+      "median": 1.0
+    },
+    "recall@200": {
+      "mean": 0.8966666666666666,
+      "std": 0.29380643665893746,
+      "median": 1.0
+    },
+    "ndcg@50": {
+      "mean": 0.8167212457310147,
+      "std": 0.33773474012771953,
+      "median": 1.0
+    },
+    "map@30": {
+      "mean": 0.7899381976782435,
+      "std": 0.3635092577438493,
+      "median": 1.0
+    },
+    "map@200": {
+      "mean": 0.7903288021481146,
+      "std": 0.36280941838281683,
+      "median": 1.0
+    },
+    "retrieval_time_s": {
+      "mean": 13.249347012519836,
+      "std": 45.90026643321925,
+      "median": 12.859926342964172
+    },
+    "coarse_time_s": {
+      "mean": 1.3214311332702637,
+      "std": 0.6146172593274389,
+      "median": 1.533060073852539
+    },
+    "rerank_time_s": {
+      "mean": 11.925888476371766,
+      "std": 45.87010444515147,
+      "median": 11.162842631340027
+    }
+  },
+  "ci95": {
+    "hit@30": [
+      0.862,
+      0.916
+    ],
+    "recall@30": [
+      0.845,
+      0.9013333333333333
+    ],
+    "recall@200": [
+      0.87,
+      0.9216666666666666
+    ],
+    "ndcg@50": [
+      0.7863576025134894,
+      0.8465623284647013
+    ],
+    "map@30": [
+      0.7574439545542176,
+      0.8222574380015485
+    ],
+    "map@200": [
+      0.7579176812458982,
+      0.822598935225215
+    ],
+    "retrieval_time_s": [
+      10.972800867414476,
+      17.534866384029385
+    ],
+    "coarse_time_s": [
+      1.2678248041033744,
+      1.3747295289993287
+    ],
+    "rerank_time_s": [
+      9.687345975673198,
+      16.189012007689477
+    ]
+  },
+  "E_1_over_R": 0.8985,
+  "criterion1_upper_points": 10.150000000000004
+}

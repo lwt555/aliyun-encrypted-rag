@@ -1,0 +1,44 @@
+{
+  "experiment": "E3_negctl",
+  "run_id": "20261210_001448",
+  "scale": "3k",
+  "corpus_size": 3000,
+  "queries": 20,
+  "top_k": 30,
+  "replace_ratio": 0.1,
+  "attacks": [
+    "clean",
+    "a",
+    "b",
+    "c1",
+    "c2",
+    "c3",
+    "d",
+    "e",
+    "f1",
+    "f2"
+  ],
+  "policy_public": "dept:IT",
+  "policy_sensitive": "dept:IT AND clearance:secret",
+  "user_attrs": "dept:IT,role:user",
+  "seed": 20261008,
+  "merkle_enabled": false,
+  "epoch": {
+    "current": 2,
+    "old": 1,
+    "current_root": "fe205fed2ffae809b0d1c7fb3e689c22d4441b0316a9953fec50abe9d249fa25",
+    "old_root": "beb6c124f1af59d3876380472aafda573559dfff4ab785f9412db48ea715dbc8"
+  },
+  "pool": {
+    "public": 800,
+    "sensitive": 100,
+    "updated": 30,
+    "deleted": 30
+  },
+  "timing_s": {
+    "abe_encrypt": 0.05,
+    "merkle_build": 0.021,
+    "total": 6.167
+  },
+  "note": "响应层注入模拟；Merkle 锚点覆盖全语料，密文只加密抽取的 pool。记录叶子含 version/status；d 为快照级攻击（整条响应来自旧 epoch），a 的注入槽位 version 回退到旧值，b 的槽位 status=deleted。不使用检索/GPU；真实检索与 Recall@30 下降需在 GPU 空闲时另跑。"
+}

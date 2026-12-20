@@ -1,0 +1,75 @@
+{
+  "experiment": "retrieval_eval",
+  "variant": "cachefix",
+  "scale": "3k",
+  "query_source": "scale",
+  "num_queries": 3,
+  "repeats": 2,
+  "seed": 20261008,
+  "B": 50,
+  "k": 30,
+  "N": 2,
+  "aggregate": {
+    "recall@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "precision@30": {
+      "mean": 0.03333333333333333,
+      "std": 0.0
+    },
+    "f1@30": {
+      "mean": 0.06451612903225806,
+      "std": 0.0
+    },
+    "ndcg@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "map@30": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "time_avg": {
+      "mean": 2.9040407166273026,
+      "std": 0.019678150032026
+    }
+  },
+  "per_run": [
+    {
+      "run": 0,
+      "queries": 3,
+      "recall": 1.0,
+      "precision": 0.03333333333333333,
+      "f1": 0.06451612903225806,
+      "ndcg": 1.0,
+      "map": 1.0,
+      "time_avg": 2.9237188666593283,
+      "time_total": 8.771156599977985
+    },
+    {
+      "run": 1,
+      "queries": 3,
+      "recall": 1.0,
+      "precision": 0.03333333333333333,
+      "f1": 0.06451612903225806,
+      "ndcg": 1.0,
+      "map": 1.0,
+      "time_avg": 2.8843625665952763,
+      "time_total": 8.653087699785829
+    }
+  ],
+  "timings": {
+    "aes_init_s": 0.011501550674438477,
+    "he_init_s": 0.1976010799407959,
+    "public_context_s": 0.36443448066711426,
+    "aes_encrypt_docs_s": 0.02531147003173828,
+    "cluster_s": 0.003999948501586914,
+    "index_build_s": 0.0009999275207519531,
+    "he_encrypt_centroids_s": 0.005003690719604492,
+    "aes_encrypt_contents_s": 0.05833625793457031,
+    "he_encrypt_queries_s": 0.013503074645996094,
+    "warmup_s": 3.5729494094848633
+  },
+  "qrels_docs_missing_from_corpus": 0
+}

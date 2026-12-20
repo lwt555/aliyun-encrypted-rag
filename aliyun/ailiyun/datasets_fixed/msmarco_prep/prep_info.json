@@ -1,0 +1,15 @@
+{
+  "name": "msmarco",
+  "queries_path": "D:\\test-aliyun\\aliyun\\ailiyun\\datasets\\msmarco\\queries.jsonl",
+  "qrels_path": "D:\\test-aliyun\\aliyun\\ailiyun\\datasets\\msmarco\\qrels\\dev.tsv",
+  "total_queries_with_qrels": 6980,
+  "sampled": 500,
+  "qrels_rows": 526,
+  "unique_gold_docs": 526,
+  "E_1_over_R": 0.9746666666666667,
+  "criterion1_upper_points": 2.533333333333332,
+  "seed": 20261008,
+  "qrel_subsets": [
+    "dev.tsv"
+  ]
+}

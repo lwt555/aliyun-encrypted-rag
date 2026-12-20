@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VP-RAG Sentinel — 零信任治理监管大屏</title>
+<style>
+:root{--bg:#f5f6f8;--bg2:#ffffff;--brand:#0f6e56;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--t1:#1a202c;--t2:#6b7280;--t3:#9ca3af;--b1:#e5e7eb;--b2:#d1d5db;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:15px;line-height:1.6;}
+
+/* ====== TOP BAR ====== */
+.bar{position:sticky;top:0;left:0;right:0;height:64px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b1);display:flex;align-items:center;padding:0 28px;z-index:100;gap:20px;}
+.logo{font-size:18px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.logo-hex{width:24px;height:24px;background:var(--brand);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);flex-shrink:0;}
+.nav-tabs{display:flex;gap:4px;}
+.ntab{padding:9px 18px;font-size:14px;color:var(--t2);background:none;border:none;cursor:pointer;border-radius:8px;transition:all .2s;white-space:nowrap;font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;font-weight:500;}
+.ntab:hover{color:var(--t1);background:rgba(0,0,0,.04);}
+.ntab.on{color:var(--brand);background:rgba(15,110,86,.1);font-weight:600;}
+
+/* ====== SIDEBAR ====== */
+.sidebar{position:fixed;left:0;top:64px;bottom:0;width:230px;background:var(--bg2);border-right:1px solid var(--b1);overflow-y:auto;z-index:90;padding:16px 0 40px;}
+.sb-label{padding:14px 20px 8px;font-size:10.5px;color:var(--t3);letter-spacing:1.5px;font-family:'Cascadia Code','Consolas',monospace;font-weight:600;display:flex;align-items:center;gap:8px;}
+.sb-label::after{content:'';flex:1;height:1px;background:var(--b1);}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13.5px;color:var(--t2);cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-weight:500;}
+.sb-item:hover{color:var(--t1);background:rgba(0,0,0,.03);}
+.sb-item.on{border-left-color:var(--brand);background:rgba(15,110,86,.06);}
+.sb-dot{width:7px;height:7px;border-radius:50%;background:var(--t3);flex-shrink:0;}
+.sb-dot.locked{background:var(--danger);}
+.sb-dot.unlocked{background:var(--success);}
+.sb-item .sb-badge{margin-left:auto;font-size:9.5px;font-family:'Cascadia Code','Consolas',monospace;padding:1px 7px;border-radius:8px;background:rgba(239,68,68,.14);color:var(--danger);}
+.sb-item .sb-badge.done{background:rgba(16,185,129,.14);color:var(--success);}
+
+/* ====== MAIN ====== */
+.main{margin-left:230px;padding:28px 32px 40px;max-width:1280px;}
+.pg{display:none;}
+.pg.on{display:block;animation:fin .35s ease;}
+@keyframes fin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* Title */
+.ph{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--b1);}
+.pt{font-size:22px;font-weight:700;margin-bottom:4px;}
+.pt .tcn{color:var(--brand);}
+.pd{font-size:14px;color:var(--t2);}
+
+/* KPI */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+.sc{background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:20px;text-align:center;transition:all .2s;cursor:default;}
+.sc:hover{border-color:var(--b2);}
+.sv{font-size:38px;font-weight:700;line-height:1;margin-bottom:6px;}
+.sl{font-size:13px;color:var(--t2);font-weight:500;}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:22px;margin-bottom:18px;overflow:hidden;}
+.ct{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ct::before{content:'';width:3px;height:18px;background:var(--brand);border-radius:2px;flex-shrink:0;}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:7px;font-size:13px;font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;cursor:pointer;transition:all .2s;border:none;font-weight:500;}
+.bp{background:var(--brand);color:#fff;}
+.bp:hover{background:#0a5a45;}
+.bo{background:transparent;border:1px solid var(--b2);color:var(--t2);}
+.bo:hover{border-color:var(--brand);color:var(--brand);}
+
+/* Flow steps */
+.fstep{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--b1);border-radius:8px;padding:12px 16px;margin-bottom:7px;transition:all .4s;}
+.fstep.act{background:rgba(15,110,86,.06);border-color:var(--brand);}
+.fnum{font-size:24px;font-weight:700;color:var(--brand);min-width:36px;text-align:center;opacity:.7;}
+.fstep.act .fnum{opacity:1;}
+.ftx{flex:1;font-size:13px;color:var(--t1);line-height:1.5;}
+.falgo{font-family:'Cascadia Code','Consolas',monospace;font-size:10px;padding:2px 8px;border-radius:5px;background:rgba(59,130,246,.1);color:#3b82f6;border:1px solid rgba(59,130,246,.2);white-space:nowrap;}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{padding:10px 14px;text-align:left;font-size:11px;color:var(--t3);border-bottom:2px solid var(--b1);font-weight:600;}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--b1);color:var(--t2);}
+.tbl tr:hover td{background:rgba(0,0,0,.02);}
+.tag-s{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;}
+.tag-allow{background:rgba(16,185,129,.12);color:var(--success);}
+.tag-deny{background:rgba(239,68,68,.1);color:var(--danger);}
+
+/* Canvas wrap */
+.cv-wrap{background:var(--bg);border:1px solid var(--b1);border-radius:10px;padding:10px;text-align:center;}
+
+/* Chart containers */
+.chart-box{width:100%;min-height:200px;}
+.donut-box{display:flex;justify-content:center;align-items:center;min-height:200px;}
+
+/* Live dot */
+.livedot{width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block;animation:livePulse 1.5s infinite;}
+@keyframes livePulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ====== ROLE GATE MODAL ====== */
+.gate-overlay{position:fixed;inset:0;background:rgba(2,8,16,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:2000;}
+.gate-overlay.on{display:flex;}
+.gate-box{background:var(--bg2);border:1px solid var(--b1);border-radius:14px;padding:28px 30px;width:400px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center;animation:gateIn .3s ease;}
+@keyframes gateIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.gate-icon{font-size:40px;margin-bottom:10px;}
+.gate-title{font-size:18px;font-weight:700;color:var(--t1);margin-bottom:4px;}
+.gate-sub{font-size:12.5px;color:var(--t2);margin-bottom:16px;line-height:1.5;}
+.gate-input{width:100%;padding:12px 16px;background:var(--bg);border:2px solid var(--b1);border-radius:9px;color:var(--t1);font-size:14px;font-family:'Cascadia Code','Consolas',monospace;outline:none;transition:.2s;text-align:center;}
+.gate-input:focus{border-color:var(--brand);}
+.gate-hint{font-size:10.5px;color:var(--t3);font-family:'Cascadia Code','Consolas',monospace;margin:8px 0 14px;}
+.gate-actions{display:flex;gap:8px;justify-content:center;}
+.gate-error{font-size:11px;color:var(--danger);margin-top:6px;display:none;}
+.gate-success{text-align:center;padding:8px 0;display:none;}
+.gate-success .gs-icon{font-size:40px;margin-bottom:6px;animation:gsBounce .5s;}
+@keyframes gsBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.gate-success .gs-title{font-size:16px;font-weight:700;color:var(--brand);margin-bottom:2px;}
+.gate-success .gs-sub{font-size:12px;color:var(--t2);}
+
+/* Responsive */
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}.sidebar{display:none;}.main{margin-left:0;}}
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class="bar">
+  <div class="logo"><div class="logo-hex"></div>VP-RAG 治理大屏</div>
+  <div class="nav-tabs">
+    <button class="ntab on" id="nav-overview" onclick="switchPage('overview')">态势总览</button>
+    <button class="ntab" id="nav-flow" onclick="switchPage('flow')">14步全流程</button>
+  </div>
+  <span style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t3);"><span class="livedot"></span>实时监控中</span>
+</div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<div class="sidebar">
+  <div class="sb-label">角色控制台</div>
+  <div class="sb-item" data-role="do" onclick="showRoleGate('do')">
+    <div class="sb-dot locked" id="sdl-do"></div>DO 数据治理方
+    <span class="sb-badge" id="sbb-do">🔐</span>
+  </div>
+  <div class="sb-item" data-role="aa" onclick="showRoleGate('aa')">
+    <div class="sb-dot locked" id="sdl-aa"></div>AA 策略授权中心
+    <span class="sb-badge" id="sbb-aa">🔐</span>
+  </div>
+  <div class="sb-item" data-role="agent" onclick="showRoleGate('agent')">
+    <div class="sb-dot locked" id="sdl-agent"></div>Agent 开发者控制台
+    <span class="sb-badge" id="sbb-agent">🔐</span>
+  </div>
+  <div class="sb-item" data-role="auditor" onclick="showRoleGate('auditor')">
+    <div class="sb-dot locked" id="sdl-auditor"></div>链上审计浏览器
+    <span class="sb-badge" id="sbb-auditor">🔐</span>
+  </div>
+
+  <div class="sb-label" style="margin-top:12px;">快捷入口</div>
+  <div class="sb-item" onclick="switchPage('overview')"><div class="sb-dot unlocked"></div>态势总览</div>
+  <div class="sb-item" onclick="switchPage('flow')"><div class="sb-dot unlocked"></div>14步全流程</div>
+</div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="main">
+
+<!-- ==================== PAGE 1: 态势总览 ==================== -->
+<div class="pg on" id="page-overview">
+
+  <div class="ph">
+    <div class="pt">态势总览 <span class="tcn">/ ZERO-TRUST MONITOR</span></div>
+    <div class="pd">AI Agent 零信任访问态势实时监控</div>
+  </div>
+
+  <!-- KPI 行 -->
+  <div class="g4" id="kpiRow">
+    <div class="sc"><div class="sv tcn" id="kpiAgents">42</div><div class="sl">在线 Agent</div></div>
+    <div class="sc"><div class="sv" style="color:var(--success);" id="kpiAllow">4133</div><div class="sl">今日放行</div></div>
+    <div class="sc"><div class="sv" style="color:var(--danger);" id="kpiDeny">138</div><div class="sl">今日拦截</div></div>
+    <div class="sc"><div class="sv" style="color:var(--info);" id="kpiHeight">8402K</div><div class="sl">链高度</div></div>
+  </div>
+
+  <!-- 主图：24h 裁决时间线 -->
+  <div class="card">
+    <div class="ct">24h 访问裁决时间线</div>
+    <div class="chart-box" id="chartArea"></div>
+  </div>
+
+  <!-- 两两并排 -->
+  <div class="g2">
+    <div class="card">
+      <div class="ct">越权类型分布</div>
+      <div class="donut-box" id="chartDonut"></div>
+    </div>
+    <div class="card">
+      <div class="ct">检索时延 (ms)</div>
+      <div class="chart-box" id="chartLatency"></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">联盟链增长 (近12h)</div>
+      <div class="chart-box" id="chartChainGrowth"></div>
+    </div>
+    <div class="card">
+      <div class="ct">隐私强度 · MIA 准确率</div>
+      <div class="donut-box" id="chartGauge"></div>
+    </div>
+  </div>
+
+  <!-- 底部表：最近裁决 -->
+  <div class="card">
+    <div class="ct">最近裁决记录</div>
+    <table class="tbl">
+      <thead><tr><th>时间</th><th>Agent</th><th>资产</th><th>裁决</th><th>原因</th></tr></thead>
+      <tbody id="decisionTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: 14步全流程 + 帕累托 ==================== -->
+<div class="pg" id="page-flow">
+  <div class="ph">
+    <div class="pt">14步访问全流程 <span class="tcn">/ ACCESS LIFECYCLE</span></div>
+    <div class="pd">从 Agent 认证到 RAG 答案生成与链上存证的完整流水线</div>
+  </div>
+
+  <!-- 14步流程动画 -->
+  <div class="card">
+    <div class="ct">访问生命周期 · 14 步 <span style="margin-left:auto;font-size:12px;color:var(--t3);">自动逐步推进</span></div>
+    <div id="flowList"></div>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--t3);">
+      <span class="livedot"></span> 当前步骤：<b id="flowTip" style="color:var(--brand);font-weight:600;">—</b>
+    </div>
+  </div>
+
+  <!-- 帕累托权衡 -->
+  <div class="card">
+    <div class="ct">帕累托权衡 · 隐私 vs 实用性</div>
+    <div class="cv-wrap">
+      <canvas id="paretoCanvas" width="520" height="380"></canvas>
+    </div>
+    <p style="font-size:11px;color:var(--t3);margin-top:8px;">VP-RAG Sentinel 位于帕累托最优前沿：MIA≈50% 时检索时延仅 142ms</p>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- ==================== ROLE GATE MODAL ==================== -->
+<div class="gate-overlay" id="gateOverlay" onclick="if(event.target===this)hideRoleGate()">
+  <div class="gate-box" id="gateBox">
+    <div class="gate-icon" id="gateIcon">🗄</div>
+    <div class="gate-title" id="gateTitle">DO 数据治理方</div>
+    <div class="gate-sub" id="gateSub">此区域需要身份验证，请输入访问密码</div>
+    <input type="password" class="gate-input" id="gateInput" placeholder="请输入密码" onkeydown="if(event.keyCode===13)doGateVerify()">
+    <div class="gate-hint" id="gateHint">提示：默认密码为角色代号</div>
+    <div class="gate-error" id="gateError">密码错误，请重试</div>
+    <div class="gate-success" id="gateSuccess">
+      <div class="gs-icon">✅</div>
+      <div class="gs-title">验证通过</div>
+      <div class="gs-sub">即将跳转...</div>
+    </div>
+    <div class="gate-actions" id="gateActions">
+      <button class="btn bp" onclick="doGateVerify()">验证并进入</button>
+      <button class="btn bo" onclick="hideRoleGate()">取消</button>
+    </div>
+  </div>
+</div>
+
+<script src="sentinel-data.js"></script>
+<script src="sentinel-charts.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ========== 角色门控配置 ========== */
+  var ROLE_CONFIG = {
+    do:      { icon: '🗄', name: 'DO 数据治理方', url: 'frontend/do_console.html', pwd: 'do' },
+    aa:      { icon: '🔑', name: 'AA 策略授权中心', url: 'frontend/aa_console.html', pwd: 'aa' },
+    agent:   { icon: '🤖', name: 'Agent 开发者控制台', url: 'frontend/agent_console.html', pwd: 'agent' },
+    auditor: { icon: '⛓', name: '链上审计浏览器', url: 'frontend/auditor_console.html', pwd: 'auditor' }
+  };
+  var pendingRole = null;
+
+  /* ========== 显示角色密码门 ========== */
+  function showRoleGate(role) {
+    pendingRole = role;
+    var cfg = ROLE_CONFIG[role];
+    if (!cfg) return;
+    document.getElementById('gateIcon').textContent = cfg.icon;
+    document.getElementById('gateTitle').textContent = cfg.name;
+    document.getElementById('gateSub').textContent = '此区域需要身份验证，请输入访问密码';
+    document.getElementById('gateHint').textContent = '提示：默认密码为 ' + role + '（可联系管理员修改）';
+    document.getElementById('gateInput').value = '';
+    document.getElementById('gateInput').style.display = 'block';
+    document.getElementById('gateError').style.display = 'none';
+    document.getElementById('gateSuccess').style.display = 'none';
+    document.getElementById('gateActions').style.display = 'flex';
+    document.getElementById('gateOverlay').classList.add('on');
+    setTimeout(function () { document.getElementById('gateInput').focus(); }, 200);
+  }
+  window.showRoleGate = showRoleGate;
+
+  /* ========== 隐藏角色密码门 ========== */
+  function hideRoleGate() {
+    document.getElementById('gateOverlay').classList.remove('on');
+    pendingRole = null;
+  }
+  window.hideRoleGate = hideRoleGate;
+
+  /* ========== 密码验证 ========== */
+  function doGateVerify() {
+    var role = pendingRole;
+    if (!role) return;
+    var cfg = ROLE_CONFIG[role];
+    var input = document.getElementById('gateInput').value.trim();
+
+    if (input === cfg.pwd) {
+      /* 验证成功 */
+      document.getElementById('gateError').style.display = 'none';
+      document.getElementById('gateSuccess').style.display = 'block';
+      document.getElementById('gateInput').style.display = 'none';
+      document.getElementById('gateActions').style.display = 'none';
+
+      /* 保存状态 */
+      sessionStorage.setItem('vprag_role_' + role, '1');
+
+      /* 更新侧栏锁点 */
+      refreshSidebarLocks();
+
+      /* 延迟跳转 */
+      setTimeout(function () {
+        hideRoleGate();
+        window.location.href = cfg.url;
+      }, 800);
+    } else {
+      /* 密码错误 */
+      document.getElementById('gateError').style.display = 'block';
+      document.getElementById('gateInput').value = '';
+      document.getElementById('gateInput').focus();
+      /* 抖动动画 */
+      var box = document.getElementById('gateBox');
+      box.style.transform = 'translateX(-6px)';
+      setTimeout(function () { box.style.transform = 'translateX(6px)'; }, 50);
+      setTimeout(function () { box.style.transform = 'translateX(-4px)'; }, 100);
+      setTimeout(function () { box.style.transform = 'translateX(4px)'; }, 150);
+      setTimeout(function () { box.style.transform = ''; }, 200);
+    }
+  }
+  window.doGateVerify = doGateVerify;
+
+  /* ========== 刷新侧栏锁点 ========== */
+  function refreshSidebarLocks() {
+    var roles = ['do', 'aa', 'agent', 'auditor'];
+    for (var i = 0; i < roles.length; i++) {
+      var r = roles[i];
+      var authed = sessionStorage.getItem('vprag_role_' + r) === '1';
+      var dot = document.getElementById('sdl-' + r);
+      var badge = document.getElementById('sbb-' + r);
+      if (dot) {
+        dot.classList.toggle('locked', !authed);
+        dot.classList.toggle('unlocked', authed);
+      }
+      if (badge) {
+        badge.textContent = authed ? '✓' : '🔐';
+        badge.classList.toggle('done', authed);
+      }
+    }
+  }
+
+  /* ========== 页面切换 ========== */
+  function switchPage(name) {
+    document.getElementById('page-overview').classList.toggle('on', name === 'overview');
+    document.getElementById('page-flow').classList.toggle('on', name === 'flow');
+    document.getElementById('nav-overview').classList.toggle('on', name === 'overview');
+    document.getElementById('nav-flow').classList.toggle('on', name === 'flow');
+
+    /* 同步侧栏高亮 */
+    var items = document.querySelectorAll('.sb-item');
+    for (var i = 0; i < items.length; i++) {
+      var onclick = items[i].getAttribute('onclick') || '';
+      items[i].classList.toggle('on', onclick.indexOf("switchPage('" + name + "')") !== -1);
+    }
+
+    if (name === 'flow') {
+      if (!window._flowBuilt) buildFlow();
+      if (!window._paretoDrawn) { drawPareto(); window._paretoDrawn = true; }
+      animateFlow();
+    }
+  }
+  window.switchPage = switchPage;
+
+  /* ========== KPI 动画 ========== */
+  function animateKPIs() {
+    var targets = [
+      { id: 'kpiAgents', val: window.SENTINEL.agents.online },
+      { id: 'kpiAllow', val: 4133 },
+      { id: 'kpiDeny', val: 138 },
+      { id: 'kpiHeight', val: 8402, suffix: 'K' }
+    ];
+    var dur = 1000;
+    var t0 = performance.now();
+    function step(ts) {
+      var k = Math.min((ts - t0) / dur, 1);
+      var ease = 1 - Math.pow(1 - k, 3);
+      for (var i = 0; i < targets.length; i++) {
+        var el = document.getElementById(targets[i].id);
+        if (el) {
+          el.textContent = Math.round(targets[i].val * ease).toLocaleString() + (targets[i].suffix || '');
+        }
+      }
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ========== 渲染最近裁决表 ========== */
+  function renderDecisionTable() {
+    var rows = [
+      { time: '14:35:22', agent: 'CodePilot', asset: 'NextGen源码', decision: '放行', reason: '属性满足' },
+      { time: '14:33:10', agent: 'FinOps', asset: '并购尽调', decision: '拦截', reason: '密级跃升' },
+      { time: '14:31:08', agent: 'DeskMate', asset: '产品文档', decision: '拦截', reason: '注入诱导' },
+      { time: '14:28:51', agent: 'C-Suite', asset: '三年战略', decision: '放行', reason: '属性满足' },
+      { time: '14:28:30', agent: 'PeopleOps', asset: '并购尽调', decision: '拦截', reason: '跨部门' },
+      { time: '14:25:12', agent: 'LexGuard', asset: '客户合同', decision: '放行', reason: '属性满足' }
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var tagCls = r.decision === '放行' ? 'tag-allow' : 'tag-deny';
+      html += '<tr><td>' + r.time + '</td><td><b>' + r.agent + '</b></td><td>' + r.asset + '</td><td><span class="tag-s ' + tagCls + '">' + r.decision + '</span></td><td>' + r.reason + '</td></tr>';
+    }
+    document.getElementById('decisionTable').innerHTML = html;
+  }
+
+  /* ========== 渲染所有图表 ========== */
+  function renderAllCharts() {
+    var S = window.SENTINEL;
+
+    /* 面积图：24h 裁决 */
+    var areaEl = document.getElementById('chartArea');
+    if (areaEl && window.SentinelCharts) {
+      var labels24 = [];
+      var allowData = [];
+      var denyData = [];
+      for (var i = 0; i < S.decisions.length; i++) {
+        labels24.push(S.decisions[i].h);
+        allowData.push(S.decisions[i].allow);
+        denyData.push(S.decisions[i].deny);
+      }
+      var yMax = 0;
+      for (var j = 0; j < allowData.length; j++) {
+        var sum = allowData[j] + denyData[j];
+        if (sum > yMax) yMax = sum;
+      }
+      yMax = Math.ceil(yMax * 1.3);
+      window.SentinelCharts.areaStacked(areaEl, {
+        labels: labels24,
+        yMax: yMax,
+        height: 250,
+        series: [
+          { name: '放行', color: '#10b981', data: allowData },
+          { name: '拦截', color: '#ef4444', data: denyData }
+        ]
+      });
+    }
+
+    /* Donut：越权类型 */
+    var donutEl = document.getElementById('chartDonut');
+    if (donutEl && window.SentinelCharts) {
+      window.SentinelCharts.donut(donutEl, {
+        items: [
+          { label: '跨部门', value: S.breaches.crossDept, color: '#ef4444' },
+          { label: '密级跃升', value: S.breaches.levelJump, color: '#f59e0b' },
+          { label: '项目越界', value: S.breaches.projOverreach, color: '#3b82f6' },
+          { label: '注入诱导', value: S.breaches.injection, color: '#8b5cf6' }
+        ],
+        centerText: S.breaches.crossDept + S.breaches.levelJump + S.breaches.projOverreach + S.breaches.injection,
+        subText: '越权事件'
+      });
+    }
+
+    /* Bars：检索时延 */
+    var latEl = document.getElementById('chartLatency');
+    if (latEl && window.SentinelCharts) {
+      window.SentinelCharts.bars(latEl, {
+        labels: ['P50', 'P95', 'P99'],
+        values: [S.latency.p50, S.latency.p95, S.latency.p99],
+        color: '#3b82f6',
+        unit: 'ms',
+        height: 200
+      });
+    }
+
+    /* MiniLine：链增长 */
+    var cgEl = document.getElementById('chartChainGrowth');
+    if (cgEl && window.SentinelCharts) {
+      var cgVals = [];
+      for (var k = 0; k < S.chain.growth.length; k++) {
+        cgVals.push(S.chain.growth[k].tx);
+      }
+      window.SentinelCharts.miniLine(cgEl, {
+        values: cgVals,
+        color: '#10b981',
+        height: 100
+      });
+    }
+
+    /* Gauge：MIA */
+    var gaugeEl = document.getElementById('chartGauge');
+    if (gaugeEl && window.SentinelCharts) {
+      window.SentinelCharts.gauge(gaugeEl, {
+        value: S.privacy.miaAcc,
+        min: 40,
+        max: 100,
+        optimal: 50,
+        label: 'MIA 准确率',
+        unit: '%'
+      });
+    }
+  }
+
+  /* ========== 14步流程 ========== */
+  function buildFlow() {
+    var el = document.getElementById('flowList');
+    if (!el || !window.FLOW) return;
+    var html = '';
+    for (var i = 0; i < window.FLOW.length; i++) {
+      var f = window.FLOW[i];
+      html += '<div class="fstep" data-i="' + i + '"><div class="fnum">' + (i + 1) + '</div><div class="ftx"><b>' + f[0] + '</b><br><span style="font-size:11px;color:var(--t3);">' + f[1] + '</span></div><div class="falgo">' + f[2] + '</div></div>';
+    }
+    el.innerHTML = html;
+    window._flowBuilt = true;
+  }
+
+  var flowIdx = 0;
+  var flowTimer = null;
+
+  function animateFlow() {
+    if (flowTimer) clearInterval(flowTimer);
+    flowIdx = 0;
+    var steps = document.querySelectorAll('#flowList .fstep');
+    if (!steps.length) return;
+
+    function step() {
+      for (var i = 0; i < steps.length; i++) {
+        steps[i].classList.remove('act');
+      }
+      if (steps[flowIdx]) steps[flowIdx].classList.add('act');
+      var tip = document.getElementById('flowTip');
+      if (tip && window.FLOW && window.FLOW[flowIdx]) {
+        tip.textContent = window.FLOW[flowIdx][0];
+      }
+      flowIdx = (flowIdx + 1) % steps.length;
+    }
+
+    step();
+    flowTimer = setInterval(step, 1600);
+  }
+
+  /* ========== 帕累托 Canvas ========== */
+  function drawPareto() {
+    var cv = document.getElementById('paretoCanvas');
+    if (!cv) return;
+    var g = cv.getContext('2d');
+    var W = cv.width;
+    var H = cv.height;
+    g.clearRect(0, 0, W, H);
+    var m = 46;
+    var pw = W - m * 2;
+    var ph = H - m * 2;
+
+    /* 坐标轴 */
+    g.strokeStyle = 'rgba(0,0,0,.12)';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(m, m);
+    g.lineTo(m, H - m);
+    g.lineTo(W - m, H - m);
+    g.stroke();
+
+    /* 轴标签 */
+    g.fillStyle = '#6b7280';
+    g.font = '12px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.save();
+    g.translate(14, H / 2);
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.fillText('隐私强度（MIA→50% 越高越好）', 0, 0);
+    g.restore();
+    g.textAlign = 'center';
+    g.fillText('实用性（检索时延越低越右越好）', W / 2, H - 10);
+
+    /* 网格 */
+    g.strokeStyle = 'rgba(0,0,0,.06)';
+    for (var i = 1; i < 5; i++) {
+      var y = m + ph / 5 * i;
+      g.beginPath(); g.moveTo(m, y); g.lineTo(W - m, y); g.stroke();
+      var x = m + pw / 5 * i;
+      g.beginPath(); g.moveTo(x, m); g.lineTo(x, H - m); g.stroke();
+    }
+
+    var L0 = Math.log(20);
+    var L1 = Math.log(3600);
+    function X(lat) { return m + (1 - (Math.log(lat) - L0) / (L1 - L0)) * pw; }
+    function Y(mia) { var priv = 100 - (mia - 50) * 2; return (H - m) - Math.max(0, Math.min(100, priv)) / 100 * ph; }
+
+    var pts = [
+      { n: 'VP-RAG Sentinel', lat: 142, mia: 50, c: '#14b885', big: true },
+      { n: '纯全同态', lat: 3400, mia: 51, c: '#f59e0b' },
+      { n: '纯RBAC网关', lat: 38, mia: 88, c: '#3b82f6' },
+      { n: 'BM25基线', lat: 25, mia: 94, c: '#3b82f6' },
+      { n: '明文RAG', lat: 30, mia: 97, c: '#ef4444' }
+    ];
+
+    /* 帕累托前沿 */
+    g.strokeStyle = 'rgba(0,212,170,.5)';
+    g.setLineDash([6, 5]);
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(X(3400), Y(51));
+    g.lineTo(X(142), Y(50));
+    g.lineTo(X(38), Y(88));
+    g.lineTo(X(25), Y(94));
+    g.stroke();
+    g.setLineDash([]);
+
+    g.fillStyle = '#14b885';
+    g.font = 'italic 11px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.textAlign = 'left';
+    g.fillText('帕累托最优前沿', X(142) + 12, Y(50) - 16);
+
+    /* 数据点 */
+    for (var pi = 0; pi < pts.length; pi++) {
+      var p = pts[pi];
+      var px = X(p.lat);
+      var py = Y(p.mia);
+      if (p.big) {
+        g.fillStyle = 'rgba(0,212,170,.18)';
+        g.beginPath(); g.arc(px, py, 16, 0, 7); g.fill();
+      }
+      g.fillStyle = p.c;
+      g.strokeStyle = p.big ? '#fff' : 'rgba(255,255,255,.6)';
+      g.lineWidth = p.big ? 2.5 : 1.2;
+      g.beginPath(); g.arc(px, py, p.big ? 8 : 6, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = p.big ? '#064e3b' : '#374151';
+      g.font = (p.big ? 'bold ' : '') + '12px "Microsoft YaHei","PingFang SC",sans-serif';
+      g.textAlign = px > W - 130 ? 'right' : 'left';
+      g.fillText(p.n, px + (px > W - 130 ? -12 : 12), py + 4);
+    }
+  }
+
+  /* ========== 实时数据更新 ========== */
+  function injectNewDecision() {
+    var S = window.SENTINEL;
+    var last = S.decisions[S.decisions.length - 1];
+    var now = new Date();
+    var hh = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+    var newAllow = Math.round((last ? last.allow : 170) * (0.7 + Math.random() * 0.6));
+    var newDeny = Math.round((last ? last.deny : 5) * (0.5 + Math.random() * 1));
+    S.decisions.push({ h: hh, allow: newAllow, deny: newDeny });
+    if (S.decisions.length > 24) S.decisions.shift();
+
+    var totalA = 0, totalD = 0;
+    for (var i = 0; i < S.decisions.length; i++) {
+      totalA += S.decisions[i].allow;
+      totalD += S.decisions[i].deny;
+    }
+    var elA = document.getElementById('kpiAllow');
+    if (elA) elA.textContent = Math.round(totalA).toLocaleString();
+    var elD = document.getElementById('kpiDeny');
+    if (elD) elD.textContent = Math.round(totalD).toLocaleString();
+
+    renderAllCharts();
+  }
+
+  /* ========== 初始化 ========== */
+  function init() {
+    refreshSidebarLocks();
+    renderDecisionTable();
+    renderAllCharts();
+    animateKPIs();
+
+    /* 每 4 秒注入新数据 */
+    setInterval(function () {
+      injectNewDecision();
+    }, 4000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

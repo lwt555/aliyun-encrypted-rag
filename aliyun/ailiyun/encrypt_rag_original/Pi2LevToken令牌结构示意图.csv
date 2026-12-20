@@ -1,0 +1,28 @@
+﻿层级,字段/步骤,类型/值,说明
+方案,CJJ14 Pi2Lev (Cash et al. 2014),倒排索引SSE,ΠLev 多层安全检索结构
+,,,
+Token结构,Pi2LevToken.K1,bytes(32),"PRF_f(MSK, 0x01 || keyword) — 标签派生密钥"
+Token结构,Pi2LevToken.K2,bytes(32),"PRF_f(MSK, 0x02 || keyword) — 块解密密钥"
+,,,
+K1用途,① 生成顶层标签,"l = PRF_f(K1, 0x00)",服务器侧PRF变换后，l作为查询字典D的索引键
+K1用途,② 查字典D[l],D[l] → 加密块,小数据量（≤b条ID）直接存字典D，一次命中即返回
+K1用途,③ 数组指针下钻,A[ptr] → 加密块,大数据量（>b条ID）分块存数组A，字典D存指针后逐层下钻
+K1用途,④ 多层级遍历,D→A→A...→文件ID层,每个块以0x01(指针)或0x00(文件ID)标记，逐层解析直到文件ID层
+,,,
+K2用途,① 解密块内容,"AES-CBC.Decrypt(K2, c)",解密字典D或数组A中的加密块
+K2用途,② 提取层标记,block[0:1] == 0x00/0x01,"0x00=当前层是文件ID列表, 0x01=当前层是下一级数组指针"
+K2用途,③ 解析ID列表,"parse_ids(block[1:], B)",根据配置的entry_size解析出chunk_id集合
+,,,
+检索流程,Client → Server,"Token(K1,K2)",客户端用MSK+keyword生成令牌，发给服务器
+检索流程,Server: D查询,D[server_prf(l)],服务器用K1生成标签查字典D
+检索流程,Server: 解密块,"Decrypt(K2, cipher)",服务器用K2解密命中块
+检索流程,Server: 提取ID,"parse → [id1,id2...]",根据块层标记判断是直接返回ID还是继续下钻A
+检索流程,Server → Client,Pi2LevResult([ids]),返回匹配的chunk_id列表
+检索流程,Client: 解密结果,"AES-GCM Decrypt(K, id)",客户端/后端用DEK解密各chunk内容返回明文
+,,,
+安全保证,关键词隐藏,"仅Token(K1,K2)传输",服务器不持有明文关键词
+安全保证,标签不可逆,"l=PRF(K1,0x00)",单向PRF，不可从l逆推原关键词
+安全保证,密钥隔离,K1≠K2,标签派生与块解密使用独立密钥
+安全保证,ABE权限过滤,解密前策略验证,搜索结果需经ABE鉴权，越权不解密
+安全保证,防篡改,AES-CBC加密块,服务器无法伪造/篡改匹配结果
+安全保证,防重放,确定性PRF,同一关键词每次生成相同Token，不泄露额外信息

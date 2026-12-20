@@ -1,0 +1,41 @@
+﻿场景编号,字段,值,说明
+Q1,agent_fid,fe7c8d9168bcd448,Agent 指纹标识
+Q1,agent_name,财务审计Agent,Agent 名称
+Q1,agent_dept,财务,所属部门
+Q1,agent_clearance,L3,安全密级 L0-L5
+Q1,agent_project,并购尽调,授权项目
+Q1,query_text,营业收入,查询关键词
+Q1,top_k,5,返回结果数量上限
+Q1,abe_enabled,True,是否启用ABE权限过滤
+Q1,request_time,2026-06-16 18:00:40,请求时间戳
+
+Q2,agent_fid,0ef89645972fb828,Agent 指纹标识
+Q2,agent_name,研发工程师Agent,Agent 名称
+Q2,agent_dept,研发,所属部门
+Q2,agent_clearance,L2,安全密级 L0-L5
+Q2,agent_project,NextGen,授权项目
+Q2,query_text,AI中台,查询关键词
+Q2,top_k,5,返回结果数量上限
+Q2,abe_enabled,True,是否启用ABE权限过滤
+Q2,request_time,2026-06-16 18:00:40,请求时间戳
+
+Q3,agent_fid,ab964e7d46a44194,Agent 指纹标识
+Q3,agent_name,高管秘书Agent,Agent 名称
+Q3,agent_dept,高管,所属部门
+Q3,agent_clearance,L4,安全密级 L0-L5
+Q3,agent_project,战略规划,授权项目
+Q3,query_text,新加坡,查询关键词
+Q3,top_k,5,返回结果数量上限
+Q3,abe_enabled,True,是否启用ABE权限过滤
+Q3,request_time,2026-06-16 18:00:40,请求时间戳
+
+Q4,agent_fid,ab964e7d46a44194,Agent 指纹标识
+Q4,agent_name,高管秘书Agent,Agent 名称
+Q4,agent_dept,高管,所属部门
+Q4,agent_clearance,L4,安全密级 L0-L5
+Q4,agent_project,战略规划,授权项目
+Q4,query_text,薪酬,查询关键词
+Q4,top_k,5,返回结果数量上限
+Q4,abe_enabled,True,是否启用ABE权限过滤
+Q4,request_time,2026-06-16 18:00:40,请求时间戳
+

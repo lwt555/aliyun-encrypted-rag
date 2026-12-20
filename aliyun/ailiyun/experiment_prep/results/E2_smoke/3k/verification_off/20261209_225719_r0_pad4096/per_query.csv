@@ -1,0 +1,6 @@
+repeat,mode,padding_bucket,query_id,recall@30,wall_ms,num_clusters,num_candidates,num_results,interaction_rounds,uplink_bytes,downlink_bytes_raw,padding_bytes,downlink_bytes,state_proof_ok,merkle_ok,mac_ok,ms.cloud.he_score,ms.client.score_decrypt,ms.client.cluster_select,ms.client.abe_decaps,ms.cloud.candidate_parse,ms.cloud.delta_score,ms.client.rerank,ms.cloud.padding,ms.client.query_encrypt,ms.cloud.proof_assemble,ms.client.audit_receipt
+0,verification_off,4096,test200,0.0,3103.64,1,3000,30,1,334399,3296426,55,3296481,True,True,True,13.2102,0.829,0.0062,33.9487,35.7081,0.0008,2851.8479,0.0008,5.8419,0.124,0.0315
+0,verification_off,4096,test694,0.0,3118.279,1,3000,30,1,334572,3296525,55,3296580,True,True,True,13.5782,0.8386,0.0058,30.4396,31.874,0.0007,2890.6909,0.0014,4.2768,0.126,0.0317
+0,verification_off,4096,test1278,0.0,3131.417,1,3000,30,1,334388,3296789,55,3296844,True,True,True,11.9506,0.8779,0.0061,27.1927,28.5487,0.0007,2897.7859,0.0012,4.7874,0.1559,0.0315
+0,verification_off,4096,test1665,0.0,2951.965,1,3000,30,1,334068,3296360,55,3296415,True,True,True,11.0902,0.7855,0.0057,28.0314,29.3709,0.0007,2725.0658,0.001,4.8232,0.1627,0.0337
+0,verification_off,4096,test3109,0.0,2965.33,1,3000,30,1,334315,3296558,55,3296613,True,True,True,11.4476,0.8263,0.0059,25.8092,27.0584,0.0009,2737.9116,0.0009,4.614,0.124,0.0321

@@ -1,0 +1,11 @@
+{
+  "status_code": 200,
+  "output": {
+    "documents": []
+  },
+  "query": "测试查询",
+  "documents": [
+    "示例内容一",
+    "示例内容二"
+  ]
+}
